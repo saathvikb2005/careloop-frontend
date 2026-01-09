@@ -1,18 +1,23 @@
 /**
- * API Service Layer for HealthEase Backend Integration
+ * API Service Layer for CareLoop Backend Integration
  * 
  * This service handles all HTTP requests to the backend API.
  * All methods return promises and handle errors consistently.
+ * 
+ * Architecture:
+ * - Main Backend: Node.js/Express on port 8001 (user management, alerts, emergency)
+ * - Vitals Backend: Python/FastAPI on port 8000 (Fitbit integration only)
  */
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api';
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8001/api';
+const VITALS_API_URL = import.meta.env.VITE_VITALS_API_URL || 'http://localhost:8000/api';
 const USE_MOCK_API = import.meta.env.VITE_USE_MOCK_API === 'true';
 
 /**
  * Get authentication token from localStorage
  */
 const getAuthToken = () => {
-  return localStorage.getItem('healthease_auth_token');
+  return localStorage.getItem('careloop_auth_token');
 };
 
 /**
@@ -149,8 +154,13 @@ export const authService = {
       body: JSON.stringify({ email, password })
     });
     
-    if (data.token) {
-      setAuthToken(data.token);
+    // Handle new Node.js backend response format
+    if (data.success && data.data?.tokens?.access_token) {
+      setAuthToken(data.data.tokens.access_token);
+      // Store refresh token separately
+      localStorage.setItem('careloop_refresh_token', data.data.tokens.refresh_token);
+      // Store user info
+      localStorage.setItem('careloop_user', JSON.stringify(data.data.user));
     }
     
     return data;
@@ -165,8 +175,13 @@ export const authService = {
       body: JSON.stringify(userData)
     });
     
-    if (data.token) {
-      setAuthToken(data.token);
+    // Handle new Node.js backend response format
+    if (data.success && data.data?.tokens?.access_token) {
+      setAuthToken(data.data.tokens.access_token);
+      // Store refresh token separately
+      localStorage.setItem('careloop_refresh_token', data.data.tokens.refresh_token);
+      // Store user info
+      localStorage.setItem('careloop_user', JSON.stringify(data.data.user));
     }
     
     return data;
@@ -177,17 +192,56 @@ export const authService = {
    */
   logout: async () => {
     try {
-      await apiRequest('/auth/logout', { method: 'POST' });
+      const refreshToken = localStorage.getItem('careloop_refresh_token');
+      if (refreshToken) {
+        await apiRequest('/auth/logout', { 
+          method: 'POST',
+          body: JSON.stringify({ refresh_token: refreshToken })
+        });
+      }
     } finally {
       removeAuthToken();
+      localStorage.removeItem('careloop_refresh_token');
+      localStorage.removeItem('careloop_user');
     }
+  },
+
+  /**
+   * Refresh authentication token
+   */
+  refreshToken: async () => {
+    const refreshToken = localStorage.getItem('careloop_refresh_token');
+    if (!refreshToken) {
+      throw new Error('No refresh token available');
+    }
+
+    const data = await apiRequest('/auth/refresh', {
+      method: 'POST',
+      body: JSON.stringify({ refresh_token: refreshToken })
+    });
+
+    if (data.success && data.data?.tokens?.access_token) {
+      setAuthToken(data.data.tokens.access_token);
+      localStorage.setItem('careloop_refresh_token', data.data.tokens.refresh_token);
+      return data.data.tokens.access_token;
+    }
+
+    throw new Error('Token refresh failed');
   },
 
   /**
    * Check authentication status
    */
   checkStatus: async () => {
-    return await apiRequest('/auth/status');
+    return await apiRequest('/auth/verify-token');
+  },
+
+  /**
+   * Get current user info from localStorage
+   */
+  getCurrentUser: () => {
+    const userStr = localStorage.getItem('careloop_user');
+    return userStr ? JSON.parse(userStr) : null;
   }
 };
 
@@ -220,11 +274,6 @@ export const vitalsService = {
     
     // Convert response back to frontend field names
     return convertToFrontendFields(data);
-  },
-    return await apiRequest('/vitals', {
-      method: 'POST',
-      body: JSON.stringify(vitalsData)
-    });
   },
 
   /**
