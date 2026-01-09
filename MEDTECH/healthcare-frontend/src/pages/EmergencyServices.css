@@ -1,0 +1,636 @@
+/* EmergencyServices.css */
+.emergency-services {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.emergency-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.emergency-icon {
+  color: #e74c3c;
+  margin-bottom: 1rem;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.emergency-header h1 {
+  font-size: 2.5rem;
+  color: #2c3e50;
+  margin-bottom: 0.5rem;
+}
+
+.emergency-header p {
+  font-size: 1.2rem;
+  color: #7f8c8d;
+}
+
+.emergency-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.emergency-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.emergency-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.call-911 {
+  background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+  color: white;
+}
+
+.poison-control {
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+  color: white;
+}
+
+.location-share {
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+  color: white;
+}
+
+.emergency-content {
+  display: grid;
+  gap: 2rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.section-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  color: #2c3e50;
+  font-size: 1.5rem;
+}
+
+.nearby-hospitals-section,
+.emergency-contacts-section,
+.medical-alerts-section {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.hospitals-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.hospital-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.hospital-card:hover {
+  border-color: #007bff;
+  box-shadow: 0 6px 20px rgba(0, 123, 255, 0.1);
+}
+
+.hospital-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.hospital-header h3 {
+  margin: 0;
+  color: #2c3e50;
+  font-size: 1.25rem;
+}
+
+.hospital-badges {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.badge {
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.badge.emergency {
+  background: #dc3545;
+  color: white;
+}
+
+.badge.trauma {
+  background: #fd7e14;
+  color: white;
+}
+
+.hospital-info {
+  flex: 1;
+}
+
+.hospital-info h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+  color: #2c3e50;
+}
+
+.address {
+  color: #7f8c8d;
+  margin-bottom: 0.5rem;
+}
+
+.hospital-details {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.distance {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: #3498db;
+  font-weight: 600;
+}
+
+.emergency-badge {
+  padding: 0.25rem 0.75rem;
+  background: #e74c3c;
+  color: white;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.hospital-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.directions-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: #3498db;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.directions-btn:hover {
+  background: #2980b9;
+}
+
+/* SOS Button */
+.sos-section {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 3rem;
+}
+
+.sos-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 200px;
+  height: 200px;
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+  color: white;
+  border: 6px solid #fff;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(231, 76, 60, 0.4);
+  transition: all 0.3s ease;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.sos-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 12px 32px rgba(231, 76, 60, 0.6);
+}
+
+.sos-button p {
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+  font-weight: normal;
+}
+
+/* Emergency Numbers Section */
+.emergency-numbers-section {
+  margin-bottom: 3rem;
+}
+
+.emergency-numbers-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  color: #2c3e50;
+}
+
+.emergency-numbers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+.emergency-number-card {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.emergency-number-card.critical {
+  border: 3px solid #e74c3c;
+}
+
+.emergency-number-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.card-icon {
+  width: 80px;
+  height: 80px;
+  background: #fff5f5;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e74c3c;
+}
+
+.card-content h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: #2c3e50;
+}
+
+.card-content .number {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #e74c3c;
+  margin: 0.5rem 0;
+}
+
+.card-content .description {
+  color: #7f8c8d;
+  font-size: 1rem;
+}
+
+.call-btn.emergency {
+  background: #e74c3c;
+  color: white;
+  padding: 1.25rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+/* Contacts Section */
+.contacts-section {
+  margin-bottom: 3rem;
+}
+
+.contacts-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.8rem;
+  margin-bottom: 2rem;
+  color: #2c3e50;
+}
+
+.contacts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.contact-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: all 0.3s ease;
+}
+
+.contact-card.primary {
+  border: 2px solid #3498db;
+}
+
+.contact-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.contact-avatar {
+  width: 64px;
+  height: 64px;
+  background: #ecf0f1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #3498db;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.primary-badge {
+  position: absolute;
+  bottom: -5px;
+  background: #3498db;
+  color: white;
+  padding: 0.25rem 0.5rem;
+  border-radius: 10px;
+  font-size: 0.7rem;
+  font-weight: bold;
+}
+
+.contact-info {
+  flex: 1;
+}
+
+.contact-info h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.25rem;
+  color: #2c3e50;
+}
+
+.relationship {
+  color: #7f8c8d;
+  font-size: 0.9rem;
+  margin-bottom: 0.25rem;
+}
+
+.phone-number {
+  color: #3498db;
+  font-weight: 600;
+}
+
+.call-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: #27ae60;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.call-btn:hover {
+  background: #229954;
+  transform: translateY(-2px);
+}
+
+/* Hospitals Section */
+.hospitals-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.8rem;
+  margin-bottom: 2rem;
+  color: #2c3e50;
+}
+
+.hospitals-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.hospital-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.hospital-icon {
+  width: 64px;
+  height: 64px;
+  background: #fff5f5;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hospital-info {
+  flex: 1;
+}
+
+.hospital-info h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+  color: #2c3e50;
+}
+
+.address {
+  color: #7f8c8d;
+  margin-bottom: 0.5rem;
+}
+
+.hospital-details {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.distance {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: #3498db;
+  font-weight: 600;
+}
+
+.emergency-badge {
+  padding: 0.25rem 0.75rem;
+  background: #e74c3c;
+  color: white;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.hospital-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.directions-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: #3498db;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.directions-btn:hover {
+  background: #2980b9;
+}
+
+/* Location Section */
+.location-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  background: #e8f5e9;
+  border-radius: 12px;
+  color: #27ae60;
+  font-weight: 600;
+  margin-top: 2rem;
+}
+
+/* Instructions */
+.instructions-section {
+  margin-top: 3rem;
+  padding: 2rem;
+  background: #fff3cd;
+  border-left: 4px solid #f39c12;
+  border-radius: 12px;
+}
+
+.instructions-section h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: #2c3e50;
+}
+
+.instructions-list {
+  padding-left: 1.5rem;
+}
+
+.instructions-list li {
+  margin-bottom: 0.75rem;
+  line-height: 1.6;
+  color: #856404;
+  font-size: 1.1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .emergency-services {
+    padding: 1rem;
+  }
+  
+  .emergency-header {
+    padding: 1.5rem;
+  }
+  
+  .header-content {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .emergency-actions {
+    grid-template-columns: 1fr;
+  }
+  
+  .nearby-hospitals-section,
+  .emergency-contacts-section,
+  .medical-alerts-section {
+    padding: 1.5rem;
+  }
+  
+  .hospital-actions,
+  .form-actions {
+    flex-direction: column;
+  }
+  
+  .contact-card,
+  .alert-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  
+  .contact-actions {
+    align-self: flex-end;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  
+  .hospital-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}

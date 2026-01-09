@@ -10,7 +10,7 @@
  */
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8001/api';
-const VITALS_API_URL = import.meta.env.VITE_VITALS_API_URL || 'http://localhost:8000/api';
+const VITALS_API_URL = import.meta.env.VITE_VITALS_API_URL || 'http://localhost:8080/api';
 const USE_MOCK_API = import.meta.env.VITE_USE_MOCK_API === 'true';
 
 /**

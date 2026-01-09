@@ -651,5 +651,49 @@ export const getComprehensiveVitals = async () => {
 // Export a flag to switch between real and mock APIs
 export const USE_MOCK_API = import.meta.env.VITE_USE_MOCK_API === 'true' || false;
 
+/**
+ * Activate emergency with immediate notifications
+ * @param {object} emergencyData - Emergency activation data
+ * @returns {Promise<object>} - Emergency activation response
+ */
+export const activateEmergency = async (emergencyData) => {
+  try {
+    const response = await apiClient.post('/api/emergency/activate', emergencyData);
+    return response.data;
+  } catch (error) {
+    console.error('Error activating emergency:', error);
+    throw error;
+  }
+};
+
+/**
+ * Activate emergency with delayed notifications (for countdown)
+ * @param {object} emergencyData - Emergency activation data with delay
+ * @returns {Promise<object>} - Emergency activation response
+ */
+export const activateEmergencyWithDelay = async (emergencyData) => {
+  try {
+    const response = await apiClient.post('/api/emergency/activate-with-delay', emergencyData);
+    return response.data;
+  } catch (error) {
+    console.error('Error activating emergency with delay:', error);
+    throw error;
+  }
+};
+
+/**
+ * Send test emergency notification
+ * @returns {Promise<object>} - Test notification result
+ */
+export const sendTestEmergencyNotification = async () => {
+  try {
+    const response = await apiClient.post('/api/emergency/test-notification');
+    return response.data;
+  } catch (error) {
+    console.error('Error sending test emergency notification:', error);
+    throw error;
+  }
+};
+
 export default apiClient;
 

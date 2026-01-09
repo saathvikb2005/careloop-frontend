@@ -184,3 +184,141 @@
 {"level":"\u001b[35mhttp\u001b[39m","message":"\u001b[35m::1 - - [09/Jan/2026:09:21:15 +0000] \"POST /api/auth/register HTTP/1.1\" 400 210 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.7462\"\u001b[39m","timestamp":"2026-01-09 14:51:15"}
 {"error":"User validation failed: address.state: `InvalidState` is not a valid enum value for path `address.state`.","ip":"::1","level":"\u001b[31merror\u001b[39m","message":"\u001b[31mError occurred:\u001b[39m","method":"POST","stack":"ValidationError: User validation failed: address.state: `InvalidState` is not a valid enum value for path `address.state`.\n    at Document.invalidate (D:\\careloop-frontend\\careloop-backend\\node_modules\\mongoose\\lib\\document.js:3379:32)\n    at validatePath (D:\\careloop-frontend\\careloop-backend\\node_modules\\mongoose\\lib\\document.js:3154:13)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async Promise.all (index 19)\n    at async model.$__validate (D:\\careloop-frontend\\careloop-backend\\node_modules\\mongoose\\lib\\document.js:3095:3)\n    at async model.validate (D:\\careloop-frontend\\careloop-backend\\node_modules\\mongoose\\lib\\document.js:2672:5)\n    at async model.validateBeforeSave (D:\\careloop-frontend\\careloop-backend\\node_modules\\mongoose\\lib\\plugins\\validateBeforeSave.js:34:7)\n    at async Kareem.execPre (D:\\careloop-frontend\\careloop-backend\\node_modules\\kareem\\index.js:65:24)\n    at async model.$__save (D:\\careloop-frontend\\careloop-backend\\node_modules\\mongoose\\lib\\model.js:369:5)\n    at async model.save (D:\\careloop-frontend\\careloop-backend\\node_modules\\mongoose\\lib\\model.js:609:5)","timestamp":"2026-01-09 14:51:39","url":"/api/auth/register","user":"Anonymous","userAgent":"Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.7462"}
 {"level":"\u001b[35mhttp\u001b[39m","message":"\u001b[35m::1 - - [09/Jan/2026:09:21:39 +0000] \"POST /api/auth/register HTTP/1.1\" 400 210 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.7462\"\u001b[39m","timestamp":"2026-01-09 14:51:39"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mMongoDB Connected: ac-dyzgdzh-shard-00-02.orfnec4.mongodb.net:27017\u001b[39m","timestamp":"2026-01-09 15:13:51"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mDatabase Name: careloop\u001b[39m","timestamp":"2026-01-09 15:13:51"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m🚀 CareLoop Backend Server running on port 8001\u001b[39m","timestamp":"2026-01-09 15:13:51"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m📊 Environment: development\u001b[39m","timestamp":"2026-01-09 15:13:51"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m🌐 Frontend URL: http://localhost:5173\u001b[39m","timestamp":"2026-01-09 15:13:51"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m📝 Health check: http://localhost:8001/health\u001b[39m","timestamp":"2026-01-09 15:13:51"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m🔌 API endpoint: http://localhost:8001/api\u001b[39m","timestamp":"2026-01-09 15:13:51"}
+{"level":"\u001b[34mdebug\u001b[39m","message":"\u001b[34m🛠️ Running in development mode with detailed logging\u001b[39m","timestamp":"2026-01-09 15:13:51"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mSIGINT received. Shutting down gracefully...\u001b[39m","timestamp":"2026-01-09 15:16:21"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mMongoDB Connected: ac-dyzgdzh-shard-00-02.orfnec4.mongodb.net:27017\u001b[39m","timestamp":"2026-01-09 15:17:48"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mDatabase Name: careloop\u001b[39m","timestamp":"2026-01-09 15:17:48"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m🚀 CareLoop Backend Server running on port 8001\u001b[39m","timestamp":"2026-01-09 15:17:48"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m📊 Environment: development\u001b[39m","timestamp":"2026-01-09 15:17:48"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m🌐 Frontend URL: http://localhost:5173\u001b[39m","timestamp":"2026-01-09 15:17:48"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m📝 Health check: http://localhost:8001/health\u001b[39m","timestamp":"2026-01-09 15:17:48"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m🔌 API endpoint: http://localhost:8001/api\u001b[39m","timestamp":"2026-01-09 15:17:48"}
+{"level":"\u001b[34mdebug\u001b[39m","message":"\u001b[34m🛠️ Running in development mode with detailed logging\u001b[39m","timestamp":"2026-01-09 15:17:48"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mNew user registered: caregivertest@gmail.com (4453efb6-13fa-47f5-bb49-f66690e23782) with role: caregiver\u001b[39m","timestamp":"2026-01-09 15:28:52"}
+{"level":"\u001b[35mhttp\u001b[39m","message":"\u001b[35m::1 - - [09/Jan/2026:09:58:52 +0000] \"POST /api/auth/register HTTP/1.1\" 201 856 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.7462\"\u001b[39m","timestamp":"2026-01-09 15:28:52"}
+{"error":"User already exists with this email","ip":"::1","level":"\u001b[31merror\u001b[39m","message":"\u001b[31mError occurred:\u001b[39m","method":"POST","stack":"Error: User already exists with this email\n    at D:\\careloop-frontend\\careloop-backend\\routes\\auth.js:66:11\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)","timestamp":"2026-01-09 15:29:21","url":"/api/auth/register","user":"Anonymous","userAgent":"Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.7462"}
+{"level":"\u001b[35mhttp\u001b[39m","message":"\u001b[35m::1 - - [09/Jan/2026:09:59:21 +0000] \"POST /api/auth/register HTTP/1.1\" 409 101 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.7462\"\u001b[39m","timestamp":"2026-01-09 15:29:21"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mUser logged in: caregivertest@gmail.com (4453efb6-13fa-47f5-bb49-f66690e23782)\u001b[39m","timestamp":"2026-01-09 15:30:33"}
+{"level":"\u001b[35mhttp\u001b[39m","message":"\u001b[35m::1 - - [09/Jan/2026:10:00:33 +0000] \"POST /api/auth/login HTTP/1.1\" 200 867 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.7462\"\u001b[39m","timestamp":"2026-01-09 15:30:33"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mUser logged in: caregivertest@gmail.com (4453efb6-13fa-47f5-bb49-f66690e23782)\u001b[39m","timestamp":"2026-01-09 15:31:10"}
+{"level":"\u001b[35mhttp\u001b[39m","message":"\u001b[35m::1 - - [09/Jan/2026:10:01:10 +0000] \"POST /api/auth/login HTTP/1.1\" 200 867 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.7462\"\u001b[39m","timestamp":"2026-01-09 15:31:10"}
+{"level":"\u001b[34mdebug\u001b[39m","message":"\u001b[34mUser authenticated: caregivertest@gmail.com (4453efb6-13fa-47f5-bb49-f66690e23782)\u001b[39m","timestamp":"2026-01-09 15:31:45"}
+{"level":"\u001b[34mdebug\u001b[39m","message":"\u001b[34mUser authenticated: caregivertest@gmail.com (4453efb6-13fa-47f5-bb49-f66690e23782)\u001b[39m","timestamp":"2026-01-09 15:31:45"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mCaregiver 4453efb6-13fa-47f5-bb49-f66690e23782 invited patient fd081ad6-47a1-42f8-a52b-54ca2e0ef600 (rahultest@gmail.com)\u001b[39m","timestamp":"2026-01-09 15:31:47"}
+{"level":"\u001b[35mhttp\u001b[39m","message":"\u001b[35m::1 - - [09/Jan/2026:10:01:47 +0000] \"POST /api/caregivers/patients/invite HTTP/1.1\" 201 382 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.7462\"\u001b[39m","timestamp":"2026-01-09 15:31:47"}
+{"level":"\u001b[34mdebug\u001b[39m","message":"\u001b[34mUser authenticated: caregivertest@gmail.com (4453efb6-13fa-47f5-bb49-f66690e23782)\u001b[39m","timestamp":"2026-01-09 15:32:15"}
+{"level":"\u001b[34mdebug\u001b[39m","message":"\u001b[34mUser authenticated: caregivertest@gmail.com (4453efb6-13fa-47f5-bb49-f66690e23782)\u001b[39m","timestamp":"2026-01-09 15:32:15"}
+{"error":"An invitation to this patient is already pending","ip":"::1","level":"\u001b[31merror\u001b[39m","message":"\u001b[31mError occurred:\u001b[39m","method":"POST","stack":"Error: An invitation to this patient is already pending\n    at D:\\careloop-frontend\\careloop-backend\\routes\\caregivers.js:219:13\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)","timestamp":"2026-01-09 15:32:15","url":"/api/caregivers/patients/invite","user":"4453efb6-13fa-47f5-bb49-f66690e23782","userAgent":"Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.7462"}
+{"level":"\u001b[35mhttp\u001b[39m","message":"\u001b[35m::1 - - [09/Jan/2026:10:02:15 +0000] \"POST /api/caregivers/patients/invite HTTP/1.1\" 400 121 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.7462\"\u001b[39m","timestamp":"2026-01-09 15:32:15"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mUser logged in: rahultest@gmail.com (fd081ad6-47a1-42f8-a52b-54ca2e0ef600)\u001b[39m","timestamp":"2026-01-09 15:32:50"}
+{"level":"\u001b[35mhttp\u001b[39m","message":"\u001b[35m::1 - - [09/Jan/2026:10:02:50 +0000] \"POST /api/auth/login HTTP/1.1\" 200 849 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.7462\"\u001b[39m","timestamp":"2026-01-09 15:32:50"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mUser logged in: rahultest@gmail.com (fd081ad6-47a1-42f8-a52b-54ca2e0ef600)\u001b[39m","timestamp":"2026-01-09 15:33:07"}
+{"level":"\u001b[35mhttp\u001b[39m","message":"\u001b[35m::1 - - [09/Jan/2026:10:03:07 +0000] \"POST /api/auth/login HTTP/1.1\" 200 849 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.7462\"\u001b[39m","timestamp":"2026-01-09 15:33:07"}
+{"level":"\u001b[34mdebug\u001b[39m","message":"\u001b[34mUser authenticated: rahultest@gmail.com (fd081ad6-47a1-42f8-a52b-54ca2e0ef600)\u001b[39m","timestamp":"2026-01-09 15:33:19"}
+{"level":"\u001b[35mhttp\u001b[39m","message":"\u001b[35m::1 - - [09/Jan/2026:10:03:19 +0000] \"GET /api/users/caregiver-invitations HTTP/1.1\" 200 837 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.7462\"\u001b[39m","timestamp":"2026-01-09 15:33:19"}
+{"level":"\u001b[34mdebug\u001b[39m","message":"\u001b[34mUser authenticated: rahultest@gmail.com (fd081ad6-47a1-42f8-a52b-54ca2e0ef600)\u001b[39m","timestamp":"2026-01-09 15:33:42"}
+{"level":"\u001b[35mhttp\u001b[39m","message":"\u001b[35m::1 - - [09/Jan/2026:10:03:45 +0000] \"GET /api/users/caregiver-invitations HTTP/1.1\" 200 837 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.7462\"\u001b[39m","timestamp":"2026-01-09 15:33:45"}
+{"level":"\u001b[33mwarn\u001b[39m","message":"\u001b[33mMongoose disconnected from MongoDB\u001b[39m","timestamp":"2026-01-09 15:39:34"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mMongoose connected to MongoDB\u001b[39m","timestamp":"2026-01-09 15:39:34"}
+{"level":"\u001b[33mwarn\u001b[39m","message":"\u001b[33mMongoose disconnected from MongoDB\u001b[39m","timestamp":"2026-01-09 15:45:35"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mMongoose connected to MongoDB\u001b[39m","timestamp":"2026-01-09 15:45:35"}
+{"level":"\u001b[35mhttp\u001b[39m","message":"\u001b[35m::1 - - [09/Jan/2026:10:18:21 +0000] \"GET /api/users/caregiver-invitations HTTP/1.1\" 401 64 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.7462\"\u001b[39m","timestamp":"2026-01-09 15:48:21"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mUser logged in: rahultest@gmail.com (fd081ad6-47a1-42f8-a52b-54ca2e0ef600)\u001b[39m","timestamp":"2026-01-09 15:48:45"}
+{"level":"\u001b[35mhttp\u001b[39m","message":"\u001b[35m::1 - - [09/Jan/2026:10:18:45 +0000] \"POST /api/auth/login HTTP/1.1\" 200 849 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.7462\"\u001b[39m","timestamp":"2026-01-09 15:48:45"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mUser logged in: rahultest@gmail.com (fd081ad6-47a1-42f8-a52b-54ca2e0ef600)\u001b[39m","timestamp":"2026-01-09 15:49:30"}
+{"level":"\u001b[35mhttp\u001b[39m","message":"\u001b[35m::1 - - [09/Jan/2026:10:19:30 +0000] \"POST /api/auth/login HTTP/1.1\" 200 849 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.7462\"\u001b[39m","timestamp":"2026-01-09 15:49:30"}
+{"level":"\u001b[34mdebug\u001b[39m","message":"\u001b[34mUser authenticated: rahultest@gmail.com (fd081ad6-47a1-42f8-a52b-54ca2e0ef600)\u001b[39m","timestamp":"2026-01-09 15:52:23"}
+{"level":"\u001b[35mhttp\u001b[39m","message":"\u001b[35m::1 - - [09/Jan/2026:10:22:23 +0000] \"GET /api/users/caregiver-invitations HTTP/1.1\" 200 837 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.7462\"\u001b[39m","timestamp":"2026-01-09 15:52:23"}
+{"level":"\u001b[34mdebug\u001b[39m","message":"\u001b[34mUser authenticated: rahultest@gmail.com (fd081ad6-47a1-42f8-a52b-54ca2e0ef600)\u001b[39m","timestamp":"2026-01-09 15:54:24"}
+{"level":"\u001b[35mhttp\u001b[39m","message":"\u001b[35m::1 - - [09/Jan/2026:10:24:24 +0000] \"GET /api/users/caregiver-invitations HTTP/1.1\" 200 837 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.7462\"\u001b[39m","timestamp":"2026-01-09 15:54:24"}
+{"level":"\u001b[34mdebug\u001b[39m","message":"\u001b[34mUser authenticated: rahultest@gmail.com (fd081ad6-47a1-42f8-a52b-54ca2e0ef600)\u001b[39m","timestamp":"2026-01-09 15:54:34"}
+{"level":"\u001b[35mhttp\u001b[39m","message":"\u001b[35m::1 - - [09/Jan/2026:10:24:34 +0000] \"GET /api/users/caregiver-invitations HTTP/1.1\" 200 837 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.7462\"\u001b[39m","timestamp":"2026-01-09 15:54:34"}
+{"level":"\u001b[33mwarn\u001b[39m","message":"\u001b[33mMongoose disconnected from MongoDB\u001b[39m","timestamp":"2026-01-09 15:58:27"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mMongoose connected to MongoDB\u001b[39m","timestamp":"2026-01-09 15:58:27"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mMongoDB Connected: ac-dyzgdzh-shard-00-00.orfnec4.mongodb.net:27017\u001b[39m","timestamp":"2026-01-09 16:18:24"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mDatabase Name: careloop\u001b[39m","timestamp":"2026-01-09 16:18:24"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m🚀 CareLoop Backend Server running on port 8001\u001b[39m","timestamp":"2026-01-09 16:18:24"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m📊 Environment: development\u001b[39m","timestamp":"2026-01-09 16:18:24"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m🌐 Frontend URL: http://localhost:5173\u001b[39m","timestamp":"2026-01-09 16:18:24"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m📝 Health check: http://localhost:8001/health\u001b[39m","timestamp":"2026-01-09 16:18:24"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m🔌 API endpoint: http://localhost:8001/api\u001b[39m","timestamp":"2026-01-09 16:18:24"}
+{"level":"\u001b[34mdebug\u001b[39m","message":"\u001b[34m🛠️ Running in development mode with detailed logging\u001b[39m","timestamp":"2026-01-09 16:18:24"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mSIGINT received. Shutting down gracefully...\u001b[39m","timestamp":"2026-01-09 16:20:08"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mMongoDB Connected: ac-dyzgdzh-shard-00-00.orfnec4.mongodb.net:27017\u001b[39m","timestamp":"2026-01-09 16:20:33"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mDatabase Name: careloop\u001b[39m","timestamp":"2026-01-09 16:20:33"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m🚀 CareLoop Backend Server running on port 8001\u001b[39m","timestamp":"2026-01-09 16:20:33"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m📊 Environment: development\u001b[39m","timestamp":"2026-01-09 16:20:33"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m🌐 Frontend URL: http://localhost:5173\u001b[39m","timestamp":"2026-01-09 16:20:33"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m📝 Health check: http://localhost:8001/health\u001b[39m","timestamp":"2026-01-09 16:20:33"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m🔌 API endpoint: http://localhost:8001/api\u001b[39m","timestamp":"2026-01-09 16:20:33"}
+{"level":"\u001b[34mdebug\u001b[39m","message":"\u001b[34m🛠️ Running in development mode with detailed logging\u001b[39m","timestamp":"2026-01-09 16:20:33"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mSIGINT received. Shutting down gracefully...\u001b[39m","timestamp":"2026-01-09 16:21:07"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mMongoDB Connected: ac-dyzgdzh-shard-00-00.orfnec4.mongodb.net:27017\u001b[39m","timestamp":"2026-01-09 16:21:27"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mDatabase Name: careloop\u001b[39m","timestamp":"2026-01-09 16:21:27"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m🚀 CareLoop Backend Server running on port 8001\u001b[39m","timestamp":"2026-01-09 16:21:27"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m📊 Environment: development\u001b[39m","timestamp":"2026-01-09 16:21:27"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m🌐 Frontend URL: http://localhost:5173\u001b[39m","timestamp":"2026-01-09 16:21:27"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m📝 Health check: http://localhost:8001/health\u001b[39m","timestamp":"2026-01-09 16:21:27"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m🔌 API endpoint: http://localhost:8001/api\u001b[39m","timestamp":"2026-01-09 16:21:27"}
+{"level":"\u001b[34mdebug\u001b[39m","message":"\u001b[34m🛠️ Running in development mode with detailed logging\u001b[39m","timestamp":"2026-01-09 16:21:27"}
+{"level":"\u001b[35mhttp\u001b[39m","message":"\u001b[35m::1 - - [09/Jan/2026:10:51:59 +0000] \"GET /health HTTP/1.1\" 200 237 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.7462\"\u001b[39m","timestamp":"2026-01-09 16:21:59"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mUser logged in: caregivertest@gmail.com (4453efb6-13fa-47f5-bb49-f66690e23782)\u001b[39m","timestamp":"2026-01-09 16:22:18"}
+{"level":"\u001b[35mhttp\u001b[39m","message":"\u001b[35m::1 - - [09/Jan/2026:10:52:18 +0000] \"POST /api/auth/login HTTP/1.1\" 200 867 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.7462\"\u001b[39m","timestamp":"2026-01-09 16:22:18"}
+{"level":"\u001b[34mdebug\u001b[39m","message":"\u001b[34mUser authenticated: caregivertest@gmail.com (4453efb6-13fa-47f5-bb49-f66690e23782)\u001b[39m","timestamp":"2026-01-09 16:22:18"}
+{"level":"\u001b[34mdebug\u001b[39m","message":"\u001b[34mUser authenticated: caregivertest@gmail.com (4453efb6-13fa-47f5-bb49-f66690e23782)\u001b[39m","timestamp":"2026-01-09 16:22:18"}
+{"level":"\u001b[35mhttp\u001b[39m","message":"\u001b[35m::1 - - [09/Jan/2026:10:52:18 +0000] \"GET /api/caregivers/patients HTTP/1.1\" 200 99 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.7462\"\u001b[39m","timestamp":"2026-01-09 16:22:18"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mUser logged in: caregivertest@gmail.com (4453efb6-13fa-47f5-bb49-f66690e23782)\u001b[39m","timestamp":"2026-01-09 16:22:34"}
+{"level":"\u001b[35mhttp\u001b[39m","message":"\u001b[35m::1 - - [09/Jan/2026:10:52:34 +0000] \"POST /api/auth/login HTTP/1.1\" 200 867 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.7462\"\u001b[39m","timestamp":"2026-01-09 16:22:34"}
+{"level":"\u001b[34mdebug\u001b[39m","message":"\u001b[34mUser authenticated: caregivertest@gmail.com (4453efb6-13fa-47f5-bb49-f66690e23782)\u001b[39m","timestamp":"2026-01-09 16:23:06"}
+{"level":"\u001b[34mdebug\u001b[39m","message":"\u001b[34mUser authenticated: caregivertest@gmail.com (4453efb6-13fa-47f5-bb49-f66690e23782)\u001b[39m","timestamp":"2026-01-09 16:23:06"}
+{"level":"\u001b[35mhttp\u001b[39m","message":"\u001b[35m::1 - - [09/Jan/2026:10:53:06 +0000] \"GET /api/caregivers/patients HTTP/1.1\" 200 99 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.7462\"\u001b[39m","timestamp":"2026-01-09 16:23:06"}
+{"level":"\u001b[34mdebug\u001b[39m","message":"\u001b[34mUser authenticated: caregivertest@gmail.com (4453efb6-13fa-47f5-bb49-f66690e23782)\u001b[39m","timestamp":"2026-01-09 16:23:06"}
+{"level":"\u001b[35mhttp\u001b[39m","message":"\u001b[35m::1 - - [09/Jan/2026:10:53:06 +0000] \"GET /api/notifications HTTP/1.1\" 200 163 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.7462\"\u001b[39m","timestamp":"2026-01-09 16:23:06"}
+{"level":"\u001b[34mdebug\u001b[39m","message":"\u001b[34mUser authenticated: caregivertest@gmail.com (4453efb6-13fa-47f5-bb49-f66690e23782)\u001b[39m","timestamp":"2026-01-09 16:23:31"}
+{"level":"\u001b[34mdebug\u001b[39m","message":"\u001b[34mUser authenticated: caregivertest@gmail.com (4453efb6-13fa-47f5-bb49-f66690e23782)\u001b[39m","timestamp":"2026-01-09 16:23:31"}
+{"level":"\u001b[35mhttp\u001b[39m","message":"\u001b[35m::1 - - [09/Jan/2026:10:53:31 +0000] \"GET /api/caregivers/patients HTTP/1.1\" 200 99 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.7462\"\u001b[39m","timestamp":"2026-01-09 16:23:31"}
+{"level":"\u001b[34mdebug\u001b[39m","message":"\u001b[34mUser authenticated: caregivertest@gmail.com (4453efb6-13fa-47f5-bb49-f66690e23782)\u001b[39m","timestamp":"2026-01-09 16:23:47"}
+{"level":"\u001b[35mhttp\u001b[39m","message":"\u001b[35m::1 - - [09/Jan/2026:10:53:47 +0000] \"GET /api/notifications HTTP/1.1\" 200 163 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.7462\"\u001b[39m","timestamp":"2026-01-09 16:23:47"}
+{"level":"\u001b[34mdebug\u001b[39m","message":"\u001b[34mUser authenticated: caregivertest@gmail.com (4453efb6-13fa-47f5-bb49-f66690e23782)\u001b[39m","timestamp":"2026-01-09 16:23:47"}
+{"error":"Vitals record not found","ip":"::1","level":"\u001b[31merror\u001b[39m","message":"\u001b[31mError occurred:\u001b[39m","method":"GET","stack":"Error: Vitals record not found\n    at D:\\careloop-frontend\\careloop-backend\\routes\\vitals.js:233:11\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)","timestamp":"2026-01-09 16:23:48","url":"/api/vitals/trends?period=30d","user":"4453efb6-13fa-47f5-bb49-f66690e23782","userAgent":"Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.7462"}
+{"level":"\u001b[35mhttp\u001b[39m","message":"\u001b[35m::1 - - [09/Jan/2026:10:53:48 +0000] \"GET /api/vitals/trends?period=30d HTTP/1.1\" 404 94 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.7462\"\u001b[39m","timestamp":"2026-01-09 16:23:48"}
+{"level":"\u001b[33mwarn\u001b[39m","message":"\u001b[33mMongoose disconnected from MongoDB\u001b[39m","timestamp":"2026-01-09 16:44:43"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mMongoose connected to MongoDB\u001b[39m","timestamp":"2026-01-09 16:44:44"}
+{"level":"\u001b[33mwarn\u001b[39m","message":"\u001b[33mMongoose disconnected from MongoDB\u001b[39m","timestamp":"2026-01-09 16:48:53"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mMongoose connected to MongoDB\u001b[39m","timestamp":"2026-01-09 16:48:53"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mMongoDB Connected: ac-dyzgdzh-shard-00-01.orfnec4.mongodb.net:27017\u001b[39m","timestamp":"2026-01-09 17:05:48"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mDatabase Name: careloop\u001b[39m","timestamp":"2026-01-09 17:05:48"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m🚀 CareLoop Backend Server running on port 8001\u001b[39m","timestamp":"2026-01-09 17:05:48"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m📊 Environment: development\u001b[39m","timestamp":"2026-01-09 17:05:48"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m🌐 Frontend URL: http://localhost:5173\u001b[39m","timestamp":"2026-01-09 17:05:48"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m📝 Health check: http://localhost:8001/health\u001b[39m","timestamp":"2026-01-09 17:05:48"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m🔌 API endpoint: http://localhost:8001/api\u001b[39m","timestamp":"2026-01-09 17:05:48"}
+{"level":"\u001b[34mdebug\u001b[39m","message":"\u001b[34m🛠️ Running in development mode with detailed logging\u001b[39m","timestamp":"2026-01-09 17:05:48"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mSIGINT received. Shutting down gracefully...\u001b[39m","timestamp":"2026-01-09 17:07:00"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mMongoDB Connected: ac-dyzgdzh-shard-00-02.orfnec4.mongodb.net:27017\u001b[39m","timestamp":"2026-01-09 17:07:13"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mDatabase Name: careloop\u001b[39m","timestamp":"2026-01-09 17:07:13"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m🚀 CareLoop Backend Server running on port 8001\u001b[39m","timestamp":"2026-01-09 17:07:13"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m📊 Environment: development\u001b[39m","timestamp":"2026-01-09 17:07:13"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m🌐 Frontend URL: http://localhost:5173\u001b[39m","timestamp":"2026-01-09 17:07:13"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m📝 Health check: http://localhost:8001/health\u001b[39m","timestamp":"2026-01-09 17:07:13"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m🔌 API endpoint: http://localhost:8001/api\u001b[39m","timestamp":"2026-01-09 17:07:13"}
+{"level":"\u001b[34mdebug\u001b[39m","message":"\u001b[34m🛠️ Running in development mode with detailed logging\u001b[39m","timestamp":"2026-01-09 17:07:13"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mSIGINT received. Shutting down gracefully...\u001b[39m","timestamp":"2026-01-09 17:08:04"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mMongoDB Connected: ac-dyzgdzh-shard-00-02.orfnec4.mongodb.net:27017\u001b[39m","timestamp":"2026-01-09 17:08:32"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mDatabase Name: careloop\u001b[39m","timestamp":"2026-01-09 17:08:32"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m🚀 CareLoop Backend Server running on port 8001\u001b[39m","timestamp":"2026-01-09 17:08:32"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m📊 Environment: development\u001b[39m","timestamp":"2026-01-09 17:08:32"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m🌐 Frontend URL: http://localhost:5173\u001b[39m","timestamp":"2026-01-09 17:08:32"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m📝 Health check: http://localhost:8001/health\u001b[39m","timestamp":"2026-01-09 17:08:32"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m🔌 API endpoint: http://localhost:8001/api\u001b[39m","timestamp":"2026-01-09 17:08:32"}
+{"level":"\u001b[34mdebug\u001b[39m","message":"\u001b[34m🛠️ Running in development mode with detailed logging\u001b[39m","timestamp":"2026-01-09 17:08:32"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mSIGINT received. Shutting down gracefully...\u001b[39m","timestamp":"2026-01-09 17:09:50"}
+{"level":"\u001b[33mwarn\u001b[39m","message":"\u001b[33mMongoose disconnected from MongoDB\u001b[39m","timestamp":"2026-01-09 17:32:49"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mMongoose connected to MongoDB\u001b[39m","timestamp":"2026-01-09 17:33:00"}

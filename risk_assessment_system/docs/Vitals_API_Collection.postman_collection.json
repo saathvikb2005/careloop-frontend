@@ -1,0 +1,513 @@
+{
+  "info": {
+    "_postman_id": "vitals-api-collection",
+    "name": "Vitals API & Risk Assessment",
+    "description": "Complete testing collection for vitals endpoints and risk assessment",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Vitals Queries",
+      "item": [
+        {
+          "name": "Get Vitals for User",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/vitals/user/{{user_id}}?limit=10",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vitals",
+                "user",
+                "{{user_id}}"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Fetch vitals records for a specific user"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// Check status code",
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "// Check response structure",
+                  "pm.test(\"Response has correct structure\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('status');",
+                  "    pm.expect(jsonData).to.have.property('data');",
+                  "    pm.expect(jsonData).to.have.property('count');",
+                  "});",
+                  "",
+                  "// Check status is success",
+                  "pm.test(\"Status is success\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.status).to.equal('success');",
+                  "});",
+                  "",
+                  "// Check count matches data",
+                  "pm.test(\"Count matches data length\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.count).to.equal(jsonData.data.length);",
+                  "});",
+                  "",
+                  "// Save patient_id for other requests",
+                  "if (pm.response.json().data.length > 0) {",
+                  "    var patientId = pm.response.json().data[0].patient_id;",
+                  "    pm.environment.set('patient_id', patientId);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Vitals for Patient",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/vitals/patient/{{patient_id}}?limit=5",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vitals",
+                "patient",
+                "{{patient_id}}"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            },
+            "description": "Fetch vitals for a specific patient"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has data array\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(Array.isArray(jsonData.data)).to.be.true;",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Latest Vitals",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/vitals/latest/{{user_id}}?limit=5",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vitals",
+                "latest",
+                "{{user_id}}"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            },
+            "description": "Get most recent vitals for a user"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response contains vitals data\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.count).to.be.greaterThan(0);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Abnormal Vitals",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/vitals/abnormal/{{patient_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vitals",
+                "abnormal",
+                "{{patient_id}}"
+              ]
+            },
+            "description": "Get abnormal vitals (flags.abnormal=true) for a patient"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"All vitals are abnormal\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    jsonData.data.forEach(function(vital) {",
+                  "        pm.expect(vital.flags.abnormal).to.be.true;",
+                  "    });",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Vitals Statistics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/vitals/stats/{{patient_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vitals",
+                "stats",
+                "{{patient_id}}"
+              ]
+            },
+            "description": "Get aggregated statistics for patient vitals"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Statistics contains required fields\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var stats = jsonData.statistics;",
+                  "    pm.expect(stats).to.have.property('total');",
+                  "    pm.expect(stats).to.have.property('abnormal');",
+                  "    pm.expect(stats).to.have.property('critical');",
+                  "});",
+                  "",
+                  "pm.test(\"Abnormal and critical counts are less than total\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var stats = jsonData.statistics;",
+                  "    pm.expect(stats.abnormal).to.be.lessThanOrEqualTo(stats.total);",
+                  "    pm.expect(stats.critical).to.be.lessThanOrEqualTo(stats.abnormal);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Risk Assessment",
+      "item": [
+        {
+          "name": "Assess Risk from Database",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{base_url}}/assess-risk-from-db?user_id={{user_id}}&patient_id={{patient_id}}&limit=5",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "assess-risk-from-db"
+              ],
+              "query": [
+                {
+                  "key": "user_id",
+                  "value": "{{user_id}}"
+                },
+                {
+                  "key": "patient_id",
+                  "value": "{{patient_id}}"
+                },
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            },
+            "description": "Fetch vitals from database and perform risk assessment"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Risk assessment completed\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.assessment).to.exist;",
+                  "    pm.expect(jsonData.assessment).to.have.property('total_risk_percentage');",
+                  "});",
+                  "",
+                  "pm.test(\"Risk percentage is valid (0-100)\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var risk = jsonData.assessment.total_risk_percentage;",
+                  "    pm.expect(risk).to.be.within(0, 100);",
+                  "});",
+                  "",
+                  "pm.test(\"Risk level is valid\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var validLevels = ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'];",
+                  "    pm.expect(validLevels).to.include(jsonData.assessment.risk_level);",
+                  "});",
+                  "",
+                  "pm.test(\"Vitals were processed\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.vitals_processed).to.be.greaterThan(0);",
+                  "});",
+                  "",
+                  "pm.test(\"Risk breakdown totals correctly\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var breakdown = jsonData.assessment.risk_breakdown;",
+                  "    var sum = breakdown.currentVitals + breakdown.trends + breakdown.medicalHistory;",
+                  "    pm.expect(sum).to.be.lessThanOrEqualTo(jsonData.assessment.total_risk_percentage + 5);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Risk Assessment - Low Limit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{base_url}}/assess-risk-from-db?user_id={{user_id}}&patient_id={{patient_id}}&limit=3",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "assess-risk-from-db"
+              ],
+              "query": [
+                {
+                  "key": "user_id",
+                  "value": "{{user_id}}"
+                },
+                {
+                  "key": "patient_id",
+                  "value": "{{patient_id}}"
+                },
+                {
+                  "key": "limit",
+                  "value": "3"
+                }
+              ]
+            },
+            "description": "Risk assessment with only 3 vitals records"
+          },
+          "response": []
+        },
+        {
+          "name": "Risk Assessment - High Limit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{base_url}}/assess-risk-from-db?user_id={{user_id}}&patient_id={{patient_id}}&limit=10",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "assess-risk-from-db"
+              ],
+              "query": [
+                {
+                  "key": "user_id",
+                  "value": "{{user_id}}"
+                },
+                {
+                  "key": "patient_id",
+                  "value": "{{patient_id}}"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Risk assessment with 10 vitals records for trend analysis"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Health & System",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "health"
+              ]
+            },
+            "description": "Check if server is running and database is connected"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Database is connected\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.database.status).to.equal('connected');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "API Root",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                ""
+              ]
+            },
+            "description": "Get API information"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    },
+    {
+      "key": "user_id",
+      "value": "user_1",
+      "type": "string"
+    },
+    {
+      "key": "patient_id",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

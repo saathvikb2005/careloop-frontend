@@ -1,136 +1,163 @@
-/* Button Component Styles */
+/* =========================
+   🎨 Design Tokens
+========================= */
+:root {
+  --btn-font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 
+  --btn-radius: 10px;
+  --btn-radius-sm: 8px;
+
+  --btn-transition: all 0.25s ease;
+
+  --primary: #3b82f6;
+  --primary-dark: #1d4ed8;
+
+  --secondary-bg: #f3f4f6;
+  --secondary-text: #374151;
+
+  --success: #10b981;
+  --success-dark: #047857;
+
+  --danger: #ef4444;
+  --danger-dark: #b91c1c;
+
+  --warning: #f59e0b;
+  --warning-dark: #b45309;
+
+  --focus-ring: #93c5fd;
+}
+
+/* =========================
+   🔘 Base Button
+========================= */
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.75rem 1.5rem;
-  font-size: 1rem;
-  font-weight: 500;
+
+  font-family: var(--btn-font);
+  font-weight: 600;
   line-height: 1.5;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   white-space: nowrap;
-  -webkit-user-select: none;
   user-select: none;
+
+  border: none;
+  border-radius: var(--btn-radius);
+  cursor: pointer;
+
+  transition: var(--btn-transition);
 }
 
-.btn:focus {
-  outline: 2px solid #3b82f6;
-  outline-offset: 2px;
-}
-
-/* Sizes */
+/* =========================
+   📏 Sizes
+========================= */
 .btn-small {
-  padding: 0.5rem 1rem;
-  font-size: 0.875rem;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.85rem;
+  border-radius: var(--btn-radius-sm);
 }
 
 .btn-medium {
-  padding: 0.75rem 1.5rem;
+  padding: 0.7rem 1.4rem;
   font-size: 1rem;
 }
 
 .btn-large {
-  padding: 1rem 2rem;
+  padding: 0.95rem 2rem;
   font-size: 1.125rem;
 }
 
-/* Variants */
+/* =========================
+   🎨 Variants
+========================= */
 .btn-primary {
-  background: linear-gradient(135deg, #3b82f6, #2563eb);
-  color: white;
-}
-
-.btn-primary:hover:not(:disabled) {
-  background: linear-gradient(135deg, #2563eb, #1d4ed8);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
-}
-
-.btn-secondary {
-  background: #f3f4f6;
-  color: #374151;
-}
-
-.btn-secondary:hover:not(:disabled) {
-  background: #e5e7eb;
-  transform: translateY(-1px);
-}
-
-.btn-danger {
-  background: linear-gradient(135deg, #ef4444, #dc2626);
-  color: white;
-}
-
-.btn-danger:hover:not(:disabled) {
-  background: linear-gradient(135deg, #dc2626, #b91c1c);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #fff;
 }
 
 .btn-success {
-  background: linear-gradient(135deg, #10b981, #059669);
-  color: white;
+  background: linear-gradient(135deg, var(--success), var(--success-dark));
+  color: #fff;
 }
 
-.btn-success:hover:not(:disabled) {
-  background: linear-gradient(135deg, #059669, #047857);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+.btn-danger {
+  background: linear-gradient(135deg, var(--danger), var(--danger-dark));
+  color: #fff;
 }
 
 .btn-warning {
-  background: linear-gradient(135deg, #f59e0b, #d97706);
-  color: white;
+  background: linear-gradient(135deg, var(--warning), var(--warning-dark));
+  color: #fff;
 }
 
-.btn-warning:hover:not(:disabled) {
-  background: linear-gradient(135deg, #d97706, #b45309);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+.btn-secondary {
+  background: linear-gradient(135deg, #f9fafb, var(--secondary-bg));
+  color: var(--secondary-text);
+  border: 1px solid #e5e7eb;
 }
 
 .btn-ghost {
   background: transparent;
-  color: #3b82f6;
-  border: 2px solid #3b82f6;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+}
+
+/* =========================
+   ✨ Hover Effects
+========================= */
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.btn-primary:hover:not(:disabled),
+.btn-success:hover:not(:disabled),
+.btn-danger:hover:not(:disabled),
+.btn-warning:hover:not(:disabled) {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #e5e7eb;
 }
 
 .btn-ghost:hover:not(:disabled) {
-  background: rgba(59, 130, 246, 0.1);
-  transform: translateY(-1px);
+  background: rgba(59, 130, 246, 0.08);
 }
 
-/* States */
-.btn-disabled,
-.btn:disabled {
-  opacity: 0.5;
+/* =========================
+   ⚡ Active State
+========================= */
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* =========================
+   🚫 Disabled State
+========================= */
+.btn:disabled,
+.btn-disabled {
+  opacity: 0.55;
   cursor: not-allowed;
-  transform: none !important;
+  box-shadow: none;
 }
 
+/* =========================
+   ⏳ Loading State
+========================= */
 .btn-loading {
-  position: relative;
   color: transparent;
+  pointer-events: none;
 }
 
-.btn-full-width {
-  width: 100%;
-}
-
-/* Loading Spinner */
 .btn-spinner {
   position: absolute;
   width: 1em;
   height: 1em;
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  border-top-color: white;
   border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
   animation: btn-spin 0.6s linear infinite;
 }
 
@@ -138,14 +165,26 @@
   to { transform: rotate(360deg); }
 }
 
-/* Icon */
+/* =========================
+   🧩 Icons
+========================= */
 .btn-icon {
   display: inline-flex;
   align-items: center;
-  font-size: 1.2em;
+  font-size: 1.15em;
 }
 
-/* Active state */
-.btn:active:not(:disabled) {
-  transform: translateY(0);
+/* =========================
+   📐 Utilities
+========================= */
+.btn-full-width {
+  width: 100%;
+}
+
+/* =========================
+   ♿ Accessibility
+========================= */
+.btn:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
 }

@@ -9,6 +9,9 @@ import {
   mockSendNotification,
   dispatchAmbulance,
   transmitToER,
+  activateEmergencyWithDelay,
+  activateEmergency,
+  sendTestEmergencyNotification,
   USE_MOCK_API 
 } from "../services/api";
 import { formatVitals, formatTimestamp } from "../utils/helpers";
@@ -18,6 +21,7 @@ import Button from "../components/Button";
 import Card from "../components/Card";
 import Header from "../components/Header";
 import Breadcrumbs from "../components/Breadcrumbs";
+import AmbulanceHelp from "../components/AmbulanceHelp";
 import { useHealthData } from "../context/HealthDataContext";
 
 const EmergencyMode = () => {
@@ -98,65 +102,77 @@ const EmergencyMode = () => {
     if (emergencyStatus.ambulanceCalled) return;
     
     try {
-      console.log('🚑 Dispatching ambulance...');
+      console.log('� Activating emergency mode with notifications...');
       
       // Validate user ID before proceeding
       const userId = validateUserId({ user_id: user?.id, patientId: patientInfo?.id }, 'EmergencyMode.handleCallAmbulance');
       if (!userId) {
-        throw new Error('Cannot dispatch ambulance: No valid user ID available. Please log in again.');
+        throw new Error('Cannot activate emergency: No valid user ID available. Please log in again.');
       }
       
-      // Use new dispatchAmbulance API with full patient context
+      // Prepare emergency data for backend activation
       const emergencyData = {
-        patientId: userId, // Use validated user ID
-        patientName: patientInfo?.name || `${user?.first_name} ${user?.last_name}`.trim() || 'Patient',
         location: patientLocation ? {
           latitude: patientLocation.latitude,
           longitude: patientLocation.longitude,
-          address: locationAddress?.formattedAddress || 'Address unavailable',
+          address: locationAddress?.formattedAddress || 'Location unavailable',
           accuracy: patientLocation.accuracy
         } : null,
-        vitals: vitals || {},
-        medicalHistory: {
-          conditions: medicalHistory.conditions || [],
-          medications: medicalHistory.medications || [],
-          allergies: medicalHistory.allergies || [],
-          recentHospitalizations: medicalHistory.hospitalizations || []
-        },
+        emergency_type: alert?.specialty?.specialty || 'medical',
+        vitals: vitals ? Object.entries(vitals).map(([type, data]) => ({
+          type: type.replace(/([A-Z])/g, ' $1').toLowerCase().replace(/^\w/, c => c.toUpperCase()),
+          value: data.value,
+          unit: data.unit,
+          status: data.status || 'normal',
+          timestamp: new Date().toISOString()
+        })) : [],
+        delay_seconds: isAuto ? 10 : 0,
         urgency: 'critical',
         dispatchType: isAuto ? 'automatic' : 'manual',
-        specialty: alert?.specialty?.specialty || 'emergency',
         timestamp: new Date().toISOString()
       };
 
-      await dispatchAmbulance(emergencyData);
+      // Use delayed activation for automatic dispatch (countdown), immediate for manual
+      const response = isAuto 
+        ? await activateEmergencyWithDelay(emergencyData)
+        : await activateEmergency(emergencyData);
+      
+      console.log('✅ Emergency activated successfully:', response);
       
       // Transmit data to nearest ER
       if (nearestHospitals.length > 0) {
-        await transmitToER({
-          hospitalId: nearestHospitals[0].id,
-          patientId: userId,
-          vitals: vitals || {},
-          medicalHistory: emergencyData.medicalHistory,
-          allergies: medicalHistory.allergies || [],
-          medications: medicalHistory.medications || [],
-          location: patientLocation,
-          estimatedArrival: nearestHospitals[0].eta + ' minutes'
-        });
-        
-        setEmergencyStatus(prev => ({ ...prev, hospitalAlerted: true }));
+        try {
+          await transmitToER({
+            hospitalId: nearestHospitals[0].id,
+            patientId: userId,
+            vitals: vitals || {},
+            medicalHistory: {
+              conditions: medicalHistory.conditions || [],
+              medications: medicalHistory.medications || [],
+              allergies: medicalHistory.allergies || []
+            },
+            location: patientLocation,
+            estimatedArrival: nearestHospitals[0].eta + ' minutes'
+          });
+          
+          setEmergencyStatus(prev => ({ ...prev, hospitalAlerted: true }));
+        } catch (erError) {
+          console.error('Failed to transmit to ER:', erError);
+          // Continue even if ER transmission fails
+        }
       }
       
-      setEmergencyStatus(prev => ({ ...prev, ambulanceCalled: true }));
+      setEmergencyStatus(prev => ({ ...prev, ambulanceCalled: true, caregiverNotified: true, doctorNotified: true }));
       setAmbulanceDispatched(true);
       
-      alert(isAuto 
-        ? `🚑 Ambulance automatically dispatched to ${locationAddress?.formattedAddress || 'your location'}! ETA: 8-12 minutes` 
-        : `🚑 Ambulance called to ${locationAddress?.formattedAddress || 'your location'}! ETA: 8-12 minutes`
-      );
+      const notificationMessage = isAuto 
+        ? `🚨 Emergency activated! Ambulance dispatched to ${locationAddress?.formattedAddress || 'your location'}. Notifications sent to caregivers and emergency contacts automatically.`
+        : `🚑 Emergency services called to ${locationAddress?.formattedAddress || 'your location'}! Notifications sent immediately.`;
+      
+      alert(notificationMessage);
     } catch (error) {
-      console.error('Error calling ambulance:', error);
-      alert('Failed to call ambulance. Please call 911 directly.');
+      console.error('Error activating emergency:', error);
+      alert('Failed to activate emergency. Please call emergency services directly: 112 (India)');
     }
   };
 
@@ -495,6 +511,9 @@ const EmergencyMode = () => {
           ← Back to Dashboard
         </Button>
       </div>
+      
+      {/* Ambulance Help Component */}
+      <AmbulanceHelp />
     </>
   );
 };

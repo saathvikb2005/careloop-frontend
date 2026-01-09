@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprehensive Patient Health Report</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        /* ==========================================
+           RESET & BASE STYLES
+        ========================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        
+        /* ==========================================
+           ANIMATIONS
+        ========================================== */
+        @keyframes gradientShift {
+            0% { 
+                background-position: 0% 50%; 
+            }
+            50% { 
+                background-position: 100% 50%; 
+            }
+            100% { 
+                background-position: 0% 50%; 
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(0px); 
+            }
+            50% { 
+                transform: translateY(-10px); 
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { 
+                opacity: 1; 
+            }
+            50% { 
+                opacity: 0.7; 
+            }
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes shimmer {
+            0% { 
+                background-position: -1000px 0; 
+            }
+            100% { 
+                background-position: 1000px 0; 
+            }
+        }
+        
+        
+        /* ==========================================
+           BODY & CONTAINER
+        ========================================== */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            padding: 2rem;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3), transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 177, 153, 0.3), transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(186, 230, 253, 0.3), transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            animation: slideIn 0.8s ease-out;
+        }
+        
+        
+        /* ==========================================
+           PATIENT HEADER
+        ========================================== */
+        .patient-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            box-shadow: 
+                0 20px 60px rgba(102, 126, 234, 0.3),
+                0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .patient-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        .patient-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, 
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.5) 50%,
+                rgba(255, 255, 255, 0) 100%);
+            animation: shimmer 3s linear infinite;
+        }
+        
+        .patient-header h1 {
+            font-size: 2.25rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(120deg, #ffffff 0%, #e0e7ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .patient-meta {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            font-size: 0.95rem;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .patient-meta div {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .patient-meta div:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        
+        /* ==========================================
+           SECTION STYLES
+        ========================================== */
+        .section {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+            padding: 2.5rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            box-shadow: 
+                0 10px 40px rgba(0, 0, 0, 0.1),
+                0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg,
+                transparent,
+                rgba(255, 255, 255, 0.3),
+                transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .section:hover::before {
+            left: 100%;
+        }
+        
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.15),
+                0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+        }
+        
+        .section h2 {
+            color: #1f2937;
+            font-size: 1.875rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 50%, transparent 100%);
+            height: 3px;
+            border: none;
+            position: relative;
+        }
+        
+        .section h2::after {
+            content: attr(data-text);
+            position: absolute;
+            top: -2rem;
+            left: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Current Status Card */
+        .current-status {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 50%, #991b1b 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            box-shadow: 
+                0 15px 35px rgba(239, 68, 68, 0.3),
+                0 5px 15px rgba(0, 0, 0, 0.1),
+                0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+            position: relative;
+            overflow: hidden;
+            animation: float 5s ease-in-out infinite;
+        }
+        
+        .current-status::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+            animation: pulse 3s ease-in-out infinite;
+        }
+        
+        .current-status.stable {
+            background: linear-gradient(135deg, #10b981 0%, #059669 50%, #047857 100%);
+            box-shadow: 
+                0 15px 35px rgba(16, 185, 129, 0.3),
+                0 5px 15px rgba(0, 0, 0, 0.1),
+                0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+        }
+        
+        .current-status.warning {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 50%, #b45309 100%);
+            box-shadow: 
+                0 15px 35px rgba(245, 158, 11, 0.3),
+                0 5px 15px rgba(0, 0, 0, 0.1),
+                0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+        }
+
+        .status-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .status-badge {
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.15));
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.25rem;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* Vital Summary Grid */
+        .vital-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .vital-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f9fafb 100%);
+            padding: 1.5rem;
+            border-radius: 16px;
+            border-left: 5px solid #667eea;
+            box-shadow: 
+                0 4px 15px rgba(0, 0, 0, 0.08),
+                0 0 0 1px rgba(102, 126, 234, 0.1) inset;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .vital-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.03) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .vital-card:hover::before {
+            opacity: 1;
+        }
+        
+        .vital-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 
+                0 12px 30px rgba(0, 0, 0, 0.15),
+                0 0 0 1px rgba(102, 126, 234, 0.2) inset;
+            border-left-width: 8px;
+        }
+        
+        .vital-card.abnormal {
+            border-left-color: #ef4444;
+            background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+            box-shadow: 
+                0 4px 15px rgba(239, 68, 68, 0.15),
+                0 0 0 1px rgba(239, 68, 68, 0.1) inset;
+        }
+        
+        .vital-card.abnormal::before {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.05) 0%, transparent 100%);
+        }
+        
+        .vital-card.abnormal:hover {
+            box-shadow: 
+                0 12px 30px rgba(239, 68, 68, 0.25),
+                0 0 0 1px rgba(239, 68, 68, 0.2) inset;
+        }
+        
+        /* ==========================================
+           VITAL CARDS & LABELS
+        ========================================== */
+        .vital-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: #6b7280;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .vital-value {
+            font-size: 1.75rem;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 0.25rem;
+        }
+        
+        .vital-status {
+            font-size: 0.875rem;
+            color: #059669;
+        }
+        
+        .vital-status.abnormal {
+            color: #dc2626;
+        }
+        
+        
+        /* ==========================================
+           RECOMMENDATIONS
+        ========================================== */
+        .recommendations {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 50%, #bfdbfe 100%);
+            padding: 2rem;
+            border-radius: 16px;
+            border-left: 5px solid #3b82f6;
+            box-shadow: 
+                0 10px 25px rgba(59, 130, 246, 0.15),
+                0 0 0 1px rgba(59, 130, 246, 0.1) inset;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .recommendations::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .recommendations h3 {
+            color: #1e40af;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .recommendation-item {
+            padding: 1rem 1.25rem;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(59, 130, 246, 0.15);
+            box-shadow: 0 2px 8px rgba(59, 130, 246, 0.08);
+        }
+        
+        .recommendation-item:hover {
+            transform: translateX(8px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.2);
+            background: linear-gradient(135deg, #ffffff 0%, #dbeafe 100%);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+        
+        .recommendation-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .rec-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+        }
+
+        
+        /* ==========================================
+           HEALTH SUMMARY
+        ========================================== */
+        .health-summary {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 50%, #fcd34d 100%);
+            padding: 2.5rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            border: 2px solid #fbbf24;
+            box-shadow: 
+                0 15px 35px rgba(251, 191, 36, 0.3),
+                0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .health-summary::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0%, transparent 70%);
+            animation: pulse 5s ease-in-out infinite;
+        }
+        
+        .health-summary h3 {
+            color: #78350f;
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .summary-text {
+            color: #92400e;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .conditions-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .condition-badge {
+            padding: 0.75rem 1.25rem;
+            background: linear-gradient(135deg, #ffffff 0%, #fef3c7 100%);
+            border-radius: 25px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #78350f;
+            box-shadow: 
+                0 4px 12px rgba(120, 53, 15, 0.15),
+                0 0 0 1px rgba(251, 191, 36, 0.3) inset;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(251, 191, 36, 0.5);
+        }
+        
+        .condition-badge:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 
+                0 8px 20px rgba(120, 53, 15, 0.25),
+                0 0 0 1px rgba(251, 191, 36, 0.5) inset;
+        }
+
+        
+        /* ==========================================
+           CHARTS SECTION
+        ========================================== */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .chart-container {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(249, 250, 251, 0.95) 100%);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.1),
+                0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(102, 126, 234, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .chart-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .chart-container:hover {
+            transform: translateY(-8px);
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.15),
+                0 0 0 1px rgba(102, 126, 234, 0.2) inset;
+        }
+        
+        .chart-container h3 {
+            color: #1f2937;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .chart-wrapper {
+            position: relative;
+            height: 300px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.02) 0%, transparent 100%);
+            border-radius: 12px;
+            padding: 1rem;
+        }
+
+        
+        /* ==========================================
+           PAST REPORTS
+        ========================================== */
+        .past-report {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(249, 250, 251, 0.95) 100%);
+            padding: 2rem;
+            border-radius: 18px;
+            margin-bottom: 2rem;
+            border: 2px solid #e5e7eb;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .past-report::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .past-report:hover {
+            transform: translateX(8px);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.2);
+            border-color: #667eea;
+        }
+        
+        .past-report:hover::before {
+            opacity: 1;
+        }
+        
+        /* ==========================================
+           REPORT BADGES & HEADERS
+        ========================================== */
+        .report-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .report-date {
+            font-size: 1.125rem;
+            font-weight: bold;
+            color: #1f2937;
+        }
+        
+        .report-badge {
+            padding: 0.5rem 1.25rem;
+            border-radius: 25px;
+            font-size: 0.875rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        .report-badge:hover {
+            transform: scale(1.08);
+        }
+        .report-badge.critical {
+            background: linear-gradient(135deg, #fecaca 0%, #fca5a5 100%);
+            color: #7f1d1d;
+            border-color: #ef4444;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        }
+        .report-badge.warning {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            color: #78350f;
+            border-color: #f59e0b;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+        }
+        .report-badge.stable {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            color: #065f46;
+            border-color: #10b981;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+        .report-badge.improved {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            color: #1e40af;
+            border-color: #3b82f6;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+        
+        /* ==========================================
+           REPORT VITALS & ITEMS
+        ========================================== */
+        .report-vitals {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: #f9fafb;
+            border-radius: 8px;
+        }
+        
+        .report-vital-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .report-vital-label {
+            font-size: 0.75rem;
+            color: #6b7280;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        
+        .report-vital-value {
+            font-size: 1.125rem;
+            font-weight: bold;
+            color: #1f2937;
+        }
+        
+        .report-summary {
+            background: #f3f4f6;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        
+        .report-summary p {
+            color: #374151;
+            line-height: 1.6;
+        }
+        
+        .report-recommendations {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .report-rec-item {
+            display: flex;
+            align-items: start;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: #4b5563;
+        }
+        
+        .report-rec-item span {
+            flex-shrink: 0;
+        }
+        
+        
+        
+        /* ==========================================
+           TREND INDICATORS
+        ========================================== */
+        .trend-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.875rem;
+            padding: 0.375rem 0.75rem;
+            border-radius: 20px;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .trend-indicator:hover {
+            transform: scale(1.1);
+        }
+        
+        .trend-up {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            color: #991b1b;
+            border-color: rgba(153, 27, 27, 0.2);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        .trend-down {
+            background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+            color: #166534;
+            border-color: rgba(22, 101, 52, 0.2);
+        }
+        
+        .trend-stable {
+            background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+            color: #3730a3;
+            border-color: rgba(55, 48, 163, 0.2);
+        }
+        
+        
+        /* ==========================================
+           RESPONSIVE MEDIA QUERIES
+        ========================================== */
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+            .patient-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            body {
+                padding: 1rem;
+            }
+            .patient-header {
+                padding: 1.5rem;
+            }
+            .section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Patient Header -->
+        <div class="patient-header">
+            <h1>👤 John Doe - Comprehensive Health Report</h1>
+            <div class="patient-meta">
+                <div>📅 <strong>DOB:</strong> March 15, 1954 (Age: 71)</div>
+                <div>🩸 <strong>Blood Type:</strong> O+</div>
+                <div>⚕️ <strong>MRN:</strong> P-2026-001</div>
+                <div>📍 <strong>Location:</strong> New York, NY</div>
+                <div>📞 <strong>Emergency:</strong> +1 (555) 123-4567</div>
+            </div>
+        </div>
+
+        <!-- Current Analysis -->
+        <div class="section">
+            <h2>📊 Current Analysis - Latest Reading</h2>
+            <p style="color: #6b7280; margin-bottom: 1.5rem;">📅 <strong>Recorded:</strong> January 9, 2026 at 10:30 AM (5 minutes ago)</p>
+
+            <div class="current-status">
+                <div class="status-header">
+                    <h3 style="margin: 0; font-size: 1.5rem;">⚠️ CRITICAL - Immediate Attention Required</h3>
+                    <div class="status-badge">🔴 HIGH RISK</div>
+                </div>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;">
+                    <div class="trend-indicator trend-up">📈 Trending Upward: +18.5%</div>
+                    <div style="background: rgba(255,255,255,0.2); padding: 0.5rem 1rem; border-radius: 8px;">
+                        <strong>Compared to Previous:</strong> WORSENED
+                    </div>
+                </div>
+            </div>
+
+            <div class="vital-grid">
+                <div class="vital-card abnormal">
+                    <div class="vital-label">💓 Heart Rate</div>
+                    <div class="vital-value">105 bpm</div>
+                    <div class="vital-status abnormal">⚠️ Above Normal (60-100)</div>
+                </div>
+                <div class="vital-card abnormal">
+                    <div class="vital-label">🩸 Blood Pressure</div>
+                    <div class="vital-value">158/98 mmHg</div>
+                    <div class="vital-status abnormal">⚠️ Hypertension Stage 2</div>
+                </div>
+                <div class="vital-card abnormal">
+                    <div class="vital-label">🍬 Blood Sugar</div>
+                    <div class="vital-value">195 mg/dL</div>
+                    <div class="vital-status abnormal">⚠️ Hyperglycemia</div>
+                </div>
+                <div class="vital-card abnormal">
+                    <div class="vital-label">🌡️ Temperature</div>
+                    <div class="vital-value">38.4°C</div>
+                    <div class="vital-status abnormal">⚠️ Fever Detected</div>
+                </div>
+                <div class="vital-card abnormal">
+                    <div class="vital-label">💨 SpO2</div>
+                    <div class="vital-value">91%</div>
+                    <div class="vital-status abnormal">⚠️ Below Target (95%+)</div>
+                </div>
+                <div class="vital-card">
+                    <div class="vital-label">⚖️ Weight</div>
+                    <div class="vital-value">78.5 kg</div>
+                    <div class="vital-status">✓ Within Range</div>
+                </div>
+            </div>
+
+            <!-- Recommendations -->
+            <div class="recommendations">
+                <h3>💡 Critical Recommendations</h3>
+                <div class="recommendation-item">
+                    <span class="rec-icon">🚨</span>
+                    <div>
+                        <strong>IMMEDIATE:</strong> Contact healthcare provider immediately. Blood pressure (158/98) indicates Stage 2 hypertension requiring urgent evaluation.
+                    </div>
+                </div>
+                <div class="recommendation-item">
+                    <span class="rec-icon">💊</span>
+                    <div>
+                        <strong>MEDICATION:</strong> Check if prescribed blood pressure and diabetes medications have been taken today. Do not double dose.
+                    </div>
+                </div>
+                <div class="recommendation-item">
+                    <span class="rec-icon">🌡️</span>
+                    <div>
+                        <strong>FEVER MANAGEMENT:</strong> Temperature at 38.4°C (101.1°F) combined with low oxygen. Monitor for infection symptoms and consider COVID-19 testing.
+                    </div>
+                </div>
+                <div class="recommendation-item">
+                    <span class="rec-icon">💨</span>
+                    <div>
+                        <strong>OXYGEN LEVELS:</strong> SpO2 at 91% is concerning. Ensure proper positioning (sitting upright), practice deep breathing, avoid strenuous activity.
+                    </div>
+                </div>
+                <div class="recommendation-item">
+                    <span class="rec-icon">🍬</span>
+                    <div>
+                        <strong>BLOOD SUGAR:</strong> Elevated at 195 mg/dL. Avoid sugary foods, stay hydrated, and monitor glucose levels every 2 hours.
+                    </div>
+                </div>
+                <div class="recommendation-item">
+                    <span class="rec-icon">📞</span>
+                    <div>
+                        <strong>MONITORING:</strong> Recheck all vitals in 1 hour. If symptoms worsen or SpO2 drops below 90%, call 911 immediately.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Health Summary -->
+        <div class="section">
+            <h2>📋 Patient Health Summary</h2>
+            <div class="health-summary">
+                <h3>⚕️ Overall Health Status: MODERATE RISK</h3>
+                <div class="summary-text">
+                    <p><strong>John Doe</strong> is a 71-year-old male patient with a history of <strong>Type 2 Diabetes</strong> and <strong>Hypertension</strong>. 
+                    Current health analysis shows concerning trends over the past 7 days with multiple vital signs trending outside optimal ranges.</p>
+                    
+                    <p style="margin-top: 1rem;"><strong>Key Concerns:</strong></p>
+                    <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                        <li>Blood pressure has increased by 22% compared to 30-day average (baseline: 128/82 mmHg)</li>
+                        <li>Blood glucose levels showing poor control with 4 out of 7 readings above 180 mg/dL</li>
+                        <li>New onset fever (38.4°C) with decreased oxygen saturation (91%) suggests possible respiratory infection</li>
+                        <li>Heart rate variability increased, indicating physiological stress response</li>
+                        <li>Weight stable but BMI remains in overweight category (28.3)</li>
+                    </ul>
+
+                    <p style="margin-top: 1rem;"><strong>Positive Indicators:</strong></p>
+                    <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                        <li>Regular vital monitoring compliance - 100% adherence over past 30 days</li>
+                        <li>Medication adherence improved to 95% (from 87% previous month)</li>
+                        <li>Patient responsive to treatment adjustments</li>
+                        <li>Active emergency contact system in place with 2 caregivers</li>
+                    </ul>
+
+                    <p style="margin-top: 1rem;"><strong>Care Plan Review:</strong> Based on current deterioration, recommend immediate telehealth consultation 
+                    with primary care physician. Consider temporary medication adjustment and schedule in-person evaluation within 48 hours. 
+                    Continue monitoring every 4 hours until vitals stabilize.</p>
+                </div>
+
+                <div class="conditions-list">
+                    <div class="condition-badge">💊 Type 2 Diabetes (Diagnosed: 2018)</div>
+                    <div class="condition-badge">🩸 Hypertension (Diagnosed: 2015)</div>
+                    <div class="condition-badge">❤️ Hyperlipidemia (Diagnosed: 2019)</div>
+                    <div class="condition-badge">🦴 Osteoarthritis (Diagnosed: 2020)</div>
+                    <div class="condition-badge">⚠️ Allergies: Penicillin</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Health Trends Charts -->
+        <div class="section">
+            <h2>📈 Health Trends & Analytics (Past 30 Days)</h2>
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <h3>💓 Heart Rate Trend</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="heartRateChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <h3>🩸 Blood Pressure Trend</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="bloodPressureChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <h3>🍬 Blood Sugar Levels</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="bloodSugarChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <h3>💨 Oxygen Saturation</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="spo2Chart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Past Reports -->
+        <div class="section">
+            <h2>📚 Past Reports History (Last 5 Readings)</h2>
+
+            <!-- Report 1 - 2 Hours Ago - Warning -->
+            <div class="past-report">
+                <div class="report-header">
+                    <div class="report-date">📅 January 9, 2026 - 8:30 AM (2 hours ago)</div>
+                    <div class="report-badge warning">⚠️ WARNING</div>
+                </div>
+                <div class="report-vitals">
+                    <div class="report-vital-item">
+                        <span class="report-vital-label">💓 Heart Rate</span>
+                        <span class="report-vital-value">92 bpm <span class="trend-indicator trend-up">↑</span></span>
+                    </div>
+                    <div class="report-vital-item">
+                        <span class="report-vital-label">🩸 Blood Pressure</span>
+                        <span class="report-vital-value">145/88 mmHg <span class="trend-indicator trend-up">↑</span></span>
+                    </div>
+                    <div class="report-vital-item">
+                        <span class="report-vital-label">🍬 Blood Sugar</span>
+                        <span class="report-vital-value">172 mg/dL <span class="trend-indicator trend-up">↑</span></span>
+                    </div>
+                    <div class="report-vital-item">
+                        <span class="report-vital-label">🌡️ Temperature</span>
+                        <span class="report-vital-value">37.8°C <span class="trend-indicator trend-up">↑</span></span>
+                    </div>
+                    <div class="report-vital-item">
+                        <span class="report-vital-label">💨 SpO2</span>
+                        <span class="report-vital-value">94% <span class="trend-indicator trend-down">↓</span></span>
+                    </div>
+                </div>
+                <div class="report-summary">
+                    <p><strong>Summary:</strong> Early warning signs detected. Blood pressure elevated to Stage 1 hypertension levels. Blood glucose above target range. 
+                    Temperature slightly elevated suggesting possible infection onset. Oxygen saturation borderline - requires monitoring. Patient reported feeling "slightly tired" 
+                    but no acute symptoms at the time.</p>
+                </div>
+                <div class="report-recommendations">
+                    <div class="report-rec-item">
+                        <span>💊</span>
+                        <span>Verify medication compliance for hypertension and diabetes management</span>
+                    </div>
+                    <div class="report-rec-item">
+                        <span>🔍</span>
+                        <span>Increase monitoring frequency to every 2 hours</span>
+                    </div>
+                    <div class="report-rec-item">
+                        <span>📞</span>
+                        <span>Contact healthcare provider if symptoms worsen</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Report 2 - Yesterday Evening - Stable -->
+            <div class="past-report">
+                <div class="report-header">
+                    <div class="report-date">📅 January 8, 2026 - 8:00 PM (14 hours ago)</div>
+                    <div class="report-badge stable">✓ STABLE</div>
+                </div>
+                <div class="report-vitals">
+                    <div class="report-vital-item">
+                        <span class="report-vital-label">💓 Heart Rate</span>
+                        <span class="report-vital-value">78 bpm <span class="trend-indicator trend-stable">→</span></span>
+                    </div>
+                    <div class="report-vital-item">
+                        <span class="report-vital-label">🩸 Blood Pressure</span>
+                        <span class="report-vital-value">128/82 mmHg <span class="trend-indicator trend-stable">→</span></span>
+                    </div>
+                    <div class="report-vital-item">
+                        <span class="report-vital-label">🍬 Blood Sugar</span>
+                        <span class="report-vital-value">135 mg/dL <span class="trend-indicator trend-stable">→</span></span>
+                    </div>
+                    <div class="report-vital-item">
+                        <span class="report-vital-label">🌡️ Temperature</span>
+                        <span class="report-vital-value">36.9°C <span class="trend-indicator trend-stable">→</span></span>
+                    </div>
+                    <div class="report-vital-item">
+                        <span class="report-vital-label">💨 SpO2</span>
+                        <span class="report-vital-value">97% <span class="trend-indicator trend-stable">→</span></span>
+                    </div>
+                </div>
+                <div class="report-summary">
+                    <p><strong>Summary:</strong> All vitals within acceptable ranges. Blood pressure controlled at target levels. Blood glucose slightly elevated post-dinner 
+                    but within acceptable limits. Temperature normal. Oxygen saturation excellent. Patient reported feeling well with no complaints. Continued adherence to 
+                    medication schedule and dietary recommendations showing positive results.</p>
+                </div>
+                <div class="report-recommendations">
+                    <div class="report-rec-item">
+                        <span>✅</span>
+                        <span>Continue current medication regimen without changes</span>
+                    </div>
+                    <div class="report-rec-item">
+                        <span>🥗</span>
+                        <span>Maintain current diet plan - showing good control</span>
+                    </div>
+                    <div class="report-rec-item">
+                        <span>🏃</span>
+                        <span>Continue daily 20-minute walks as prescribed</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Report 3 - Yesterday Morning - Improved -->
+            <div class="past-report">
+                <div class="report-header">
+                    <div class="report-date">📅 January 8, 2026 - 8:00 AM (26 hours ago)</div>
+                    <div class="report-badge improved">📈 IMPROVED</div>
+                </div>
+                <div class="report-vitals">
+                    <div class="report-vital-item">
+                        <span class="report-vital-label">💓 Heart Rate</span>
+                        <span class="report-vital-value">74 bpm <span class="trend-indicator trend-down">↓</span></span>
+                    </div>
+                    <div class="report-vital-item">
+                        <span class="report-vital-label">🩸 Blood Pressure</span>
+                        <span class="report-vital-value">122/78 mmHg <span class="trend-indicator trend-down">↓</span></span>
+                    </div>
+                    <div class="report-vital-item">
+                        <span class="report-vital-label">🍬 Blood Sugar</span>
+                        <span class="report-vital-value">108 mg/dL <span class="trend-indicator trend-down">↓</span></span>
+                    </div>
+                    <div class="report-vital-item">
+                        <span class="report-vital-label">🌡️ Temperature</span>
+                        <span class="report-vital-value">36.7°C <span class="trend-indicator trend-stable">→</span></span>
+                    </div>
+                    <div class="report-vital-item">
+                        <span class="report-vital-label">💨 SpO2</span>
+                        <span class="report-vital-value">98% <span class="trend-indicator trend-up">↑</span></span>
+                    </div>
+                </div>
+                <div class="report-summary">
+                    <p><strong>Summary:</strong> Significant improvement across all vital parameters compared to previous week. Blood pressure decreased to optimal levels 
+                    (122/78 mmHg). Fasting blood glucose at 108 mg/dL shows excellent overnight control. Heart rate normal and resting. Temperature normal. Oxygen saturation 
+                    excellent at 98%. Patient reported restful sleep and feeling energized. Recent medication adjustment showing positive effects.</p>
+                </div>
+                <div class="report-recommendations">
+                    <div class="report-rec-item">
+                        <span>🎉</span>
+                        <span>Excellent progress! Medication adjustment working well</span>
+                    </div>
+                    <div class="report-rec-item">
+                        <span>📊</span>
+                        <span>Continue monitoring at current frequency (twice daily)</span>
+                    </div>
+                    <div class="report-rec-item">
+                        <span>💪</span>
+                        <span>Patient lifestyle modifications showing positive impact</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Report 4 - 2 Days Ago - Warning -->
+            <div class="past-report">
+                <div class="report-header">
+                    <div class="report-date">📅 January 7, 2026 - 6:00 PM (40 hours ago)</div>
+                    <div class="report-badge warning">⚠️ WARNING</div>
+                </div>
+                <div class="report-vitals">
+                    <div class="report-vital-item">
+                        <span class="report-vital-label">💓 Heart Rate</span>
+                        <span class="report-vital-value">88 bpm <span class="trend-indicator trend-up">↑</span></span>
+                    </div>
+                    <div class="report-vital-item">
+                        <span class="report-vital-label">🩸 Blood Pressure</span>
+                        <span class="report-vital-value">142/90 mmHg <span class="trend-indicator trend-up">↑</span></span>
+                    </div>
+                    <div class="report-vital-item">
+                        <span class="report-vital-label">🍬 Blood Sugar</span>
+                        <span class="report-vital-value">188 mg/dL <span class="trend-indicator trend-up">↑</span></span>
+                    </div>
+                    <div class="report-vital-item">
+                        <span class="report-vital-label">🌡️ Temperature</span>
+                        <span class="report-vital-value">36.8°C <span class="trend-indicator trend-stable">→</span></span>
+                    </div>
+                    <div class="report-vital-item">
+                        <span class="report-vital-label">💨 SpO2</span>
+                        <span class="report-vital-value">96% <span class="trend-indicator trend-stable">→</span></span>
+                    </div>
+                </div>
+                <div class="report-summary">
+                    <p><strong>Summary:</strong> Elevated blood pressure (142/90 mmHg) approaching Stage 2 hypertension. Post-meal blood glucose significantly elevated 
+                    at 188 mg/dL indicating poor glycemic control. Heart rate elevated possibly due to stress or dietary indiscretion. Patient admitted to consuming 
+                    higher sodium meal at restaurant. Temperature and oxygen normal. This reading prompted medication review and dietary counseling.</p>
+                </div>
+                <div class="report-recommendations">
+                    <div class="report-rec-item">
+                        <span>💊</span>
+                        <span>Medication dosage adjusted - Lisinopril increased to 20mg</span>
+                    </div>
+                    <div class="report-rec-item">
+                        <span>🧂</span>
+                        <span>Dietary counseling provided - reduce sodium intake to <2000mg/day</span>
+                    </div>
+                    <div class="report-rec-item">
+                        <span>📱</span>
+                        <span>Scheduled follow-up telehealth visit for 2 days later</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Report 5 - 3 Days Ago - Stable -->
+            <div class="past-report">
+                <div class="report-header">
+                    <div class="report-date">📅 January 6, 2026 - 9:00 AM (3 days ago)</div>
+                    <div class="report-badge stable">✓ STABLE</div>
+                </div>
+                <div class="report-vitals">
+                    <div class="report-vital-item">
+                        <span class="report-vital-label">💓 Heart Rate</span>
+                        <span class="report-vital-value">76 bpm <span class="trend-indicator trend-stable">→</span></span>
+                    </div>
+                    <div class="report-vital-item">
+                        <span class="report-vital-label">🩸 Blood Pressure</span>
+                        <span class="report-vital-value">126/80 mmHg <span class="trend-indicator trend-stable">→</span></span>
+                    </div>
+                    <div class="report-vital-item">
+                        <span class="report-vital-label">🍬 Blood Sugar</span>
+                        <span class="report-vital-value">115 mg/dL <span class="trend-indicator trend-stable">→</span></span>
+                    </div>
+                    <div class="report-vital-item">
+                        <span class="report-vital-label">🌡️ Temperature</span>
+                        <span class="report-vital-value">36.6°C <span class="trend-indicator trend-stable">→</span></span>
+                    </div>
+                    <div class="report-vital-item">
+                        <span class="report-vital-label">💨 SpO2</span>
+                        <span class="report-vital-value">97% <span class="trend-indicator trend-stable">→</span></span>
+                    </div>
+                </div>
+                <div class="report-summary">
+                    <p><strong>Summary:</strong> Baseline stable reading. All vitals within target ranges for patient's age and conditions. Blood pressure well controlled 
+                    at 126/80 mmHg. Fasting blood glucose at 115 mg/dL shows good overnight control. Heart rate normal. Temperature and oxygen saturation normal. Patient 
+                    reported feeling well, good energy levels, and compliance with all medications. This reading represents the target baseline we aim to maintain.</p>
+                </div>
+                <div class="report-recommendations">
+                    <div class="report-rec-item">
+                        <span>✅</span>
+                        <span>Maintain current treatment plan - showing good results</span>
+                    </div>
+                    <div class="report-rec-item">
+                        <span>📅</span>
+                        <span>Continue regular monitoring schedule (morning and evening)</span>
+                    </div>
+                    <div class="report-rec-item">
+                        <span>👨‍⚕️</span>
+                        <span>Next routine physician visit scheduled in 2 weeks</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Health Metrics Overview -->
+        <div class="section">
+            <h2>📊 30-Day Health Metrics Summary</h2>
+            <div style="background: #f9fafb; padding: 1.5rem; border-radius: 8px;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                    <div>
+                        <h4 style="color: #1f2937; margin-bottom: 1rem;">💓 Heart Rate</h4>
+                        <div style="font-size: 0.875rem; color: #4b5563; line-height: 1.8;">
+                            <div><strong>Average:</strong> 82 bpm</div>
+                            <div><strong>Min:</strong> 68 bpm</div>
+                            <div><strong>Max:</strong> 105 bpm</div>
+                            <div><strong>Trend:</strong> <span class="trend-indicator trend-up">↑ Increasing</span></div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 style="color: #1f2937; margin-bottom: 1rem;">🩸 Blood Pressure</h4>
+                        <div style="font-size: 0.875rem; color: #4b5563; line-height: 1.8;">
+                            <div><strong>Average:</strong> 135/85 mmHg</div>
+                            <div><strong>Min:</strong> 118/72 mmHg</div>
+                            <div><strong>Max:</strong> 158/98 mmHg</div>
+                            <div><strong>Trend:</strong> <span class="trend-indicator trend-up">↑ Increasing</span></div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 style="color: #1f2937; margin-bottom: 1rem;">🍬 Blood Sugar</h4>
+                        <div style="font-size: 0.875rem; color: #4b5563; line-height: 1.8;">
+                            <div><strong>Average:</strong> 148 mg/dL</div>
+                            <div><strong>Min:</strong> 95 mg/dL</div>
+                            <div><strong>Max:</strong> 195 mg/dL</div>
+                            <div><strong>Trend:</strong> <span class="trend-indicator trend-up">↑ Fluctuating High</span></div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 style="color: #1f2937; margin-bottom: 1rem;">💨 SpO2</h4>
+                        <div style="font-size: 0.875rem; color: #4b5563; line-height: 1.8;">
+                            <div><strong>Average:</strong> 96%</div>
+                            <div><strong>Min:</strong> 91%</div>
+                            <div><strong>Max:</strong> 99%</div>
+                            <div><strong>Trend:</strong> <span class="trend-indicator trend-down">↓ Decreasing</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div style="text-align: center; padding: 2rem; color: #6b7280; font-size: 0.875rem;">
+            <p><strong>CareLoop Health Monitoring System</strong></p>
+            <p>Report Generated: January 9, 2026 at 10:35 AM EST</p>
+            <p>For questions or concerns, contact: <strong>support@careloop.health</strong> | Emergency: <strong>911</strong></p>
+        </div>
+    </div>
+
+    <script>
+        // Generate 30 days of sample data
+        const generateDates = (days) => {
+            const dates = [];
+            for (let i = days; i >= 0; i--) {
+                const date = new Date();
+                date.setDate(date.getDate() - i);
+                dates.push(date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }));
+            }
+            return dates;
+        };
+
+        const dates = generateDates(30);
+
+        // Heart Rate Chart
+        const hrCtx = document.getElementById('heartRateChart').getContext('2d');
+        new Chart(hrCtx, {
+            type: 'line',
+            data: {
+                labels: dates,
+                datasets: [{
+                    label: 'Heart Rate (bpm)',
+                    data: [72, 74, 76, 78, 75, 73, 77, 79, 81, 78, 76, 74, 75, 77, 80, 82, 84, 83, 81, 85, 88, 86, 84, 82, 80, 78, 74, 88, 92, 105],
+                    borderColor: '#ef4444',
+                    backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }, {
+                    label: 'Normal Range (60-100)',
+                    data: Array(31).fill(80),
+                    borderColor: '#10b981',
+                    borderDash: [5, 5],
+                    pointRadius: 0,
+                    fill: false
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: true, position: 'top' }
+                },
+                scales: {
+                    y: { beginAtZero: false, min: 60, max: 110 }
+                }
+            }
+        });
+
+        // Blood Pressure Chart
+        const bpCtx = document.getElementById('bloodPressureChart').getContext('2d');
+        new Chart(bpCtx, {
+            type: 'line',
+            data: {
+                labels: dates,
+                datasets: [{
+                    label: 'Systolic',
+                    data: [122, 124, 120, 126, 128, 125, 123, 130, 132, 128, 126, 124, 128, 135, 138, 140, 142, 138, 136, 140, 145, 142, 138, 135, 128, 122, 142, 145, 158],
+                    borderColor: '#dc2626',
+                    backgroundColor: 'rgba(220, 38, 38, 0.1)',
+                    tension: 0.4
+                }, {
+                    label: 'Diastolic',
+                    data: [78, 80, 76, 82, 84, 80, 78, 82, 85, 82, 80, 78, 82, 85, 86, 88, 90, 86, 84, 88, 90, 88, 85, 82, 82, 78, 90, 88, 98],
+                    borderColor: '#f59e0b',
+                    backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: true, position: 'top' }
+                },
+                scales: {
+                    y: { beginAtZero: false, min: 60, max: 180 }
+                }
+            }
+        });
+
+        // Blood Sugar Chart
+        const bsCtx = document.getElementById('bloodSugarChart').getContext('2d');
+        new Chart(bsCtx, {
+            type: 'bar',
+            data: {
+                labels: dates,
+                datasets: [{
+                    label: 'Blood Sugar (mg/dL)',
+                    data: [108, 115, 110, 118, 125, 120, 112, 130, 145, 135, 128, 122, 135, 150, 165, 158, 170, 162, 155, 168, 188, 175, 165, 158, 135, 108, 188, 172, 195],
+                    backgroundColor: dates.map((_, i) => {
+                        const values = [108, 115, 110, 118, 125, 120, 112, 130, 145, 135, 128, 122, 135, 150, 165, 158, 170, 162, 155, 168, 188, 175, 165, 158, 135, 108, 188, 172, 195];
+                        return values[i] > 180 ? '#dc2626' : values[i] > 140 ? '#f59e0b' : '#10b981';
+                    })
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: true, position: 'top' }
+                },
+                scales: {
+                    y: { beginAtZero: false, min: 80, max: 220 }
+                }
+            }
+        });
+
+        // SpO2 Chart
+        const spo2Ctx = document.getElementById('spo2Chart').getContext('2d');
+        new Chart(spo2Ctx, {
+            type: 'line',
+            data: {
+                labels: dates,
+                datasets: [{
+                    label: 'SpO2 (%)',
+                    data: [98, 97, 98, 99, 98, 97, 98, 98, 97, 98, 97, 98, 97, 97, 96, 97, 96, 97, 96, 96, 96, 95, 96, 97, 97, 98, 96, 94, 91],
+                    borderColor: '#3b82f6',
+                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }, {
+                    label: 'Target (95%)',
+                    data: Array(31).fill(95),
+                    borderColor: '#10b981',
+                    borderDash: [5, 5],
+                    pointRadius: 0,
+                    fill: false
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: true, position: 'top' }
+                },
+                scales: {
+                    y: { beginAtZero: false, min: 85, max: 100 }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

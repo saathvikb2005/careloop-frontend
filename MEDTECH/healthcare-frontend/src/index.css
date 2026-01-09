@@ -1,0 +1,100 @@
+/* Global CSS Reset - Apply to all elements */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+/* Reset HTML and Body */
+html, body, #root {
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Reset all button styles */
+button {
+  all: unset;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+/* Reset all input styles */
+input,
+textarea,
+select {
+  all: unset;
+  box-sizing: border-box;
+  display: block;
+}
+
+/* Reset all div defaults */
+div {
+  display: block;
+}
+
+/* Reset lists */
+ul, ol {
+  list-style: none;
+}
+
+/* Reset links */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Reset headings */
+h1, h2, h3, h4, h5, h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/* Reset paragraphs */
+p {
+  margin: 0;
+}
+
+/* Reset images */
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Reset tables */
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+/* App container full height */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* full viewport */
+  background-color: #f9f9f9; /* or your dark theme */
+}
+
+/* Main content grows to fill screen */
+.main-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+/* Footer sticks to bottom */
+.footer {
+  background: #f1f1f1;
+  text-align: center;
+  padding: 1rem;
+  font-size: 14px;
+  color: #555;
+}

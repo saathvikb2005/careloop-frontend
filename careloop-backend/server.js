@@ -18,6 +18,7 @@ const emergencyRoutes = require('./routes/emergency');
 const medicalRoutes = require('./routes/medical');
 const vitalsRoutes = require('./routes/vitals');
 const notificationRoutes = require('./routes/notifications');
+const caregiverRoutes = require('./routes/caregivers');
 
 // Import middleware
 const { authenticate } = require('./middleware/auth');
@@ -129,6 +130,7 @@ app.get('/api/health', (req, res) => {
  */
 app.use('/api/auth', authRoutes);
 app.use('/api/users', authenticate, userRoutes);
+app.use('/api/caregivers', authenticate, caregiverRoutes);
 app.use('/api/alerts', authenticate, alertRoutes);
 app.use('/api/emergency', authenticate, emergencyRoutes);
 app.use('/api/medical', authenticate, medicalRoutes);

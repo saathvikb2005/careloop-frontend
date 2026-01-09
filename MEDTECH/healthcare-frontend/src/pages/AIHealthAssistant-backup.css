@@ -1,0 +1,1148 @@
+/* ===============================================
+   AI HEALTH ASSISTANT - MODERN PROFESSIONAL DESIGN
+   =============================================== */
+
+/* CSS Variables for Consistency */
+:root {
+  --primary-color: #2563eb !important;
+  --primary-dark: #1d4ed8 !important;
+  --secondary-color: #64748b !important;
+  --success-color: #10b981 !important;
+  --warning-color: #f59e0b !important;
+  --danger-color: #ef4444 !important;
+  --info-color: #06b6d4 !important;
+  --background-color: #f8fafc !important;
+  --surface-color: #ffffff !important;
+  --border-color: #e2e8f0 !important;
+  --text-primary: #000000 !important;
+  --text-secondary: #1f2937 !important;
+  --text-muted: #4b5563 !important;
+  --border-radius: 12px !important;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1) !important;
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1) !important;
+  --transition: all 0.2s ease !important;
+}
+
+/* Main Container */
+.ai-health-assistant {
+  padding: 2rem !important;
+  max-width: 1400px !important;
+  margin: 0 auto !important;
+  background: var(--background-color) !important;
+  min-height: 100vh !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif !important;
+}
+
+/* Enhanced Header Section */
+.assistant-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  border-radius: 20px !important;
+  padding: 3rem 2rem !important;
+  color: white !important;
+  margin-bottom: 2rem !important;
+  box-shadow: var(--shadow-xl) !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.assistant-header::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>') !important;
+  pointer-events: none !important;
+}
+
+.header-content {
+  display: flex !important;
+  align-items: center !important;
+  gap: 2rem !important;
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+.header-icon-container {
+  position: relative !important;
+  background: rgba(255,255,255,0.15) !important;
+  padding: 1.5rem !important;
+  border-radius: 20px !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+.header-icon {
+  display: block !important;
+  color: white !important;
+}
+
+.ai-pulse {
+  position: absolute !important;
+  top: -10px !important;
+  right: -10px !important;
+  width: 20px !important;
+  height: 20px !important;
+  background: #10b981 !important;
+  border-radius: 50% !important;
+  animation: pulse 2s infinite !important;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1 !important;
+    transform: scale(1) !important;
+  }
+  50% {
+    opacity: 0.7 !important;
+    transform: scale(1.1) !important;
+  }
+}
+
+.header-text {
+  flex: 1 !important;
+}
+
+.assistant-header h1 {
+  font-size: 2.75rem !important;
+  margin-bottom: 0.75rem !important;
+  font-weight: 700 !important;
+  color: white !important;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
+}
+
+.assistant-header p {
+  font-size: 1.25rem !important;
+  opacity: 0.95 !important;
+  margin-bottom: 1.5rem !important;
+  line-height: 1.6 !important;
+  color: white !important;
+}
+
+.header-stats {
+  display: flex !important;
+  gap: 2rem !important;
+}
+
+.stat-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  background: rgba(255,255,255,0.1) !important;
+  padding: 0.75rem 1.25rem !important;
+  border-radius: 25px !important;
+  backdrop-filter: blur(5px) !important;
+  border: 1px solid rgba(255,255,255,0.2) !important;
+  color: white !important;
+  font-weight: 500 !important;
+  font-size: 0.875rem !important;
+}
+
+/* Enhanced Tab Navigation */
+.ai-health-assistant .tab-navigation {
+  margin-bottom: 2rem !important;
+  background: white !important;
+  border-radius: 16px !important;
+  padding: 0.5rem !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08) !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+.ai-health-assistant .tabs-container {
+  display: flex !important;
+  gap: 0.5rem !important;
+}
+
+.ai-health-assistant .tab-btn {
+  flex: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.75rem !important;
+  padding: 1rem 1.5rem !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 12px !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+  text-align: left !important;
+  position: relative !important;
+}
+
+.ai-health-assistant .tab-btn:hover {
+  background: #f1f5f9 !important;
+  transform: translateY(-1px) !important;
+}
+
+.ai-health-assistant .tab-btn.active {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6) !important;
+  color: white !important;
+  box-shadow: 0 8px 25px rgba(99,102,241,0.3) !important;
+}
+
+.ai-health-assistant .tab-icon {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 10px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #f1f5f9 !important;
+  color: #64748b !important;
+  transition: all 0.3s ease !important;
+  flex-shrink: 0 !important;
+}
+
+.ai-health-assistant .tab-btn:hover .tab-icon {
+  background: #e2e8f0 !important;
+  color: #6366f1 !important;
+}
+
+.ai-health-assistant .tab-btn.active .tab-icon {
+  background: rgba(255,255,255,0.2) !important;
+  color: white !important;
+}
+
+.ai-health-assistant .tab-content {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.25rem !important;
+  min-width: 0 !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.ai-health-assistant .tab-title {
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  color: #1e293b !important;
+  transition: color 0.3s ease !important;
+  white-space: nowrap !important;
+}
+
+.ai-health-assistant .tab-btn:hover .tab-title {
+  color: #6366f1 !important;
+}
+
+.ai-health-assistant .tab-btn.active .tab-title {
+  color: white !important;
+}
+
+.ai-health-assistant .tab-subtitle {
+  font-size: 0.875rem !important;
+  color: #64748b !important;
+  transition: color 0.3s ease !important;
+  white-space: nowrap !important;
+}
+
+.ai-health-assistant .tab-btn:hover .tab-subtitle {
+  color: #6366f1 !important;
+}
+
+.ai-health-assistant .tab-btn.active .tab-subtitle {
+  color: rgba(255,255,255,0.8) !important;
+}
+
+/* Chat Container */
+.ai-health-assistant .chat-container {
+  background: white !important;
+  border-radius: 20px !important;
+  padding: 2.5rem !important;
+  box-shadow: var(--shadow-lg) !important;
+  min-height: 600px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  border: 1px solid var(--border-color) !important;
+}
+
+.chat-messages {
+  flex: 1 !important;
+  overflow-y: auto !important;
+  margin-bottom: 2rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1.5rem !important;
+  padding: 1rem 0 !important;
+}
+
+.message {
+  display: flex !important;
+  gap: 1rem !important;
+  align-items: flex-start !important;
+  animation: messageSlide 0.3s ease !important;
+}
+
+@keyframes messageSlide {
+  from {
+    opacity: 0 !important;
+    transform: translateY(10px) !important;
+  }
+  to {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+  }
+}
+
+.message.user {
+  flex-direction: row-reverse !important;
+}
+
+.message-icon {
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+.message.bot .message-icon {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-dark)) !important;
+  color: white !important;
+}
+
+.message.user .message-icon {
+  background: linear-gradient(135deg, var(--success-color), #059669) !important;
+  color: white !important;
+}
+
+.message-content {
+  max-width: 70% !important;
+  background: #f8fafc !important;
+  padding: 1.25rem 1.5rem !important;
+  border-radius: 18px !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.message.user .message-content {
+  background: linear-gradient(135deg, #dbeafe, #bfdbfe) !important;
+  color: var(--text-primary) !important;
+}
+
+.message-text {
+  white-space: pre-line !important;
+  line-height: 1.7 !important;
+  color: var(--text-primary) !important;
+  font-size: 0.95rem !important;
+}
+
+.message-time {
+  font-size: 0.75rem !important;
+  color: var(--text-muted) !important;
+  margin-top: 0.5rem !important;
+  opacity: 0.7 !important;
+}
+
+.chat-input-container {
+  display: flex !important;
+  gap: 1rem !important;
+  margin-bottom: 1.5rem !important;
+  padding: 1rem !important;
+  background: #f8fafc !important;
+  border-radius: 16px !important;
+  border: 1px solid var(--border-color) !important;
+}
+
+.chat-input {
+  flex: 1 !important;
+  padding: 1rem 1.5rem !important;
+  border: 2px solid transparent !important;
+  border-radius: 12px !important;
+  font-size: 1rem !important;
+  background: white !important;
+  color: var(--text-primary) !important;
+  transition: var(--transition) !important;
+}
+
+.chat-input:focus {
+  outline: none !important;
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1) !important;
+}
+
+.send-btn {
+  padding: 1rem 2rem !important;
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-dark)) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 12px !important;
+  cursor: pointer !important;
+  transition: var(--transition) !important;
+  font-weight: 600 !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+.send-btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.quick-questions {
+  padding: 1.5rem !important;
+  background: linear-gradient(135deg, #f1f5f9, #e2e8f0) !important;
+  border-radius: 16px !important;
+  border: 1px solid var(--border-color) !important;
+}
+
+.quick-questions p {
+  font-weight: 600 !important;
+  color: var(--text-primary) !important;
+  margin-bottom: 1rem !important;
+  font-size: 0.95rem !important;
+}
+
+.question-chips {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0.75rem !important;
+}
+
+.question-chips button {
+  padding: 0.75rem 1.25rem !important;
+  background: white !important;
+  border: 2px solid var(--border-color) !important;
+  border-radius: 25px !important;
+  cursor: pointer !important;
+  transition: var(--transition) !important;
+  font-weight: 500 !important;
+  color: var(--text-secondary) !important;
+  font-size: 0.875rem !important;
+}
+
+.question-chips button:hover {
+  background: var(--primary-color) !important;
+  color: white !important;
+  border-color: var(--primary-color) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+/* Symptom Checker */
+.ai-health-assistant .symptom-checker {
+  background: white !important;
+  border-radius: 20px !important;
+  padding: 2.5rem !important;
+  box-shadow: var(--shadow-lg) !important;
+  border: 1px solid var(--border-color) !important;
+}
+
+.symptom-input-section h2 {
+  font-size: 2rem !important;
+  margin-bottom: 1.5rem !important;
+  color: var(--text-primary) !important;
+  font-weight: 700 !important;
+}
+
+.symptom-input-group {
+  display: flex !important;
+  gap: 1rem !important;
+  margin-bottom: 2rem !important;
+  padding: 1rem !important;
+  background: #f8fafc !important;
+  border-radius: 16px !important;
+  border: 1px solid var(--border-color) !important;
+}
+
+.symptom-input-group input {
+  flex: 1 !important;
+  padding: 1rem 1.5rem !important;
+  border: 2px solid transparent !important;
+  border-radius: 12px !important;
+  font-size: 1rem !important;
+  background: white !important;
+  color: var(--text-primary) !important;
+  transition: var(--transition) !important;
+}
+
+.symptom-input-group input:focus {
+  outline: none !important;
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1) !important;
+}
+
+.symptom-input-group button {
+  padding: 1rem 2rem !important;
+  background: var(--primary-color) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: var(--transition) !important;
+}
+
+.symptom-input-group button:hover {
+  background: var(--primary-dark) !important;
+  transform: translateY(-2px) !important;
+}
+
+.common-symptoms p {
+  font-weight: 600 !important;
+  margin-bottom: 1rem !important;
+  color: var(--text-primary) !important;
+  font-size: 1rem !important;
+}
+
+.symptom-chips {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0.75rem !important;
+}
+
+.symptom-chips button {
+  padding: 0.75rem 1.5rem !important;
+  background: white !important;
+  border: 2px solid var(--border-color) !important;
+  border-radius: 25px !important;
+  cursor: pointer !important;
+  transition: var(--transition) !important;
+  font-weight: 500 !important;
+  color: var(--text-secondary) !important;
+}
+
+.symptom-chips button:hover {
+  background: var(--primary-color) !important;
+  color: white !important;
+  border-color: var(--primary-color) !important;
+  transform: translateY(-2px) !important;
+}
+
+.symptom-chips button.selected {
+  background: var(--success-color) !important;
+  color: white !important;
+  border-color: var(--success-color) !important;
+}
+
+.selected-symptoms {
+  margin-top: 2rem !important;
+  padding: 2rem !important;
+  background: linear-gradient(135deg, #f1f5f9, #e2e8f0) !important;
+  border-radius: 16px !important;
+  border: 1px solid var(--border-color) !important;
+}
+
+.selected-symptoms h3 {
+  color: var(--text-primary) !important;
+  font-weight: 600 !important;
+  margin-bottom: 1rem !important;
+}
+
+.symptom-list {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0.75rem !important;
+  margin: 1rem 0 2rem !important;
+}
+
+.symptom-tag {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  padding: 0.75rem 1rem !important;
+  background: var(--primary-color) !important;
+  color: white !important;
+  border-radius: 25px !important;
+  font-weight: 600 !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.symptom-tag button {
+  background: none !important;
+  border: none !important;
+  color: white !important;
+  font-size: 1.5rem !important;
+  cursor: pointer !important;
+  line-height: 1 !important;
+  padding: 0 !important;
+  width: 20px !important;
+  height: 20px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 50% !important;
+  transition: var(--transition) !important;
+}
+
+.symptom-tag button:hover {
+  background: rgba(255,255,255,0.2) !important;
+}
+
+.analyze-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.75rem !important;
+  width: 100% !important;
+  padding: 1.5rem !important;
+  background: linear-gradient(135deg, var(--success-color), #059669) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 16px !important;
+  font-size: 1.25rem !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: var(--transition) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+.analyze-btn:hover:not(:disabled) {
+  transform: translateY(-3px) !important;
+  box-shadow: var(--shadow-xl) !important;
+}
+
+.analyze-btn:disabled {
+  opacity: 0.6 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+}
+
+.spinning {
+  animation: spin 1s linear infinite !important;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg) !important; }
+  to { transform: rotate(360deg) !important; }
+}
+
+/* Analysis Results */
+.analysis-results {
+  margin-top: 2rem !important;
+  animation: fadeIn 0.5s ease !important;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0 !important; transform: translateY(20px) !important; }
+  to { opacity: 1 !important; transform: translateY(0) !important; }
+}
+
+.urgency-banner {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 1rem !important;
+  padding: 1.5rem !important;
+  color: white !important;
+  border-radius: 16px !important;
+  margin-bottom: 2rem !important;
+  font-size: 1.25rem !important;
+  font-weight: 600 !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.possible-conditions h3,
+.next-steps-section h3,
+.warning-section h3 {
+  font-size: 1.5rem !important;
+  margin-bottom: 1.5rem !important;
+  color: var(--text-primary) !important;
+  font-weight: 700 !important;
+}
+
+.condition-card {
+  background: white !important;
+  border-radius: 16px !important;
+  padding: 2rem !important;
+  margin-bottom: 1.5rem !important;
+  border-left: 4px solid var(--primary-color) !important;
+  box-shadow: var(--shadow-md) !important;
+  border: 1px solid var(--border-color) !important;
+  transition: var(--transition) !important;
+}
+
+.condition-card:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.condition-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  margin-bottom: 1rem !important;
+}
+
+.condition-header h4 {
+  color: var(--text-primary) !important;
+  font-size: 1.25rem !important;
+  font-weight: 600 !important;
+  margin: 0 !important;
+}
+
+.probability-badge {
+  padding: 0.5rem 1rem !important;
+  background: var(--primary-color) !important;
+  color: white !important;
+  border-radius: 20px !important;
+  font-weight: 600 !important;
+  font-size: 0.875rem !important;
+}
+
+.condition-description {
+  color: var(--text-secondary) !important;
+  margin-bottom: 1rem !important;
+  line-height: 1.6 !important;
+}
+
+.recommendations {
+  margin-top: 1rem !important;
+}
+
+.recommendations strong {
+  color: var(--text-primary) !important;
+  font-weight: 600 !important;
+}
+
+.recommendations ul {
+  list-style: none !important;
+  padding-left: 0 !important;
+  margin-top: 0.75rem !important;
+}
+
+.recommendations li {
+  padding: 0.5rem 0 !important;
+  padding-left: 1.75rem !important;
+  position: relative !important;
+  color: var(--text-secondary) !important;
+}
+
+.recommendations li::before {
+  content: '✓' !important;
+  position: absolute !important;
+  left: 0 !important;
+  color: var(--success-color) !important;
+  font-weight: bold !important;
+  font-size: 1.1rem !important;
+}
+
+/* Enhanced Health Insights */
+.ai-health-assistant .health-insights {
+  background: white !important;
+  border-radius: 20px !important;
+  padding: 2.5rem !important;
+  box-shadow: var(--shadow-lg) !important;
+  border: 1px solid var(--border-color) !important;
+}
+
+.insights-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: flex-start !important;
+  margin-bottom: 3rem !important;
+  padding-bottom: 2rem !important;
+  border-bottom: 2px solid var(--border-color) !important;
+}
+
+.insights-header .header-content h2 {
+  font-size: 2.25rem !important;
+  margin-bottom: 0.75rem !important;
+  color: var(--text-primary) !important;
+  font-weight: 700 !important;
+}
+
+.insights-header .header-content p {
+  font-size: 1.125rem !important;
+  color: var(--text-muted) !important;
+  margin: 0 !important;
+}
+
+.insights-actions {
+  display: flex !important;
+  gap: 1rem !important;
+}
+
+.btn-outline, .btn-primary {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  padding: 0.875rem 1.5rem !important;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  font-size: 0.875rem !important;
+  cursor: pointer !important;
+  transition: var(--transition) !important;
+  text-decoration: none !important;
+}
+
+.btn-outline {
+  background: white !important;
+  color: var(--text-secondary) !important;
+  border: 2px solid var(--border-color) !important;
+}
+
+.btn-outline:hover {
+  background: var(--primary-color) !important;
+  color: white !important;
+  border-color: var(--primary-color) !important;
+  transform: translateY(-2px) !important;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-dark)) !important;
+  color: white !important;
+  border: 2px solid transparent !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.insights-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important;
+  gap: 2rem !important;
+}
+
+.insight-card {
+  background: white !important;
+  border-radius: 20px !important;
+  padding: 2rem !important;
+  box-shadow: var(--shadow-md) !important;
+  border: 1px solid var(--border-color) !important;
+  transition: var(--transition) !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.insight-card::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 4px !important;
+  background: linear-gradient(90deg, var(--primary-color), var(--success-color)) !important;
+}
+
+.insight-card:hover {
+  transform: translateY(-5px) !important;
+  box-shadow: var(--shadow-xl) !important;
+}
+
+.card-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  margin-bottom: 1.5rem !important;
+}
+
+.card-icon {
+  width: 64px !important;
+  height: 64px !important;
+  border-radius: 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: linear-gradient(135deg, #eff6ff, #dbeafe) !important;
+  color: var(--primary-color) !important;
+}
+
+.card-badge {
+  padding: 0.5rem 1rem !important;
+  border-radius: 20px !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.025em !important;
+}
+
+.card-badge.excellent {
+  background: #d1fae5 !important;
+  color: #065f46 !important;
+}
+
+.card-badge.improving {
+  background: #dbeafe !important;
+  color: #1e40af !important;
+}
+
+.card-badge.ai {
+  background: #f3e8ff !important;
+  color: #7c3aed !important;
+}
+
+.card-badge.normal {
+  background: #e0f2fe !important;
+  color: #0369a1 !important;
+}
+
+.insight-card h3 {
+  font-size: 1.375rem !important;
+  margin-bottom: 1rem !important;
+  color: var(--text-primary) !important;
+  font-weight: 600 !important;
+}
+
+.score-display {
+  margin: 1.5rem 0 !important;
+  text-align: center !important;
+}
+
+.score {
+  font-size: 4rem !important;
+  font-weight: 700 !important;
+  color: var(--primary-color) !important;
+  line-height: 1 !important;
+}
+
+.score-label {
+  font-size: 1.5rem !important;
+  color: var(--text-muted) !important;
+  margin-left: 0.5rem !important;
+}
+
+.progress-bar {
+  width: 100% !important;
+  height: 8px !important;
+  background: #e5e7eb !important;
+  border-radius: 4px !important;
+  overflow: hidden !important;
+  margin-top: 1rem !important;
+}
+
+.progress-fill {
+  height: 100% !important;
+  background: linear-gradient(90deg, var(--primary-color), var(--success-color)) !important;
+  transition: width 0.5s ease !important;
+}
+
+.trend-metrics, .recommendation-list, .vitals-grid {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1rem !important;
+}
+
+.trend-item, .recommendation-item, .vital-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 1rem !important;
+  padding: 1rem !important;
+  background: #f8fafc !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--border-color) !important;
+}
+
+.trend-item.positive {
+  background: #f0fdf4 !important;
+  border-color: #bbf7d0 !important;
+}
+
+.trend-item.warning {
+  background: #fffbeb !important;
+  border-color: #fed7aa !important;
+}
+
+.trend-value {
+  margin-left: auto !important;
+  font-weight: 600 !important;
+  font-size: 0.875rem !important;
+}
+
+.recommendation-item {
+  transition: var(--transition) !important;
+}
+
+.recommendation-item:hover {
+  background: #f1f5f9 !important;
+  transform: translateX(5px) !important;
+}
+
+.rec-icon {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 8px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: var(--primary-color) !important;
+  color: white !important;
+}
+
+.rec-content {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.25rem !important;
+}
+
+.rec-title {
+  font-weight: 600 !important;
+  color: var(--text-primary) !important;
+  font-size: 0.875rem !important;
+}
+
+.rec-desc {
+  color: var(--text-muted) !important;
+  font-size: 0.75rem !important;
+}
+
+.vital-item {
+  justify-content: space-between !important;
+}
+
+.vital-label {
+  color: var(--text-secondary) !important;
+  font-weight: 500 !important;
+  font-size: 0.875rem !important;
+}
+
+.vital-value {
+  font-weight: 600 !important;
+  font-size: 1rem !important;
+}
+
+.vital-value.normal {
+  color: var(--success-color) !important;
+}
+
+/* Enhanced Disclaimer */
+.disclaimer {
+  display: flex !important;
+  gap: 1.5rem !important;
+  margin-top: 3rem !important;
+  padding: 2rem !important;
+  background: linear-gradient(135deg, #fefce8, #fef3c7) !important;
+  border: 1px solid #fcd34d !important;
+  border-radius: 16px !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+.disclaimer-icon {
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 12px !important;
+  background: #fbbf24 !important;
+  color: white !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+.disclaimer p {
+  margin: 0 !important;
+  color: #92400e !important;
+  line-height: 1.6 !important;
+  font-weight: 500 !important;
+}
+
+/* Enhanced Responsive Design */
+@media (max-width: 768px) {
+  .ai-health-assistant .tabs-container {
+    flex-direction: column !important;
+    gap: 0.5rem !important;
+  }
+
+  .ai-health-assistant .tab-btn {
+    padding: 1rem !important;
+    gap: 0.75rem !important;
+  }
+
+  .ai-health-assistant .tab-navigation {
+    padding: 0.75rem !important;
+  }
+  
+  .disclaimer {
+    flex-direction: column !important;
+    gap: 1rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .ai-health-assistant .tab-btn {
+    padding: 0.875rem !important;
+  }
+
+  .ai-health-assistant .tab-icon {
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  .ai-health-assistant .tab-title {
+    font-size: 0.9rem !important;
+  }
+
+  .ai-health-assistant .tab-subtitle {
+    font-size: 0.8rem !important;
+  }
+}
+
+.disclaimer-content h4 {
+  color: #92400e !important;
+  font-weight: 600 !important;
+  margin-bottom: 0.75rem !important;
+  font-size: 1.125rem !important;
+}
+
+.disclaimer-content p {
+  margin: 0 !important;
+  color: #92400e !important;
+  line-height: 1.7 !important;
+  font-size: 0.95rem !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .ai-health-assistant {
+    padding: 1rem !important;
+  }
+
+  .assistant-header {
+    padding: 2rem 1.5rem !important;
+  }
+
+  .header-content {
+    flex-direction: column !important;
+    text-align: center !important;
+    gap: 1.5rem !important;
+  }
+
+  .header-stats {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 1rem !important;
+  }
+
+  .assistant-header h1 {
+    font-size: 2rem !important;
+  }
+
+  .assistant-header p {
+    font-size: 1.125rem !important;
+  }
+
+  .insights-header {
+    flex-direction: column !important;
+    gap: 1.5rem !important;
+  }
+
+  .insights-actions {
+    width: 100% !important;
+    justify-content: space-between !important;
+  }
+
+  .insights-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .chat-input-container {
+    flex-direction: column !important;
+  }
+
+  .send-btn {
+    align-self: flex-end !important;
+  }
+
+  .disclaimer {
+    flex-direction: column !important;
+    gap: 1rem !important;
+  }
+}

@@ -202,7 +202,7 @@ app.add_middleware(
 
 CLIENT_ID = os.getenv("FITBIT_CLIENT_ID", "23TVXP")
 CLIENT_SECRET = os.getenv("FITBIT_CLIENT_SECRET", "e68a933be16b5a2588d862c37d755a22")
-REDIRECT_URI = os.getenv("FITBIT_REDIRECT_URI", "http://localhost:8000/callback")
+REDIRECT_URI = os.getenv("FITBIT_REDIRECT_URI", "http://localhost:8080/callback")
 
 token_store = {}
 

@@ -309,4 +309,479 @@ router.delete('/:vitals_id', [
   });
 }));
 
+/**
+ * @route GET /api/vitals/trends
+ * @desc Get vitals trends and analytics
+ * @access Private
+ */
+router.get('/trends', [
+  query('period').optional().isIn(['24h', '7d', '30d', '90d', '1y']).withMessage('Invalid period'),
+  query('metric').optional().isIn(['heart_rate', 'blood_pressure', 'blood_sugar', 'temperature', 'oxygen_saturation', 'weight']),
+  query('patient_id').optional().isString()
+], handleValidationErrors, asyncHandler(async (req, res) => {
+  const { period = '30d', metric, patient_id } = req.query;
+  const { user_id, role } = req.user;
+  
+  let targetPatientId = user_id;
+  
+  // Handle caregiver access to patient data
+  if (patient_id && patient_id !== user_id) {
+    if (role !== 'caregiver' && role !== 'doctor') {
+      throw new AppError('Access denied', 403, 'ACCESS_DENIED');
+    }
+    
+    // For caregivers, verify permissions
+    if (role === 'caregiver') {
+      const CaregiverPatient = require('../models/CaregiverPatient');
+      const relationship = await CaregiverPatient.findOne({
+        caregiver_id: user_id,
+        patient_id: patient_id,
+        status: 'active'
+      });
+      
+      if (!relationship || !relationship.permissions.view_vitals) {
+        throw new AppError('Access denied. You do not have permission to view this patient\'s vitals', 403, 'PERMISSION_DENIED');
+      }
+    }
+    
+    targetPatientId = patient_id;
+  }
+  
+  // Calculate date range
+  const periodDays = {
+    '24h': 1,
+    '7d': 7,
+    '30d': 30,
+    '90d': 90,
+    '1y': 365
+  };
+  
+  const startDate = new Date();
+  startDate.setDate(startDate.getDate() - periodDays[period]);
+  
+  // Build aggregation pipeline
+  const matchStage = {
+    user_id: targetPatientId,
+    recorded_at: { $gte: startDate }
+  };
+  
+  let pipeline = [{ $match: matchStage }];
+  
+  if (metric) {
+    // Specific metric analysis
+    pipeline.push(
+      {
+        $addFields: {
+          metric_value: `$${metric}.value`,
+          metric_unit: `$${metric}.unit`
+        }
+      },
+      {
+        $match: {
+          metric_value: { $exists: true, $ne: null }
+        }
+      },
+      {
+        $group: {
+          _id: {
+            $dateToString: {
+              format: period === '24h' ? '%Y-%m-%d %H:00:00' : 
+                      period === '7d' ? '%Y-%m-%d' :
+                      period === '30d' ? '%Y-%m-%d' : '%Y-%m-%d',
+              date: '$recorded_at'
+            }
+          },
+          avg_value: { $avg: '$metric_value' },
+          min_value: { $min: '$metric_value' },
+          max_value: { $max: '$metric_value' },
+          count: { $sum: 1 },
+          latest_unit: { $last: '$metric_unit' }
+        }
+      },
+      { $sort: { _id: 1 } }
+    );
+  } else {
+    // Overall vitals summary
+    pipeline.push(
+      {
+        $group: {
+          _id: {
+            $dateToString: {
+              format: period === '24h' ? '%Y-%m-%d %H:00:00' : 
+                      period === '7d' ? '%Y-%m-%d' :
+                      '%Y-%m-%d',
+              date: '$recorded_at'
+            }
+          },
+          heart_rate: { 
+            $push: { 
+              $cond: [
+                { $ne: ['$heart_rate.value', null] },
+                '$heart_rate.value',
+                '$$REMOVE'
+              ]
+            }
+          },
+          systolic_bp: {
+            $push: { 
+              $cond: [
+                { $ne: ['$blood_pressure.systolic', null] },
+                '$blood_pressure.systolic',
+                '$$REMOVE'
+              ]
+            }
+          },
+          diastolic_bp: {
+            $push: { 
+              $cond: [
+                { $ne: ['$blood_pressure.diastolic', null] },
+                '$blood_pressure.diastolic',
+                '$$REMOVE'
+              ]
+            }
+          },
+          blood_sugar: {
+            $push: { 
+              $cond: [
+                { $ne: ['$blood_sugar.value', null] },
+                '$blood_sugar.value',
+                '$$REMOVE'
+              ]
+            }
+          },
+          temperature: {
+            $push: { 
+              $cond: [
+                { $ne: ['$temperature.value', null] },
+                '$temperature.value',
+                '$$REMOVE'
+              ]
+            }
+          },
+          oxygen_saturation: {
+            $push: { 
+              $cond: [
+                { $ne: ['$oxygen_saturation.value', null] },
+                '$oxygen_saturation.value',
+                '$$REMOVE'
+              ]
+            }
+          },
+          weight: {
+            $push: { 
+              $cond: [
+                { $ne: ['$weight.value', null] },
+                '$weight.value',
+                '$$REMOVE'
+              ]
+            }
+          },
+          count: { $sum: 1 }
+        }
+      },
+      {
+        $addFields: {
+          heart_rate_avg: { $avg: '$heart_rate' },
+          systolic_bp_avg: { $avg: '$systolic_bp' },
+          diastolic_bp_avg: { $avg: '$diastolic_bp' },
+          blood_sugar_avg: { $avg: '$blood_sugar' },
+          temperature_avg: { $avg: '$temperature' },
+          oxygen_saturation_avg: { $avg: '$oxygen_saturation' },
+          weight_avg: { $avg: '$weight' }
+        }
+      },
+      { $sort: { _id: 1 } }
+    );
+  }
+  
+  const trends = await Vitals.aggregate(pipeline);
+  
+  // Get overall statistics
+  const statsMatch = { ...matchStage };
+  const overallStats = await Vitals.aggregate([
+    { $match: statsMatch },
+    {
+      $group: {
+        _id: null,
+        total_records: { $sum: 1 },
+        avg_heart_rate: { $avg: '$heart_rate.value' },
+        avg_systolic: { $avg: '$blood_pressure.systolic' },
+        avg_diastolic: { $avg: '$blood_pressure.diastolic' },
+        avg_blood_sugar: { $avg: '$blood_sugar.value' },
+        avg_temperature: { $avg: '$temperature.value' },
+        avg_oxygen_saturation: { $avg: '$oxygen_saturation.value' },
+        avg_weight: { $avg: '$weight.value' },
+        critical_count: {
+          $sum: { $cond: ['$flags.critical', 1, 0] }
+        },
+        warning_count: {
+          $sum: { $cond: ['$flags.warning', 1, 0] }
+        }
+      }
+    }
+  ]);
+  
+  res.json({
+    success: true,
+    message: 'Vitals trends retrieved successfully',
+    data: {
+      trends: trends,
+      period: period,
+      metric: metric || 'all',
+      statistics: overallStats[0] || {},
+      date_range: {
+        start: startDate.toISOString(),
+        end: new Date().toISOString()
+      }
+    }
+  });
+}));
+
+/**
+ * @route GET /api/vitals/analytics
+ * @desc Get comprehensive vitals analytics and risk assessment
+ * @access Private
+ */
+router.get('/analytics', [
+  query('patient_id').optional().isString()
+], handleValidationErrors, asyncHandler(async (req, res) => {
+  const { patient_id } = req.query;
+  const { user_id, role } = req.user;
+  
+  let targetPatientId = user_id;
+  
+  // Handle caregiver access
+  if (patient_id && patient_id !== user_id) {
+    if (role !== 'caregiver' && role !== 'doctor') {
+      throw new AppError('Access denied', 403, 'ACCESS_DENIED');
+    }
+    
+    if (role === 'caregiver') {
+      const CaregiverPatient = require('../models/CaregiverPatient');
+      const relationship = await CaregiverPatient.findOne({
+        caregiver_id: user_id,
+        patient_id: patient_id,
+        status: 'active'
+      });
+      
+      if (!relationship || !relationship.permissions.view_vitals) {
+        throw new AppError('Permission denied', 403, 'PERMISSION_DENIED');
+      }
+    }
+    
+    targetPatientId = patient_id;
+  }
+  
+  const now = new Date();
+  const last30Days = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+  const last7Days = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+  
+  // Get comprehensive analytics
+  const [
+    recentVitals,
+    riskAnalytics,
+    trendAnalytics,
+    complianceMetrics,
+    alertsHistory
+  ] = await Promise.all([
+    // Recent vitals summary
+    Vitals.findOne({ user_id: targetPatientId }).sort({ recorded_at: -1 }),
+    
+    // Risk assessment
+    Vitals.aggregate([
+      { $match: { user_id: targetPatientId, recorded_at: { $gte: last30Days } } },
+      {
+        $group: {
+          _id: null,
+          critical_readings: { $sum: { $cond: ['$flags.critical', 1, 0] } },
+          warning_readings: { $sum: { $cond: ['$flags.warning', 1, 0] } },
+          total_readings: { $sum: 1 },
+          avg_heart_rate: { $avg: '$heart_rate.value' },
+          max_systolic: { $max: '$blood_pressure.systolic' },
+          min_diastolic: { $min: '$blood_pressure.diastolic' },
+          max_blood_sugar: { $max: '$blood_sugar.value' },
+          abnormal_temp_count: {
+            $sum: {
+              $cond: [
+                {
+                  $or: [
+                    { $gt: ['$temperature.value', 38] },
+                    { $lt: ['$temperature.value', 36] }
+                  ]
+                },
+                1, 0
+              ]
+            }
+          }
+        }
+      }
+    ]),
+    
+    // 7-day vs 30-day trend comparison
+    Promise.all([
+      Vitals.aggregate([
+        { $match: { user_id: targetPatientId, recorded_at: { $gte: last7Days } } },
+        {
+          $group: {
+            _id: null,
+            avg_heart_rate: { $avg: '$heart_rate.value' },
+            avg_systolic: { $avg: '$blood_pressure.systolic' },
+            avg_diastolic: { $avg: '$blood_pressure.diastolic' }
+          }
+        }
+      ]),
+      Vitals.aggregate([
+        { $match: { user_id: targetPatientId, recorded_at: { $gte: last30Days } } },
+        {
+          $group: {
+            _id: null,
+            avg_heart_rate: { $avg: '$heart_rate.value' },
+            avg_systolic: { $avg: '$blood_pressure.systolic' },
+            avg_diastolic: { $avg: '$blood_pressure.diastolic' }
+          }
+        }
+      ])
+    ]),
+    
+    // Compliance metrics (frequency of readings)
+    Vitals.aggregate([
+      { $match: { user_id: targetPatientId, recorded_at: { $gte: last30Days } } },
+      {
+        $group: {
+          _id: {
+            $dateToString: { format: '%Y-%m-%d', date: '$recorded_at' }
+          },
+          count: { $sum: 1 }
+        }
+      },
+      { $sort: { _id: 1 } }
+    ]),
+    
+    // Related alerts
+    Alert.find({ 
+      patient_id: targetPatientId,
+      alert_type: { $in: ['vitals_critical', 'vitals_warning', 'heart_rate_alert', 'bp_alert'] },
+      created_at: { $gte: last30Days }
+    }).sort({ created_at: -1 }).limit(10)
+  ]);
+  
+  // Calculate risk score
+  const riskData = riskAnalytics[0] || {};
+  let riskScore = 0;
+  let riskLevel = 'low';
+  
+  if (riskData.total_readings > 0) {
+    const criticalRate = riskData.critical_readings / riskData.total_readings;
+    const warningRate = riskData.warning_readings / riskData.total_readings;
+    
+    riskScore = (criticalRate * 60) + (warningRate * 30);
+    
+    if (riskScore >= 40) {
+      riskLevel = 'critical';
+    } else if (riskScore >= 20) {
+      riskLevel = 'high';
+    } else if (riskScore >= 10) {
+      riskLevel = 'medium';
+    }
+  }
+  
+  // Calculate compliance rate
+  const daysWithReadings = complianceMetrics.length;
+  const complianceRate = (daysWithReadings / 30) * 100;
+  
+  res.json({
+    success: true,
+    message: 'Vitals analytics retrieved successfully',
+    data: {
+      risk_assessment: {
+        risk_level: riskLevel,
+        risk_score: Math.round(riskScore),
+        critical_readings: riskData.critical_readings || 0,
+        warning_readings: riskData.warning_readings || 0,
+        total_readings: riskData.total_readings || 0,
+        abnormal_temperature_count: riskData.abnormal_temp_count || 0
+      },
+      recent_vitals: recentVitals,
+      trends: {
+        last_7_days: trendAnalytics[0][0] || {},
+        last_30_days: trendAnalytics[1][0] || {}
+      },
+      compliance: {
+        rate: Math.round(complianceRate),
+        days_with_readings: daysWithReadings,
+        target_days: 30,
+        daily_readings: complianceMetrics
+      },
+      related_alerts: alertsHistory,
+      analysis_period: {
+        start: last30Days.toISOString(),
+        end: now.toISOString()
+      }
+    }
+  });
+}));
+
+/**
+ * @route POST /api/vitals/bulk
+ * @desc Add multiple vitals records (for device sync)
+ * @access Private
+ */
+router.post('/bulk', [
+  body('vitals').isArray({ min: 1 }).withMessage('Vitals must be a non-empty array'),
+  body('vitals.*.source').isIn(['fitbit', 'apple_health', 'google_fit', 'hospital_device', 'home_device', 'smartwatch']),
+  body('vitals.*.recorded_at').isISO8601().withMessage('Each record must have a valid recorded_at date')
+], handleValidationErrors, asyncHandler(async (req, res) => {
+  const { vitals } = req.body;
+  const { user_id } = req.user;
+  
+  const user = await User.findByUserId(user_id);
+  if (!user) {
+    throw new AppError('User not found', 404, 'USER_NOT_FOUND');
+  }
+  
+  // Process vitals in batch
+  const processedVitals = vitals.map(vitalData => ({
+    ...vitalData,
+    user_id: user_id,
+    patient_id: user._id,
+    entered_by: {
+      user_id: user_id,
+      name: `${user.first_name} ${user.last_name}`,
+      role: user.role,
+      entry_method: 'automatic'
+    }
+  }));
+  
+  const savedVitals = await Vitals.insertMany(processedVitals);
+  
+  // Check for any critical values and create alerts
+  let alertsCreated = 0;
+  for (const vital of savedVitals) {
+    if (vital.flags.critical) {
+      await Alert.create({
+        alert_id: `vitals_${vital.vitals_id}_${Date.now()}`,
+        patient_id: user_id,
+        alert_type: 'vitals_critical',
+        severity: 'critical',
+        message: `Critical vitals detected: ${vital.source} reading`,
+        vitals_data: vital.toObject(),
+        status: 'active'
+      });
+      alertsCreated++;
+    }
+  }
+  
+  logger.info(`Bulk vitals import: ${savedVitals.length} records, ${alertsCreated} alerts created for user ${user_id}`);
+  
+  res.status(201).json({
+    success: true,
+    message: `${savedVitals.length} vitals records imported successfully`,
+    data: {
+      imported_count: savedVitals.length,
+      alerts_created: alertsCreated,
+      vitals: savedVitals
+    }
+  });
+}));
+
 module.exports = router;

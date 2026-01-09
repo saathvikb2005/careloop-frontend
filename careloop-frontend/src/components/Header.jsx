@@ -102,6 +102,16 @@ const Header = ({ showNav = true }) => {
                   {riskAnalysis.severity.label}
                 </span>
               )}
+              {/* Advanced Mode Button */}
+              <Button 
+                variant="secondary" 
+                size="small" 
+                onClick={() => window.location.href = 'http://localhost:5174/user-dashboard'}
+                className="advanced-mode-btn"
+                title="Switch to Advanced Mode with more features"
+              >
+                ✨ Advanced Mode
+              </Button>
               <Button 
                 variant="ghost" 
                 size="small" 

@@ -1,0 +1,14 @@
+/* App-specific styles only - Reset is in index.css */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-content {
+  flex: 1;
+}
+
+.app-content.no-navbar {
+  padding-top: 0;
+}
