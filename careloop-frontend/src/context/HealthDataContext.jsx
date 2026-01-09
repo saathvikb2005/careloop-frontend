@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import apiService from '../services/apiService';
+import mockData from '../data/mockData';
 
 // Create Context
 const HealthDataContext = createContext();
@@ -27,42 +28,27 @@ export const HealthDataProvider = ({ children }) => {
   // Health data state
   const [currentVitals, setCurrentVitals] = useState(null);
   const [riskAnalysis, setRiskAnalysis] = useState(null);
-  const [alerts, setAlerts] = useState([]);
-  const [vitalsHistory, setVitalsHistory] = useState([]);
-  const [emergencyContacts, setEmergencyContacts] = useState([]);
+  const [alerts, setAlerts] = useState(mockData.alerts);
+  const [vitalsHistory, setVitalsHistory] = useState(mockData.vitalsHistory);
+  const [emergencyContacts, setEmergencyContacts] = useState(mockData.emergencyContacts);
+  const [appointments, setAppointments] = useState(mockData.appointments);
+  const [medications, setMedications] = useState(mockData.medications);
   const [patientInfo, setPatientInfo] = useState({
-    id: null, // Will be set from authenticated user
-    first_name: 'John',
-    last_name: 'Doe',
-    name: 'John Doe', // Computed field for backward compatibility
-    age: 72,
-    gender: 'male',
-    conditions: ['Hypertension', 'Type 2 Diabetes'],
-    medications: [],
-    allergies: [],
-    blood_type: 'O+', // Match backend schema field name
-    bloodType: 'O+', // Keep for backward compatibility
-    date_of_birth: '1954-03-15', // Match backend schema field name
-    dob: '1954-03-15' // Keep for backward compatibility
+    ...mockData.patientInfo,
+    conditions: mockData.conditions.map(c => c.name),
+    medications: mockData.medications.map(m => m.name),
+    allergies: mockData.allergies.map(a => a.allergen)
   });
-  const [caregivers, setCaregivers] = useState([]);
+  const [caregivers, setCaregivers] = useState(mockData.caregivers);
   const [medicalHistory, setMedicalHistory] = useState({
-    patientInfo: {
-      first_name: 'John',
-      last_name: 'Doe',
-      name: 'John Doe', // Computed for compatibility
-      date_of_birth: '1954-03-15',
-      dob: '1954-03-15', // Compatibility
-      blood_type: 'O+',
-      bloodType: 'O+' // Compatibility
-    },
-    conditions: [],
-    medications: [],
-    allergies: [],
-    hospitalizations: [],
-    familyHistory: [], // Keep camelCase for frontend
-    family_history: [], // Add snake_case for backend
-    immunizations: []
+    patientInfo: mockData.patientInfo,
+    conditions: mockData.conditions,
+    medications: mockData.medications,
+    allergies: mockData.allergies,
+    hospitalizations: mockData.hospitalizations,
+    familyHistory: mockData.familyHistory,
+    family_history: mockData.familyHistory, // Add snake_case for backend
+    immunizations: mockData.immunizations
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -842,6 +828,8 @@ export const HealthDataProvider = ({ children }) => {
     alerts,
     vitalsHistory,
     emergencyContacts,
+    appointments,
+    medications,
     patientInfo,
     caregivers,
     medicalHistory,

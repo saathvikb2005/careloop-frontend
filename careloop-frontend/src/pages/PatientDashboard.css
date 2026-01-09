@@ -23,6 +23,8 @@
   margin-bottom: 32px;
   border-bottom: 2px solid #e5e7eb;
   padding-bottom: 12px;
+  position: relative;
+  z-index: 10;
 }
 
 /* =========================
@@ -146,6 +148,20 @@
 
 .emergency-btn:hover {
   background: #b71c1c;
+}
+
+/* Pulse animation for high-risk emergency state */
+.emergency-btn.high-risk {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 10px 22px rgba(198, 40, 40, 0.35);
+  }
+  50% {
+    box-shadow: 0 10px 30px rgba(198, 40, 40, 0.6), 0 0 20px rgba(198, 40, 40, 0.4);
+  }
 }
 
 /* On small screens keep emergency button centered and full-width */
@@ -423,6 +439,237 @@
 .refresh-btn {
   display: block;
   margin: 24px auto 0;
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+/* =========================
+   APPOINTMENTS SECTION
+   ========================= */
+
+.appointments-section {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 28px;
+}
+
+.appointments-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.appointments-header h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0;
+}
+
+.view-all-link {
+  font-size: 14px;
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.view-all-link:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+.appointments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.appointment-card {
+  background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+  border: 1px solid #d1d5db;
+  border-left: 4px solid #2563eb;
+  border-radius: 8px;
+  padding: 16px;
+  transition: all 0.2s ease;
+}
+
+.appointment-card:hover {
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.appointment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.appointment-type {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #6b7280;
+  background: #e5e7eb;
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+.appointment-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 8px 0 4px;
+}
+
+.appointment-doctor {
+  font-size: 14px;
+  color: #2563eb;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.appointment-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  color: #4b5563;
+}
+
+.appointment-detail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.appointment-detail svg {
+  width: 16px;
+  height: 16px;
+  color: #6b7280;
+}
+
+.no-appointments {
+  text-align: center;
+  padding: 40px 20px;
+  color: #6b7280;
+}
+
+.no-appointments svg {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 12px;
+  color: #9ca3af;
+}
+
+/* =========================
+   MEDICATIONS QUICK VIEW
+   ========================= */
+
+.medications-section {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 28px;
+}
+
+.medications-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.medications-header h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0;
+}
+
+.medications-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.medication-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px;
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  border: 1px solid #bae6fd;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.medication-item:hover {
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.15);
+}
+
+.medication-item.taken {
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+  border-color: #bbf7d0;
+  opacity: 0.8;
+}
+
+.medication-checkbox {
+  width: 20px;
+  height: 20px;
+  margin-right: 12px;
+  cursor: pointer;
+  accent-color: #2563eb;
+}
+
+.medication-info {
+  flex: 1;
+}
+
+.medication-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 4px;
+}
+
+.medication-dosage {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.medication-time {
+  font-size: 12px;
+  font-weight: 600;
+  color: #2563eb;
+  background: #dbeafe;
+  padding: 4px 10px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+.no-medications {
+  text-align: center;
+  padding: 40px 20px;
+  color: #6b7280;
+}
+
+.no-medications svg {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 12px;
+  color: #9ca3af;
 }
 
 /* =========================

@@ -21,6 +21,8 @@ const AIHealthAssistant = () => {
   const [symptomInput, setSymptomInput] = useState('');
   const [analysis, setAnalysis] = useState(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [specialistRecommendation, setSpecialistRecommendation] = useState(null);
+  const [isLoadingSpecialist, setIsLoadingSpecialist] = useState(false);
 
   // Diet Predictor States
   const [formData, setFormData] = useState({
@@ -133,6 +135,32 @@ const AIHealthAssistant = () => {
     setSymptoms(prev => prev.filter(s => s !== symptom));
   };
 
+  const getSpecialistRecommendation = async (symptomsList) => {
+    setIsLoadingSpecialist(true);
+    setSpecialistRecommendation(null);
+    
+    try {
+      const symptomsText = symptomsList.join(', ');
+      const response = await axios.post('http://localhost:8484/analyze-symptoms', {
+        symptoms: symptomsText
+      });
+      
+      setSpecialistRecommendation({
+        specialist: response.data.specialist,
+        symptoms: symptomsList,
+        timestamp: new Date()
+      });
+    } catch (error) {
+      console.error('Error getting specialist recommendation:', error);
+      setSpecialistRecommendation({
+        error: 'Unable to connect to AI specialist service. Please ensure the AI agent is running on port 8484.',
+        symptoms: symptomsList
+      });
+    } finally {
+      setIsLoadingSpecialist(false);
+    }
+  };
+
   const analyzeSymptoms = async () => {
     if (symptoms.length === 0) {
       alert('Please add at least one symptom');
@@ -140,6 +168,9 @@ const AIHealthAssistant = () => {
     }
 
     setIsAnalyzing(true);
+    
+    // Get AI specialist recommendation
+    await getSpecialistRecommendation(symptoms);
 
     // Simulate AI analysis
     setTimeout(() => {
@@ -287,6 +318,18 @@ const AIHealthAssistant = () => {
             <div className="tab-content">
               <span className="tab-title">Diet Predictor</span>
               <span className="tab-subtitle">AI nutrition planning</span>
+            </div>
+          </button>
+          <button 
+            className={`tab-btn ${activeTab === 'specialist' ? 'active' : ''}`}
+            onClick={() => setActiveTab('specialist')}
+          >
+            <div className="tab-icon">
+              <Stethoscope size={20} />
+            </div>
+            <div className="tab-content">
+              <span className="tab-title">Specialist Finder</span>
+              <span className="tab-subtitle">AI-powered matching</span>
             </div>
           </button>
         </div>
@@ -457,6 +500,238 @@ const AIHealthAssistant = () => {
                   ))}
                 </ul>
               </div>
+            </div>
+          )}
+
+          {/* AI Specialist Recommendation Section */}
+          {specialistRecommendation && (
+            <div className="specialist-recommendation-card">
+              {specialistRecommendation.error ? (
+                <div className="specialist-error">
+                  <AlertTriangle size={24} color="#e74c3c" />
+                  <p>{specialistRecommendation.error}</p>
+                  <small>Make sure to start the AI agent: cd ai-agent-specialist && npm start</small>
+                </div>
+              ) : (
+                <>
+                  <div className="specialist-header">
+                    <Stethoscope size={32} className="specialist-icon" />
+                    <h3>🤖 AI Specialist Recommendation</h3>
+                  </div>
+                  <div className="specialist-content">
+                    <div className="specialist-badge">
+                      <h2>{specialistRecommendation.specialist}</h2>
+                      <p className="specialist-subtitle">Recommended Specialist</p>
+                    </div>
+                    <div className="specialist-info">
+                      <div className="info-item">
+                        <Activity size={18} />
+                        <span>Based on symptoms: {specialistRecommendation.symptoms.join(', ')}</span>
+                      </div>
+                      <div className="info-item">
+                        <Clock size={18} />
+                        <span>Generated: {specialistRecommendation.timestamp.toLocaleTimeString()}</span>
+                      </div>
+                      <div className="info-item">
+                        <Sparkles size={18} />
+                        <span>Powered by Google Gemini AI</span>
+                      </div>
+                    </div>
+                    <div className="specialist-actions">
+                      <button className="btn-primary">
+                        <Search size={18} />
+                        Find {specialistRecommendation.specialist} Near Me
+                      </button>
+                      <button className="btn-secondary">
+                        <MessageCircle size={18} />
+                        Book Consultation
+                      </button>
+                    </div>
+                  </div>
+                </>
+              )}
+            </div>
+          )}
+
+          {isLoadingSpecialist && (
+            <div className="loading-specialist">
+              <Sparkles className="spinning" size={32} />
+              <p>AI is analyzing your symptoms to recommend the best specialist...</p>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Specialist Finder Tab */}
+      {activeTab === 'specialist' && (
+        <div className="specialist-finder-container">
+          <div className="specialist-finder-header">
+            <div className="finder-icon">
+              <Stethoscope size={48} />
+            </div>
+            <div className="finder-content">
+              <h2>🤖 AI Specialist Finder</h2>
+              <p>Describe your symptoms and let our AI recommend the perfect specialist for you</p>
+            </div>
+          </div>
+
+          <div className="specialist-input-section">
+            <h3>Tell us about your symptoms</h3>
+            <div className="symptom-input-box">
+              <input
+                type="text"
+                placeholder="e.g., chest pain, shortness of breath"
+                value={symptomInput}
+                onChange={(e) => setSymptomInput(e.target.value)}
+                onKeyPress={(e) => e.key === 'Enter' && symptomInput && addSymptom(symptomInput)}
+              />
+              <button onClick={() => symptomInput && addSymptom(symptomInput)} className="add-symptom-btn">
+                Add Symptom
+              </button>
+            </div>
+
+            <div className="common-symptoms-grid">
+              <p>Quick add common symptoms:</p>
+              <div className="symptom-grid">
+                {commonSymptoms.map(symptom => (
+                  <button 
+                    key={symptom}
+                    onClick={() => addSymptom(symptom)}
+                    className={`symptom-chip ${symptoms.includes(symptom) ? 'selected' : ''}`}
+                  >
+                    <CheckCircle size={16} />
+                    {symptom}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {symptoms.length > 0 && (
+              <div className="selected-symptoms-section">
+                <h4>Your Selected Symptoms ({symptoms.length})</h4>
+                <div className="symptoms-tags">
+                  {symptoms.map(symptom => (
+                    <div key={symptom} className="symptom-badge">
+                      <span>{symptom}</span>
+                      <button onClick={() => removeSymptom(symptom)} className="remove-btn">×</button>
+                    </div>
+                  ))}
+                </div>
+                <button 
+                  className="get-recommendation-btn"
+                  onClick={() => getSpecialistRecommendation(symptoms)}
+                  disabled={isLoadingSpecialist}
+                >
+                  {isLoadingSpecialist ? (
+                    <>
+                      <Sparkles className="spinning" size={20} />
+                      AI is analyzing...
+                    </>
+                  ) : (
+                    <>
+                      <Brain size={20} />
+                      Get AI Specialist Recommendation
+                    </>
+                  )}
+                </button>
+              </div>
+            )}
+          </div>
+
+          {isLoadingSpecialist && (
+            <div className="ai-thinking-animation">
+              <div className="thinking-icon">
+                <Brain size={48} className="pulse-icon" />
+              </div>
+              <h3>AI is thinking...</h3>
+              <p>Analyzing your symptoms with Google Gemini AI</p>
+              <div className="loading-dots">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+          )}
+
+          {specialistRecommendation && !isLoadingSpecialist && (
+            <div className="specialist-result-section">
+              {specialistRecommendation.error ? (
+                <div className="error-card">
+                  <AlertTriangle size={48} color="#e74c3c" />
+                  <h3>Connection Error</h3>
+                  <p>{specialistRecommendation.error}</p>
+                  <div className="error-instructions">
+                    <h4>To fix this:</h4>
+                    <ol>
+                      <li>Open terminal in <code>ai-agent-specialist</code> folder</li>
+                      <li>Run <code>npm install</code></li>
+                      <li>Add your Google API key to <code>.env</code> file</li>
+                      <li>Run <code>npm start</code> (should run on port 8484)</li>
+                    </ol>
+                  </div>
+                </div>
+              ) : (
+                <div className="specialist-success-card">
+                  <div className="success-header">
+                    <div className="success-icon">
+                      <CheckCircle size={48} color="#27ae60" />
+                    </div>
+                    <h2>We found the right specialist for you!</h2>
+                  </div>
+
+                  <div className="specialist-recommendation-box">
+                    <div className="specialist-type-badge">
+                      <Stethoscope size={32} />
+                      <h1>{specialistRecommendation.specialist}</h1>
+                    </div>
+
+                    <div className="recommendation-details">
+                      <div className="detail-row">
+                        <Activity size={20} />
+                        <div>
+                          <strong>Based on symptoms:</strong>
+                          <p>{specialistRecommendation.symptoms.join(', ')}</p>
+                        </div>
+                      </div>
+                      <div className="detail-row">
+                        <Sparkles size={20} />
+                        <div>
+                          <strong>AI Analysis:</strong>
+                          <p>Powered by Google Gemini 1.5 Flash</p>
+                        </div>
+                      </div>
+                      <div className="detail-row">
+                        <Clock size={20} />
+                        <div>
+                          <strong>Recommendation Time:</strong>
+                          <p>{specialistRecommendation.timestamp.toLocaleString()}</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="action-buttons">
+                      <button className="primary-action-btn">
+                        <Search size={20} />
+                        Find {specialistRecommendation.specialist} Near Me
+                      </button>
+                      <button className="secondary-action-btn">
+                        <MessageCircle size={20} />
+                        Book Appointment
+                      </button>
+                      <button className="tertiary-action-btn" onClick={() => {
+                        setSymptoms([]);
+                        setSpecialistRecommendation(null);
+                      }}>
+                        <Brain size={20} />
+                        New Search
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="info-disclaimer">
+                    <Info size={18} />
+                    <p>This recommendation is based on AI analysis and should not replace professional medical diagnosis. Please consult with the recommended specialist for proper evaluation.</p>
+                  </div>
+                </div>
+              )}
             </div>
           )}
         </div>

@@ -1555,3 +1555,684 @@
     justify-content: center !important;
   }
 }
+/* ===============================================
+   SPECIALIST FINDER STYLES
+   =============================================== */
+
+.specialist-recommendation-card {
+  background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%) !important;
+  border-radius: 20px !important;
+  padding: 2rem !important;
+  margin-top: 2rem !important;
+  box-shadow: var(--shadow-lg) !important;
+  border: 2px solid #60a5fa !important;
+  animation: slideIn 0.5s ease-out !important;
+}
+
+.specialist-header {
+  display: flex !important;
+  align-items: center !important;
+  gap: 1rem !important;
+  margin-bottom: 1.5rem !important;
+}
+
+.specialist-icon {
+  color: var(--primary-color) !important;
+  animation: pulse 2s infinite !important;
+}
+
+.specialist-content {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1.5rem !important;
+}
+
+.specialist-badge {
+  background: white !important;
+  padding: 2rem !important;
+  border-radius: 16px !important;
+  text-align: center !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+.specialist-badge h2 {
+  color: var(--primary-color) !important;
+  font-size: 2rem !important;
+  margin: 0.5rem 0 !important;
+  font-weight: 700 !important;
+}
+
+.specialist-subtitle {
+  color: var(--text-muted) !important;
+  font-size: 0.875rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1px !important;
+}
+
+.specialist-info {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1rem !important;
+}
+
+.info-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.75rem !important;
+  background: white !important;
+  padding: 1rem !important;
+  border-radius: 12px !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.info-item svg {
+  color: var(--primary-color) !important;
+  flex-shrink: 0 !important;
+}
+
+.specialist-actions {
+  display: flex !important;
+  gap: 1rem !important;
+  flex-wrap: wrap !important;
+}
+
+.btn-primary, .btn-secondary {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  padding: 0.875rem 1.5rem !important;
+  border-radius: 12px !important;
+  border: none !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: var(--transition) !important;
+  font-size: 0.9375rem !important;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%) !important;
+  color: white !important;
+  flex: 1 !important;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.btn-secondary {
+  background: white !important;
+  color: var(--primary-color) !important;
+  border: 2px solid var(--primary-color) !important;
+  flex: 1 !important;
+}
+
+.btn-secondary:hover {
+  background: var(--primary-color) !important;
+  color: white !important;
+}
+
+.specialist-error {
+  text-align: center !important;
+  padding: 2rem !important;
+  background: #fee2e2 !important;
+  border-radius: 16px !important;
+  color: var(--danger-color) !important;
+}
+
+.specialist-error p {
+  margin: 1rem 0 !important;
+  font-weight: 500 !important;
+}
+
+.specialist-error small {
+  display: block !important;
+  margin-top: 1rem !important;
+  background: white !important;
+  padding: 0.75rem !important;
+  border-radius: 8px !important;
+  font-family: monospace !important;
+  color: var(--text-secondary) !important;
+}
+
+.loading-specialist {
+  text-align: center !important;
+  padding: 3rem !important;
+  background: white !important;
+  border-radius: 20px !important;
+  margin-top: 2rem !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+.loading-specialist svg {
+  color: var(--primary-color) !important;
+  margin-bottom: 1rem !important;
+}
+
+/* Specialist Finder Tab Styles */
+.specialist-finder-container {
+  background: white !important;
+  border-radius: 20px !important;
+  padding: 2rem !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+.specialist-finder-header {
+  display: flex !important;
+  align-items: center !important;
+  gap: 2rem !important;
+  padding-bottom: 2rem !important;
+  border-bottom: 2px solid var(--border-color) !important;
+  margin-bottom: 2rem !important;
+}
+
+.finder-icon {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%) !important;
+  padding: 1.5rem !important;
+  border-radius: 20px !important;
+  color: white !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.finder-content h2 {
+  font-size: 2rem !important;
+  margin-bottom: 0.5rem !important;
+  color: var(--text-primary) !important;
+}
+
+.finder-content p {
+  color: var(--text-muted) !important;
+  font-size: 1.125rem !important;
+}
+
+.specialist-input-section {
+  margin-bottom: 2rem !important;
+}
+
+.specialist-input-section h3 {
+  font-size: 1.5rem !important;
+  margin-bottom: 1rem !important;
+  color: var(--text-primary) !important;
+}
+
+.symptom-input-box {
+  display: flex !important;
+  gap: 1rem !important;
+  margin-bottom: 2rem !important;
+}
+
+.symptom-input-box input {
+  flex: 1 !important;
+  padding: 1rem 1.5rem !important;
+  border: 2px solid var(--border-color) !important;
+  border-radius: 12px !important;
+  font-size: 1rem !important;
+  transition: var(--transition) !important;
+}
+
+.symptom-input-box input:focus {
+  outline: none !important;
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1) !important;
+}
+
+.add-symptom-btn {
+  padding: 1rem 2rem !important;
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: var(--transition) !important;
+}
+
+.add-symptom-btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.common-symptoms-grid {
+  margin-bottom: 2rem !important;
+}
+
+.common-symptoms-grid p {
+  color: var(--text-muted) !important;
+  margin-bottom: 1rem !important;
+  font-weight: 500 !important;
+}
+
+.symptom-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)) !important;
+  gap: 1rem !important;
+}
+
+.symptom-chip {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  padding: 0.875rem 1rem !important;
+  background: var(--background-color) !important;
+  border: 2px solid var(--border-color) !important;
+  border-radius: 12px !important;
+  cursor: pointer !important;
+  transition: var(--transition) !important;
+  font-weight: 500 !important;
+  color: var(--text-secondary) !important;
+}
+
+.symptom-chip:hover {
+  border-color: var(--primary-color) !important;
+  background: #eff6ff !important;
+  transform: translateY(-2px) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+.symptom-chip.selected {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%) !important;
+  color: white !important;
+  border-color: var(--primary-dark) !important;
+}
+
+.symptom-chip.selected svg {
+  color: white !important;
+}
+
+.selected-symptoms-section {
+  background: var(--background-color) !important;
+  padding: 1.5rem !important;
+  border-radius: 16px !important;
+  margin-bottom: 2rem !important;
+}
+
+.selected-symptoms-section h4 {
+  color: var(--text-primary) !important;
+  margin-bottom: 1rem !important;
+  font-size: 1.125rem !important;
+}
+
+.symptoms-tags {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0.75rem !important;
+  margin-bottom: 1.5rem !important;
+}
+
+.symptom-badge {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  background: white !important;
+  padding: 0.625rem 1rem !important;
+  border-radius: 20px !important;
+  border: 2px solid var(--primary-color) !important;
+  font-weight: 500 !important;
+  color: var(--text-primary) !important;
+}
+
+.remove-btn {
+  background: var(--danger-color) !important;
+  color: white !important;
+  border: none !important;
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  font-size: 1.25rem !important;
+  line-height: 1 !important;
+  transition: var(--transition) !important;
+}
+
+.remove-btn:hover {
+  background: #dc2626 !important;
+  transform: scale(1.1) !important;
+}
+
+.get-recommendation-btn {
+  width: 100% !important;
+  padding: 1.25rem !important;
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 12px !important;
+  font-size: 1.125rem !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.75rem !important;
+  transition: var(--transition) !important;
+}
+
+.get-recommendation-btn:hover:not(:disabled) {
+  transform: translateY(-2px) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.get-recommendation-btn:disabled {
+  opacity: 0.6 !important;
+  cursor: not-allowed !important;
+}
+
+.ai-thinking-animation {
+  text-align: center !important;
+  padding: 4rem 2rem !important;
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%) !important;
+  border-radius: 20px !important;
+  margin-top: 2rem !important;
+}
+
+.thinking-icon {
+  margin-bottom: 1.5rem !important;
+}
+
+.pulse-icon {
+  color: var(--primary-color) !important;
+  animation: pulse 1.5s infinite !important;
+}
+
+.ai-thinking-animation h3 {
+  font-size: 1.75rem !important;
+  color: var(--text-primary) !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.ai-thinking-animation p {
+  color: var(--text-muted) !important;
+  font-size: 1.125rem !important;
+  margin-bottom: 2rem !important;
+}
+
+.loading-dots {
+  display: flex !important;
+  justify-content: center !important;
+  gap: 0.75rem !important;
+}
+
+.loading-dots span {
+  width: 12px !important;
+  height: 12px !important;
+  background: var(--primary-color) !important;
+  border-radius: 50% !important;
+  animation: bounce 1.4s infinite ease-in-out both !important;
+}
+
+.loading-dots span:nth-child(1) {
+  animation-delay: -0.32s !important;
+}
+
+.loading-dots span:nth-child(2) {
+  animation-delay: -0.16s !important;
+}
+
+@keyframes bounce {
+  0%, 80%, 100% { 
+    transform: scale(0) !important;
+  }
+  40% { 
+    transform: scale(1) !important;
+  }
+}
+
+.specialist-result-section {
+  margin-top: 2rem !important;
+  animation: slideIn 0.5s ease-out !important;
+}
+
+.error-card {
+  background: #fee2e2 !important;
+  padding: 3rem 2rem !important;
+  border-radius: 20px !important;
+  text-align: center !important;
+  border: 2px solid var(--danger-color) !important;
+}
+
+.error-card h3 {
+  color: var(--danger-color) !important;
+  font-size: 1.75rem !important;
+  margin: 1rem 0 !important;
+}
+
+.error-card p {
+  color: var(--text-secondary) !important;
+  font-size: 1.125rem !important;
+  margin-bottom: 2rem !important;
+}
+
+.error-instructions {
+  background: white !important;
+  padding: 1.5rem !important;
+  border-radius: 12px !important;
+  text-align: left !important;
+  max-width: 600px !important;
+  margin: 0 auto !important;
+}
+
+.error-instructions h4 {
+  color: var(--text-primary) !important;
+  margin-bottom: 1rem !important;
+}
+
+.error-instructions ol {
+  padding-left: 1.5rem !important;
+}
+
+.error-instructions li {
+  color: var(--text-secondary) !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.error-instructions code {
+  background: var(--background-color) !important;
+  padding: 0.25rem 0.5rem !important;
+  border-radius: 4px !important;
+  font-family: monospace !important;
+  color: var(--danger-color) !important;
+}
+
+.specialist-success-card {
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%) !important;
+  padding: 2rem !important;
+  border-radius: 20px !important;
+  border: 2px solid var(--success-color) !important;
+  box-shadow: var(--shadow-xl) !important;
+}
+
+.success-header {
+  text-align: center !important;
+  margin-bottom: 2rem !important;
+}
+
+.success-icon {
+  display: inline-block !important;
+  margin-bottom: 1rem !important;
+  animation: bounce 1s ease !important;
+}
+
+.success-header h2 {
+  color: var(--text-primary) !important;
+  font-size: 2rem !important;
+}
+
+.specialist-recommendation-box {
+  background: white !important;
+  padding: 2rem !important;
+  border-radius: 16px !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+.specialist-type-badge {
+  text-align: center !important;
+  padding: 2rem !important;
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%) !important;
+  border-radius: 12px !important;
+  margin-bottom: 2rem !important;
+  color: white !important;
+}
+
+.specialist-type-badge svg {
+  color: white !important;
+}
+
+.specialist-type-badge h1 {
+  font-size: 2.5rem !important;
+  margin-top: 0.5rem !important;
+  color: white !important;
+}
+
+.recommendation-details {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1.5rem !important;
+  margin-bottom: 2rem !important;
+}
+
+.detail-row {
+  display: flex !important;
+  gap: 1rem !important;
+  padding: 1rem !important;
+  background: var(--background-color) !important;
+  border-radius: 12px !important;
+}
+
+.detail-row svg {
+  color: var(--primary-color) !important;
+  flex-shrink: 0 !important;
+  margin-top: 0.25rem !important;
+}
+
+.detail-row strong {
+  display: block !important;
+  color: var(--text-primary) !important;
+  margin-bottom: 0.25rem !important;
+}
+
+.detail-row p {
+  color: var(--text-muted) !important;
+  margin: 0 !important;
+}
+
+.action-buttons {
+  display: flex !important;
+  gap: 1rem !important;
+  flex-wrap: wrap !important;
+}
+
+.primary-action-btn,
+.secondary-action-btn,
+.tertiary-action-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.5rem !important;
+  padding: 1rem 1.5rem !important;
+  border-radius: 12px !important;
+  border: none !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: var(--transition) !important;
+  font-size: 1rem !important;
+  flex: 1 !important;
+  min-width: 200px !important;
+}
+
+.primary-action-btn {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%) !important;
+  color: white !important;
+}
+
+.primary-action-btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.secondary-action-btn {
+  background: white !important;
+  color: var(--primary-color) !important;
+  border: 2px solid var(--primary-color) !important;
+}
+
+.secondary-action-btn:hover {
+  background: var(--primary-color) !important;
+  color: white !important;
+}
+
+.tertiary-action-btn {
+  background: var(--background-color) !important;
+  color: var(--text-secondary) !important;
+  border: 2px solid var(--border-color) !important;
+}
+
+.tertiary-action-btn:hover {
+  background: var(--text-secondary) !important;
+  color: white !important;
+}
+
+.info-disclaimer {
+  display: flex !important;
+  gap: 1rem !important;
+  padding: 1.5rem !important;
+  background: white !important;
+  border-radius: 12px !important;
+  border-left: 4px solid var(--info-color) !important;
+  margin-top: 2rem !important;
+}
+
+.info-disclaimer svg {
+  color: var(--info-color) !important;
+  flex-shrink: 0 !important;
+  margin-top: 0.25rem !important;
+}
+
+.info-disclaimer p {
+  color: var(--text-muted) !important;
+  font-size: 0.9375rem !important;
+  line-height: 1.6 !important;
+  margin: 0 !important;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0 !important;
+    transform: translateY(20px) !important;
+  }
+  to {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+  }
+}
+
+/* Responsive Design for Specialist Finder */
+@media (max-width: 768px) {
+  .specialist-finder-header {
+    flex-direction: column !important;
+    text-align: center !important;
+  }
+
+  .symptom-input-box {
+    flex-direction: column !important;
+  }
+
+  .symptom-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .action-buttons {
+    flex-direction: column !important;
+  }
+
+  .primary-action-btn,
+  .secondary-action-btn,
+  .tertiary-action-btn {
+    min-width: 100% !important;
+  }
+
+  .specialist-type-badge h1 {
+    font-size: 1.75rem !important;
+  }
+}
