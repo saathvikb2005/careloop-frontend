@@ -1,0 +1,263 @@
+/* CaregiverAccess.css */
+
+.caregiver-access {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e2e8f0;
+}
+
+.access-header {
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.access-header h3 {
+  font-size: 24px;
+  color: #1e293b;
+  margin: 0 0 8px 0;
+}
+
+.access-subtitle {
+  color: #64748b;
+  font-size: 14px;
+  margin: 0;
+}
+
+.permissions-container {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.permission-card {
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+  transition: all 0.2s ease;
+}
+
+.permission-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.permission-card.enabled {
+  border-color: #10b981;
+  background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+}
+
+.permission-card.disabled {
+  opacity: 0.6;
+}
+
+.permission-card.emergency.enabled {
+  border-color: #dc2626;
+  background: linear-gradient(135deg, #fef2f2, #fee2e2);
+}
+
+.permission-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.permission-icon {
+  font-size: 32px;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  flex-shrink: 0;
+}
+
+.permission-info {
+  flex-grow: 1;
+}
+
+.permission-info h4 {
+  margin: 0 0 4px 0;
+  font-size: 16px;
+  color: #1e293b;
+}
+
+.level-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.level-badge.level-basic {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.level-badge.level-advanced {
+  background: #e0e7ff;
+  color: #4338ca;
+}
+
+.level-badge.level-emergency {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.permission-toggle {
+  display: flex;
+  align-items: center;
+}
+
+.toggle-on {
+  color: #10b981;
+  font-weight: 600;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.toggle-off {
+  color: #94a3b8;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.permission-description {
+  color: #64748b;
+  font-size: 13px;
+  margin: 0;
+  padding-left: 60px;
+  line-height: 1.5;
+}
+
+.permission-warning {
+  margin-top: 12px;
+  padding: 8px 12px;
+  background: #fef2f2;
+  border-left: 3px solid #dc2626;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #991b1b;
+  margin-left: 60px;
+}
+
+.access-note {
+  padding: 16px;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+
+.access-note p {
+  margin: 0;
+  color: #0c4a6e;
+  font-size: 14px;
+}
+
+.preset-templates {
+  padding-top: 24px;
+  border-top: 2px solid #e2e8f0;
+}
+
+.preset-templates h4 {
+  font-size: 16px;
+  color: #1e293b;
+  margin: 0 0 16px 0;
+}
+
+.preset-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.preset-btn {
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 2px solid;
+  background: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.preset-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.preset-btn.view-only {
+  border-color: #3b82f6;
+  color: #1e40af;
+}
+
+.preset-btn.view-only:hover:not(:disabled) {
+  background: #eff6ff;
+  transform: translateY(-2px);
+}
+
+.preset-btn.standard {
+  border-color: #10b981;
+  color: #065f46;
+}
+
+.preset-btn.standard:hover:not(:disabled) {
+  background: #ecfdf5;
+  transform: translateY(-2px);
+}
+
+.preset-btn.full-access {
+  border-color: #f59e0b;
+  color: #92400e;
+}
+
+.preset-btn.full-access:hover:not(:disabled) {
+  background: #fffbeb;
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .permission-header {
+    flex-wrap: wrap;
+  }
+
+  .permission-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 24px;
+  }
+
+  .permission-description {
+    padding-left: 0;
+    margin-top: 8px;
+  }
+
+  .permission-warning {
+    margin-left: 0;
+  }
+
+  .preset-buttons {
+    grid-template-columns: 1fr;
+  }
+}

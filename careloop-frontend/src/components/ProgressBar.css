@@ -1,0 +1,137 @@
+/* Progress Bar Styles */
+
+.progress-container {
+  width: 100%;
+  margin: 1rem 0;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.progress-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #333;
+}
+
+.progress-percentage {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #666;
+}
+
+.progress-bar {
+  width: 100%;
+  background: #e9ecef;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  transition: width 0.3s ease;
+  border-radius: 10px;
+}
+
+/* Size Variants */
+.progress-small {
+  height: 6px;
+}
+
+.progress-medium {
+  height: 12px;
+}
+
+.progress-large {
+  height: 20px;
+}
+
+/* Color Variants */
+.progress-primary .progress-fill {
+  background: linear-gradient(90deg, #007bff, #0056b3);
+}
+
+.progress-success .progress-fill {
+  background: linear-gradient(90deg, #28a745, #1e7e34);
+}
+
+.progress-warning .progress-fill {
+  background: linear-gradient(90deg, #ffc107, #e0a800);
+}
+
+.progress-danger .progress-fill {
+  background: linear-gradient(90deg, #dc3545, #bd2130);
+}
+
+.progress-info .progress-fill {
+  background: linear-gradient(90deg, #17a2b8, #117a8b);
+}
+
+/* Striped Pattern */
+.progress-striped .progress-fill {
+  background-image: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.15) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.15) 50%,
+    rgba(255, 255, 255, 0.15) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 1rem 1rem;
+}
+
+/* Animated Stripes */
+.progress-animated .progress-fill {
+  animation: progress-stripes 1s linear infinite;
+}
+
+@keyframes progress-stripes {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 1rem 0;
+  }
+}
+
+/* Pulse Animation for Indeterminate Progress */
+.progress-pulse .progress-fill {
+  animation: progress-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes progress-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .progress-bar {
+    background: #2a2a2a;
+  }
+  
+  .progress-label {
+    color: #ddd;
+  }
+  
+  .progress-percentage {
+    color: #aaa;
+  }
+}
+
+/* Accessibility */
+.progress-bar:focus-within {
+  outline: 2px solid #007bff;
+  outline-offset: 2px;
+}

@@ -1,0 +1,127 @@
+/* Card Component Styles */
+
+.card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+/* Variants */
+.card-default {
+  border: 1px solid #e5e7eb;
+}
+
+.card-bordered {
+  border: 2px solid #3b82f6;
+}
+
+.card-elevated {
+  border: none;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.card-flat {
+  border: none;
+  background: #f9fafb;
+}
+
+/* Shadow */
+.card-shadow {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Padding */
+.card-padding-none .card-body {
+  padding: 0;
+}
+
+.card-padding-small .card-body {
+  padding: 0.75rem;
+}
+
+.card-padding-normal .card-body {
+  padding: 1.5rem;
+}
+
+.card-padding-large .card-body {
+  padding: 2rem;
+}
+
+/* Interactive states */
+.card-hoverable:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.card-clickable {
+  cursor: pointer;
+}
+
+.card-clickable:active {
+  transform: translateY(0);
+}
+
+/* Header */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 1.5rem 1.5rem 0 1.5rem;
+  gap: 1rem;
+}
+
+.card-header-content {
+  flex: 1;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #111827;
+  line-height: 1.4;
+}
+
+.card-subtitle {
+  margin: 0.25rem 0 0 0;
+  font-size: 0.875rem;
+  color: #6b7280;
+  line-height: 1.5;
+}
+
+.card-header-action {
+  flex-shrink: 0;
+}
+
+/* Body */
+.card-body {
+  padding: 1.5rem;
+}
+
+.card-header + .card-body {
+  padding-top: 1rem;
+}
+
+/* Footer */
+.card-footer {
+  padding: 1rem 1.5rem;
+  background: #f9fafb;
+  border-top: 1px solid #e5e7eb;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .card-padding-normal .card-body,
+  .card-header {
+    padding: 1rem;
+  }
+
+  .card-padding-large .card-body {
+    padding: 1.5rem;
+  }
+
+  .card-title {
+    font-size: 1.125rem;
+  }
+}

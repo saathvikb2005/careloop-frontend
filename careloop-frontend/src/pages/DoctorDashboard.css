@@ -1,0 +1,171 @@
+/* =========================
+   Doctor Dashboard — Professional Clinical UI
+   ========================= */
+
+:root {
+  --bg-main: #f7f9fc;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+
+  /* Medical colors */
+  --primary-action: #2e7d32;      /* calm medical green */
+  --primary-action-dark: #1b5e20;
+
+  --danger: #c62828;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+
+  --shadow-soft: 0 6px 20px rgba(15, 23, 42, 0.06);
+}
+
+/* =========================
+   PAGE WRAPPER
+   ========================= */
+
+.doctor-dashboard {
+  min-height: 100vh;
+  background: var(--bg-main);
+  padding: 40px 24px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+/* =========================
+   HEADER
+   ========================= */
+
+.page-title {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  font-size: 15px;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 12px;
+}
+
+/* =========================
+   PATIENT GRID
+   ========================= */
+
+.patients-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 24px;
+}
+
+/* =========================
+   PATIENT CARD (Structured)
+   ========================= */
+
+.patient-card {
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Patient Name */
+.patient-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 14px;
+}
+
+/* =========================
+   VITALS SUMMARY
+   ========================= */
+
+.vitals-summary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  row-gap: 10px;
+  column-gap: 16px;
+  margin-bottom: 16px;
+}
+
+.vitals-summary p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text-main);
+}
+
+/* =========================
+   AI EXPLANATION
+   ========================= */
+
+.ai-explanation {
+  background: #f1f5f9;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  border-left: 4px solid #94a3b8;
+  margin-bottom: 20px;
+}
+
+.ai-explanation strong {
+  font-size: 14px;
+  color: var(--text-main);
+}
+
+.ai-explanation p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: #334155;
+  line-height: 1.45;
+}
+
+/* =========================
+   ACTION BUTTON
+   ========================= */
+
+.call-btn {
+  margin-top: auto;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer;
+
+  background-color: var(--primary-action);
+  color: #ffffff;
+}
+
+.call-btn:hover {
+  background-color: var(--primary-action-dark);
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media (max-width: 768px) {
+  .doctor-dashboard {
+    padding: 24px 16px;
+  }
+
+  .page-title {
+    font-size: 26px;
+  }
+
+  .patients-list {
+    grid-template-columns: 1fr;
+  }
+
+  .vitals-summary {
+    grid-template-columns: 1fr;
+  }
+}

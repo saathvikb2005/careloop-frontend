@@ -1,0 +1,109 @@
+.fitbit-connect {
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.fitbit-connect.loading {
+  background-color: #f3f4f6;
+  border: 1px solid #d1d5db;
+  color: #6b7280;
+  justify-content: center;
+}
+
+.fitbit-connect.connected {
+  background-color: #d1fae5;
+  border: 1px solid #10b981;
+  color: #065f46;
+}
+
+.fitbit-connect.disconnected {
+  background-color: #fef3c7;
+  border: 1px solid #f59e0b;
+  color: #92400e;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.fitbit-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.fitbit-info .icon {
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.fitbit-info .content h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.fitbit-info .content p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.fitbit-connect .icon {
+  font-size: 1.5rem;
+}
+
+.fitbit-connect .text {
+  flex-grow: 1;
+  font-weight: 600;
+}
+
+.spinner {
+  display: inline-block;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.btn-connect,
+.btn-refresh {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-connect {
+  background-color: #f59e0b;
+  color: white;
+  width: 100%;
+  font-size: 1rem;
+}
+
+.btn-connect:hover {
+  background-color: #d97706;
+  transform: translateY(-1px);
+}
+
+.btn-refresh {
+  background-color: #10b981;
+  color: white;
+  font-size: 0.875rem;
+  padding: 0.5rem 1rem;
+}
+
+.btn-refresh:hover {
+  background-color: #059669;
+}

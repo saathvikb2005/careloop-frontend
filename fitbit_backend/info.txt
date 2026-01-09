@@ -1,0 +1,53 @@
+OAuth 2.0 Client ID
+23TVXP
+
+Client Secret
+e68a933be16b5a2588d862c37d755a22
+
+HOW TO TEST (IMPORTANT ORDER)
+
+Backend check
+http://localhost:8000/test
+
+
+Login with Fitbit
+http://localhost:8000/login
+
+
+Approve access → redirected to /callback
+Fetch heart rate
+http://localhost:8000/heartrate
+
+
+🔐 Authentication Flow
+1️⃣ /login - Start Authentication
+User visits http://localhost:8000/login
+Redirects them to Fitbit's official login page
+Asks for permissions: profile, activity, heart rate, sleep, oxygen, weight
+2️⃣ /callback - Complete Authentication
+After user approves on Fitbit, they get redirected back here
+Exchanges the approval code for an access token
+Stores the token in memory (token_store dictionary)
+Returns: "Fitbit connected successfully"
+📊 Data Endpoints (All Require Login First)
+Once authenticated, these endpoints fetch live data from Fitbit:
+
+Endpoint	What It Returns
+/profile	User's age, gender, height, weight
+/heartrate	Heart rate zones & resting heart rate
+/steps	Total steps taken today
+/activity	Full summary: steps, distance, floors, active minutes
+/sleep	Sleep stages (deep, light, REM) & duration
+/spo2	Blood oxygen saturation %
+/calories	Calories burned today
+🔑 How It Works Technically
+User clicks login → Redirected to Fitbit
+User approves → Fitbit sends back a code
+Backend exchanges code for token → Stored in memory
+User calls any endpoint → Backend uses token to fetch data from Fitbit API
+Returns JSON response with real health data
+🚨 Important Notes
+Token stored in memory = Lost when server restarts (fine for demos)
+Hardcoded credentials = Never do this in production
+No database = Just for hackathon/testing
+No error handling for expired tokens = User needs to re-login if token expires

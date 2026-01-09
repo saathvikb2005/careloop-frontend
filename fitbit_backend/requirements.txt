@@ -1,0 +1,39 @@
+# CareLoop Backend Requirements
+# Install with: pip install -r requirements.txt
+
+# Core Framework
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-dotenv==1.0.1
+
+# Database
+asyncpg==0.30.0
+psycopg2-binary==2.9.10
+
+# Authentication & Security
+pyjwt==2.10.1
+bcrypt==4.2.1
+python-multipart==0.0.20
+
+# HTTP Client
+requests==2.32.3
+httpx==0.28.1
+
+# Email & SMS (Notification Services)
+twilio==9.4.0
+sendgrid==6.11.0
+
+# Firebase Cloud Messaging
+firebase-admin==6.6.0
+
+# Data Validation
+pydantic[email]==2.10.6
+
+# Testing (optional)
+pytest==8.3.4
+pytest-asyncio==0.24.0
+httpx==0.28.1
+
+# Development
+black==24.10.0
+flake8==7.1.1

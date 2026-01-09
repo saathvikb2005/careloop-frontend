@@ -1,0 +1,348 @@
+/* =========================
+   EMERGENCY MODE — COMMAND SCREEN
+   ========================= */
+
+.emergency-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #b71c1c, #d32f2f);
+  color: #ffffff;
+  padding: 28px 20px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+/* =========================
+   HEADER
+   ========================= */
+
+.emergency-header {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.emergency-title {
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  animation: pulse-title 2s ease-in-out infinite;
+}
+
+@keyframes pulse-title {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.85; }
+}
+
+.emergency-subtitle {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+}
+
+/* =========================
+   COUNTDOWN CARD
+   ========================= */
+
+.countdown-card {
+  width: 100%;
+  max-width: 600px;
+  background: white;
+  color: #111827;
+  animation: pulse-countdown 1s ease-in-out infinite;
+}
+
+@keyframes pulse-countdown {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+.countdown-display {
+  text-align: center;
+  padding: 20px;
+}
+
+.countdown-number {
+  font-size: 72px;
+  font-weight: 800;
+  color: #dc2626;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.countdown-text {
+  font-size: 18px;
+  color: #374151;
+  margin-bottom: 20px;
+}
+
+/* =========================
+   STATUS CARDS
+   ========================= */
+
+.ambulance-status-card {
+  width: 100%;
+  max-width: 600px;
+  background: white;
+}
+
+.status-success {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  color: #111827;
+}
+
+.status-icon {
+  font-size: 48px;
+  flex-shrink: 0;
+}
+
+.status-success h3 {
+  margin: 0 0 8px 0;
+  font-size: 24px;
+  color: #065f46;
+}
+
+.status-success p {
+  margin: 4px 0;
+  color: #374151;
+  font-size: 16px;
+}
+
+.status-detail {
+  font-size: 14px !important;
+  color: #6b7280 !important;
+}
+
+/* =========================
+   VITALS BOX
+   ========================= */
+
+.vitals-box {
+  width: 100%;
+  max-width: 600px;
+  background: white;
+  color: #111827;
+}
+
+.vitals-grid-emergency {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.vital-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  background: #f9fafb;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+.vital-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.vital-value-emergency {
+  font-size: 24px;
+  font-weight: 800;
+  color: #111827;
+}
+
+/* =========================
+   SPECIALTY INFO
+   ========================= */
+
+.specialty-info-card {
+  width: 100%;
+  max-width: 600px;
+  background: white;
+  color: #111827;
+}
+
+.specialty-info-card h3 {
+  margin-bottom: 16px;
+  color: #111827;
+  font-size: 20px;
+}
+
+.specialty-details p {
+  margin: 8px 0;
+  font-size: 15px;
+  color: #374151;
+}
+
+/* =========================
+   EMERGENCY ACTIONS
+   ========================= */
+
+.emergency-actions {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 24px 0;
+}
+
+/* =========================
+   INSTRUCTIONS
+   ========================= */
+
+.instructions-card {
+  width: 100%;
+  max-width: 600px;
+  background: white;
+  color: #111827;
+}
+
+.instructions-card h3 {
+  margin-bottom: 16px;
+  color: #111827;
+  font-size: 20px;
+}
+
+.instruction-list {
+  margin: 0;
+  padding-left: 24px;
+  list-style-type: decimal;
+}
+
+.instruction-list li {
+  margin: 12px 0;
+  font-size: 15px;
+  color: #374151;
+  line-height: 1.6;
+}
+
+/* =========================
+   EMERGENCY CONTACTS
+   ========================= */
+
+.emergency-contacts-card {
+  width: 100%;
+  max-width: 600px;
+  background: white;
+  color: #111827;
+}
+
+.emergency-contacts-card h3 {
+  margin-bottom: 16px;
+  color: #111827;
+  font-size: 20px;
+}
+
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.emergency-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: #f9fafb;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #111827;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.emergency-link:hover {
+  background: #f3f4f6;
+  border-color: #3b82f6;
+  transform: translateY(-2px);
+}
+
+.contact-icon {
+  font-size: 28px;
+}
+
+/* =========================
+   BACK BUTTON
+   ========================= */
+
+.back-to-dashboard {
+  margin-top: 24px;
+  color: white;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.back-to-dashboard:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: white;
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media (max-width: 768px) {
+  .emergency-title {
+    font-size: 28px;
+  }
+
+  .countdown-number {
+    font-size: 56px;
+  }
+
+  .vitals-grid-emergency {
+    grid-template-columns: 1fr;
+  }
+
+  .vital-value-emergency {
+    font-size: 20px;
+  }
+}
+  border-color: #ffffff;
+}
+
+/* Doctor */
+.emergency-action-btn.doctor {
+  background-color: #000000;
+  color: #ffffff;
+  border-color: #000000;
+}
+
+.emergency-action-btn:active {
+  transform: scale(0.98);
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media (max-width: 600px) {
+  .emergency-title {
+    font-size: 26px;
+    padding: 16px;
+  }
+
+  .vitals-box {
+    padding: 22px;
+  }
+
+  .vitals-box p {
+    font-size: 17px;
+  }
+
+  .emergency-action-btn {
+    font-size: 18px;
+  }
+}
