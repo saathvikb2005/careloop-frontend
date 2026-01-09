@@ -10,7 +10,7 @@ import './PatientSettings.css';
 
 const PatientSettings = () => {
   const navigate = useNavigate();
-  const { patientInfo } = useHealthData();
+  const { patientInfo, user } = useHealthData();
   const [caregivers, setCaregivers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showInviteForm, setShowInviteForm] = useState(false);
@@ -37,7 +37,7 @@ const PatientSettings = () => {
   const loadCaregivers = async () => {
     try {
       setLoading(true);
-      const data = await getCaregivers(patientInfo.id);
+      const data = await getCaregivers(user?.id || patientInfo?.id);
       setCaregivers(data);
     } catch (error) {
       console.error('Error loading caregivers:', error);
@@ -74,7 +74,7 @@ const PatientSettings = () => {
       
       const caregiverData = {
         ...inviteData,
-        patientId: patientInfo.id,
+        patientId: user?.id || patientInfo?.id,
         patientName: patientInfo.name,
         inviteCode,
         status: 'pending',

@@ -12,6 +12,7 @@ import {
   USE_MOCK_API 
 } from "../services/api";
 import { formatVitals, formatTimestamp } from "../utils/helpers";
+import { validateEmergencyData, validateUserId } from "../utils/dataValidator";
 import { getCurrentLocation, reverseGeocode, findNearestHospitals, formatCoordinates, generateMapsLink } from "../services/LocationService";
 import Button from "../components/Button";
 import Card from "../components/Card";
@@ -22,7 +23,7 @@ import { useHealthData } from "../context/HealthDataContext";
 const EmergencyMode = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const { currentVitals, riskAnalysis, alerts, patientInfo, medicalHistory } = useHealthData();
+  const { currentVitals, riskAnalysis, alerts, patientInfo, medicalHistory, user } = useHealthData();
   
   // Get vitals and alert data from navigation state (if coming from AddVitals) or context
   const stateData = location.state || {};
@@ -99,10 +100,16 @@ const EmergencyMode = () => {
     try {
       console.log('🚑 Dispatching ambulance...');
       
+      // Validate user ID before proceeding
+      const userId = validateUserId({ user_id: user?.id, patientId: patientInfo?.id }, 'EmergencyMode.handleCallAmbulance');
+      if (!userId) {
+        throw new Error('Cannot dispatch ambulance: No valid user ID available. Please log in again.');
+      }
+      
       // Use new dispatchAmbulance API with full patient context
       const emergencyData = {
-        patientId: patientInfo.id || 'patient_001',
-        patientName: patientInfo.name || 'Patient',
+        patientId: userId, // Use validated user ID
+        patientName: patientInfo?.name || `${user?.first_name} ${user?.last_name}`.trim() || 'Patient',
         location: patientLocation ? {
           latitude: patientLocation.latitude,
           longitude: patientLocation.longitude,
@@ -128,7 +135,7 @@ const EmergencyMode = () => {
       if (nearestHospitals.length > 0) {
         await transmitToER({
           hospitalId: nearestHospitals[0].id,
-          patientId: patientInfo.id || 'patient_001',
+          patientId: userId,
           vitals: vitals || {},
           medicalHistory: emergencyData.medicalHistory,
           allergies: medicalHistory.allergies || [],

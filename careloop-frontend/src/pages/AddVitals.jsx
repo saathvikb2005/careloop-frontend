@@ -384,9 +384,23 @@ const AddVitals = () => {
     try {
       // Submit vitals to backend
       const submitFn = USE_MOCK_API ? mockSubmitVitals : submitVitals;
+      
+      // Prepare data with both backend (snake_case) and frontend (camelCase) field names for compatibility
       const submitData = {
-        ...vitals,
-        patientId: user?.id || user?._id || patientInfo?.id || 'demo_patient',
+        // Backend schema fields
+        systolic: vitals.systolic,
+        diastolic: vitals.diastolic,
+        heart_rate: vitals.heartRate, // Convert to backend field name
+        spo2: vitals.spo2,
+        blood_sugar: vitals.bloodSugar, // Convert to backend field name
+        temperature: vitals.temperature,
+        weight: vitals.weight,
+        // Frontend compatibility fields
+        heartRate: vitals.heartRate,
+        bloodSugar: vitals.bloodSugar,
+        // Metadata
+        user_id: user?.id || user?._id || patientInfo?.id, // Backend field name
+        patientId: user?.id || user?._id || patientInfo?.id, // Frontend compatibility
         patientLocation: 'TODO: Get GPS coordinates', // TODO: Use LocationService
         medicalHistory: 'TODO: Fetch patient medical history' // TODO: Fetch from context
       };

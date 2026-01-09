@@ -31,28 +31,37 @@ export const HealthDataProvider = ({ children }) => {
   const [vitalsHistory, setVitalsHistory] = useState([]);
   const [emergencyContacts, setEmergencyContacts] = useState([]);
   const [patientInfo, setPatientInfo] = useState({
-    id: 'patient_001',
-    name: 'John Doe',
+    id: null, // Will be set from authenticated user
+    first_name: 'John',
+    last_name: 'Doe',
+    name: 'John Doe', // Computed field for backward compatibility
     age: 72,
     gender: 'male',
     conditions: ['Hypertension', 'Type 2 Diabetes'],
     medications: [],
     allergies: [],
-    bloodType: 'O+',
-    dob: '1954-03-15'
+    blood_type: 'O+', // Match backend schema field name
+    bloodType: 'O+', // Keep for backward compatibility
+    date_of_birth: '1954-03-15', // Match backend schema field name
+    dob: '1954-03-15' // Keep for backward compatibility
   });
   const [caregivers, setCaregivers] = useState([]);
   const [medicalHistory, setMedicalHistory] = useState({
     patientInfo: {
-      name: 'John Doe',
-      dob: '1954-03-15',
-      bloodType: 'O+'
+      first_name: 'John',
+      last_name: 'Doe',
+      name: 'John Doe', // Computed for compatibility
+      date_of_birth: '1954-03-15',
+      dob: '1954-03-15', // Compatibility
+      blood_type: 'O+',
+      bloodType: 'O+' // Compatibility
     },
     conditions: [],
     medications: [],
     allergies: [],
     hospitalizations: [],
-    familyHistory: [],
+    familyHistory: [], // Keep camelCase for frontend
+    family_history: [], // Add snake_case for backend
     immunizations: []
   });
   const [loading, setLoading] = useState(false);
@@ -84,8 +93,14 @@ export const HealthDataProvider = ({ children }) => {
                   setPatientInfo(prev => ({
                     ...prev,
                     id: userData.id || userData._id,
-                    name: userData.name,
-                    email: userData.email
+                    first_name: userData.first_name || userData.firstName || userData.name?.split(' ')[0] || prev.first_name,
+                    last_name: userData.last_name || userData.lastName || userData.name?.split(' ')[1] || prev.last_name,
+                    name: userData.name || `${userData.first_name || ''} ${userData.last_name || ''}`.trim() || prev.name,
+                    email: userData.email,
+                    blood_type: userData.blood_type || userData.bloodType || prev.blood_type,
+                    bloodType: userData.bloodType || userData.blood_type || prev.bloodType,
+                    date_of_birth: userData.date_of_birth || userData.dob || prev.date_of_birth,
+                    dob: userData.dob || userData.date_of_birth || prev.dob
                   }));
                 }
               } else {

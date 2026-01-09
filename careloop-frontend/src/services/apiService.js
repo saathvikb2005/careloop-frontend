@@ -16,6 +16,58 @@ const getAuthToken = () => {
 };
 
 /**
+ * Convert frontend camelCase fields to backend snake_case
+ */
+const convertToBackendFields = (data) => {
+  const converted = { ...data };
+  
+  // Map common field conversions
+  const fieldMappings = {
+    heartRate: 'heart_rate',
+    bloodSugar: 'blood_sugar',
+    bloodType: 'blood_type',
+    firstName: 'first_name',
+    lastName: 'last_name',
+    dateOfBirth: 'date_of_birth',
+    patientId: 'user_id' // For most backend operations
+  };
+  
+  Object.entries(fieldMappings).forEach(([camelCase, snakeCase]) => {
+    if (data[camelCase] !== undefined) {
+      converted[snakeCase] = data[camelCase];
+    }
+  });
+  
+  return converted;
+};
+
+/**
+ * Convert backend snake_case fields to frontend camelCase
+ */
+const convertToFrontendFields = (data) => {
+  const converted = { ...data };
+  
+  // Reverse field mappings
+  const fieldMappings = {
+    heart_rate: 'heartRate',
+    blood_sugar: 'bloodSugar',
+    blood_type: 'bloodType',
+    first_name: 'firstName',
+    last_name: 'lastName',
+    date_of_birth: 'dateOfBirth',
+    user_id: 'patientId'
+  };
+  
+  Object.entries(fieldMappings).forEach(([snakeCase, camelCase]) => {
+    if (data[snakeCase] !== undefined) {
+      converted[camelCase] = data[snakeCase];
+    }
+  });
+  
+  return converted;
+};
+
+/**
  * Set authentication token in localStorage
  */
 export const setAuthToken = (token) => {
@@ -148,6 +200,27 @@ export const vitalsService = {
    * Submit new vitals reading
    */
   submit: async (vitalsData) => {
+    // Convert to backend field names and ensure user_id is set
+    const backendData = convertToBackendFields(vitalsData);
+    
+    // Validate required fields
+    if (!backendData.user_id && !backendData.patientId) {
+      throw new Error('User ID is required for vitals submission');
+    }
+    
+    // Use user_id for backend if patientId was provided
+    if (!backendData.user_id && backendData.patientId) {
+      backendData.user_id = backendData.patientId;
+    }
+    
+    const data = await apiRequest('/vitals', {
+      method: 'POST',
+      body: JSON.stringify(backendData)
+    });
+    
+    // Convert response back to frontend field names
+    return convertToFrontendFields(data);
+  },
     return await apiRequest('/vitals', {
       method: 'POST',
       body: JSON.stringify(vitalsData)
