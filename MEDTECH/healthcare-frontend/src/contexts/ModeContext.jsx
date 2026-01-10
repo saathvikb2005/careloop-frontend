@@ -1,4 +1,6 @@
+// ModeContext.jsx - Updated version
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import "./ModeContext.css";
 
 const ModeContext = createContext();
 
@@ -194,7 +196,9 @@ export const ModeProvider = ({ children }) => {
 
   return (
     <ModeContext.Provider value={value}>
-      {children}
+      <div className="mode-context-provider">
+        {children}
+      </div>
     </ModeContext.Provider>
   );
 };

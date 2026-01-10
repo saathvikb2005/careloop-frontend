@@ -12,7 +12,8 @@ import {
   CheckCircle,
   X,
   Stethoscope,
-  Award
+  Award,
+  Sparkles
 } from 'lucide-react';
 import './PatientFeedback.css';
 

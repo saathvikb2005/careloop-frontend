@@ -190,9 +190,11 @@ function Signup() {
         </p>
         <form onSubmit={handleSubmit}>
           <div className="form-group">
-            <label>Full Name</label>
             <div className="input-with-icon">
+            <label>
               <User size={18} className="input-icon" />
+              Full Name</label>
+              
               <input
                 type="text"
                 value={name}
@@ -212,9 +214,12 @@ function Signup() {
           </div>
 
           <div className="form-group">
-            <label>Email</label>
+            
             <div className="input-with-icon">
+            <label>
               <Mail size={18} className="input-icon" />
+              Email
+              </label>
               <input
                 type="email"
                 value={email}
@@ -234,9 +239,11 @@ function Signup() {
           </div>
 
           <div className="form-group">
-            <label>Phone Number</label>
             <div className="input-with-icon">
+            <label>
               <Phone size={18} className="input-icon" />
+            Phone Number</label>
+              
               <input
                 type="tel"
                 value={phone}
