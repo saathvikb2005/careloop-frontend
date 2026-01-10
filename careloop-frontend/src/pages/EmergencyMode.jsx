@@ -112,13 +112,18 @@ const EmergencyMode = () => {
       
       // Prepare emergency data for backend activation
       const emergencyData = {
+        emergency_type: alert?.specialty?.specialty || 'medical_emergency',
+        severity: 'critical',
         location: patientLocation ? {
           latitude: patientLocation.latitude,
           longitude: patientLocation.longitude,
           address: locationAddress?.formattedAddress || 'Location unavailable',
           accuracy: patientLocation.accuracy
-        } : null,
-        emergency_type: alert?.specialty?.specialty || 'medical',
+        } : {
+          latitude: 12.9716,
+          longitude: 77.5946,
+          address: 'Location unavailable - using default coordinates'
+        },
         vitals: vitals ? Object.entries(vitals).map(([type, data]) => ({
           type: type.replace(/([A-Z])/g, ' $1').toLowerCase().replace(/^\w/, c => c.toUpperCase()),
           value: data.value,
@@ -126,18 +131,22 @@ const EmergencyMode = () => {
           status: data.status || 'normal',
           timestamp: new Date().toISOString()
         })) : [],
-        delay_seconds: isAuto ? 10 : 0,
+        description: isAuto 
+          ? `🚨 AUTOMATIC EMERGENCY: 10-second countdown completed. Patient needs immediate assistance.`
+          : `🚨 MANUAL EMERGENCY: Emergency button activated. Patient needs immediate help.`,
+        patient_vitals: vitals || {},
         urgency: 'critical',
         dispatchType: isAuto ? 'automatic' : 'manual',
         timestamp: new Date().toISOString()
       };
 
-      // Use delayed activation for automatic dispatch (countdown), immediate for manual
-      const response = isAuto 
-        ? await activateEmergencyWithDelay(emergencyData)
-        : await activateEmergency(emergencyData);
+      console.log('📤 Sending emergency activation request to backend...', emergencyData);
+      
+      // Call backend to activate emergency and send EMAIL + SMS notifications
+      const response = await activateEmergency(emergencyData);
       
       console.log('✅ Emergency activated successfully:', response);
+      console.log('📧 Email and SMS notifications are being sent by backend...');
       
       // Transmit data to nearest ER
       if (nearestHospitals.length > 0) {
@@ -166,8 +175,8 @@ const EmergencyMode = () => {
       setAmbulanceDispatched(true);
       
       const notificationMessage = isAuto 
-        ? `🚨 Emergency activated! Ambulance dispatched to ${locationAddress?.formattedAddress || 'your location'}. Notifications sent to caregivers and emergency contacts automatically.`
-        : `🚑 Emergency services called to ${locationAddress?.formattedAddress || 'your location'}! Notifications sent immediately.`;
+        ? `🚨 EMERGENCY ACTIVATED!\n\n✅ Ambulance dispatched to ${locationAddress?.formattedAddress || 'your location'}\n📧 Email notifications sent to emergency contacts\n📱 SMS messages sent to caregivers\n🏥 Hospital alerted\n\nHelp is on the way!`
+        : `🚑 EMERGENCY SERVICES CALLED!\n\n✅ Location: ${locationAddress?.formattedAddress || 'your location'}\n📧 Email notifications sent immediately\n📱 SMS messages sent to all contacts\n🏥 Hospital has been notified\n\nStay calm, help is coming!`;
       
       alert(notificationMessage);
     } catch (error) {

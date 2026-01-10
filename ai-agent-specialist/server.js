@@ -55,7 +55,7 @@ app.post("/analyze-symptoms", async (req, res) => {
     });
   }
 });
-
+  
 app.listen(port, "0.0.0.0", () => {
   console.log(`\n${"=".repeat(50)}`);
   console.log(`🤖 AI Specialist Service Started`);

@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { triggerRiskAssessmentNotifications } from "../services/NotificationService";
 
 /**
  * Single-file UI for MEDTECH/risk_assessment_system backend.
@@ -121,7 +122,7 @@ function SectionTitle({ title, subtitle }) {
 
 function Field({ label, children, hint }) {
   return (
-    <label style={{ display: "block" }}>
+    <label style={{ display: "block", marginBottom: 32 }}>
       <div style={{ 
         fontSize: 13, 
         color: "#1e293b", 
@@ -730,10 +731,40 @@ export default function AddVitals() {
     };
   }
 
+  function validateAssessRiskBody(body) {
+    if (!body || typeof body !== 'object') return { ok: false, message: 'Invalid request body.' };
+    if (!body.patient || !body.patient.patient_id) return { ok: false, message: 'Missing patient identifier. Please select or enter a patient.' };
+    if (!Array.isArray(body.vitals) || body.vitals.length === 0) return { ok: false, message: 'Please provide at least one vital reading before assessing risk.' };
+
+    for (let i = 0; i < body.vitals.length; i++) {
+      const v = body.vitals[i] || {};
+      if (!v.timestamp || isNaN(Date.parse(v.timestamp))) return { ok: false, message: `Invalid timestamp in vitals[${i}]. Use ISO format like 2026-01-10T08:00:00.` };
+
+      const sbp = Number(v.sbp);
+      if (!Number.isFinite(sbp)) return { ok: false, message: `Systolic BP must be a number in vitals[${i}].` };
+      if (sbp < 50) return { ok: false, message: `Systolic BP too low in vitals[${i}]. Minimum allowed is 50.` };
+
+      const dbp = Number(v.dbp);
+      if (!Number.isFinite(dbp)) return { ok: false, message: `Diastolic BP must be a number in vitals[${i}].` };
+      if (dbp < 30) return { ok: false, message: `Diastolic BP too low in vitals[${i}]. Minimum allowed is 30.` };
+
+      const spo2 = Number(v.spo2);
+      if (!Number.isFinite(spo2) || spo2 < 0 || spo2 > 100) return { ok: false, message: `SpO2 must be a number between 0 and 100 in vitals[${i}].` };
+    }
+
+    return { ok: true };
+  }
+
   async function runAssessRisk({ createAlert }) {
     setBusy(true);
     try {
       const body = makeAssessRiskBody();
+      const vcheck = validateAssessRiskBody(body);
+      if (!vcheck.ok) {
+        setToast({ type: 'error', message: vcheck.message });
+        setBusy(false);
+        return;
+      }
       const data = await api.post(`/assess-risk?create_alert=${createAlert ? "true" : "false"}`, body);
       setRiskResult(data);
       setToast({
@@ -741,7 +772,16 @@ export default function AddVitals() {
         message: createAlert ? "Risk assessed (auto-alert enabled)." : "Risk assessed.",
       });
     } catch (e) {
-      setToast({ type: "error", message: e.message || "Risk assessment failed" });
+      // Log and show detailed error information when available (validation errors from backend)
+      console.error('AssessRisk error:', e);
+      const details = e.data || (e.data && e.data.detail) || e.message;
+      const userMessage = typeof details === 'string' ? details : JSON.stringify(details || { message: e.message });
+      setToast({ type: "error", message: userMessage.slice(0, 200) });
+      // Keep full error in request log for inspection
+      setRequestLog((prev) => [
+        ...prev,
+        { method: 'POST', url: `${baseUrl}/assess-risk`, ok: false, ms: 0, body, error: e }
+      ]);
     } finally {
       setBusy(false);
     }
@@ -751,6 +791,12 @@ export default function AddVitals() {
     setBusy(true);
     try {
       const body = makeAssessRiskBody();
+      const vcheck = validateAssessRiskBody(body);
+      if (!vcheck.ok) {
+        setToast({ type: 'error', message: vcheck.message });
+        setBusy(false);
+        return;
+      }
       const data = await api.post(`/assess-and-alert?user_id=${encodeURIComponent(identity.user_id)}`, body);
       setRiskResult(data);
       setToast({ type: "success", message: "Assessed and created alert if needed." });
@@ -796,6 +842,34 @@ export default function AddVitals() {
 
       const data = await api.post(`/vitals/create`, body);
       setToast({ type: "success", message: `Saved vitals to DB (vitals_id: ${data.vitals_id}).` });
+      
+      // Trigger risk assessment and caregiver notifications
+      console.log('🔍 Triggering risk assessment and notifications...');
+      const riskNotificationResult = await triggerRiskAssessmentNotifications(
+        identity.user_id,
+        {
+          systolic: Number(vitalForm.sbp),
+          diastolic: Number(vitalForm.dbp),
+          heartRate: Number(vitalForm.hr),
+          oxygenSaturation: Number(vitalForm.spo2),
+          bloodSugar: Number(vitalForm.sugar)
+        },
+        {
+          age: profile.age || 0,
+          conditions: profile.medical_conditions || []
+        }
+      );
+      
+      if (riskNotificationResult.notifications_triggered) {
+        console.log(`✅ ${riskNotificationResult.caregivers_notified} caregiver(s) notified`);
+        setToast({ 
+          type: "info", 
+          message: `Risk: ${riskNotificationResult.risk_assessment.risk_percentage}% - ${riskNotificationResult.caregivers_notified} caregiver(s) notified` 
+        });
+      } else if (riskNotificationResult.risk_assessment) {
+        console.log(`✅ Risk assessment: ${riskNotificationResult.risk_assessment.risk_percentage}% (${riskNotificationResult.risk_assessment.risk_level})`);
+      }
+      
     } catch (e) {
       setToast({ type: "error", message: e.message || "Saving vitals failed" });
     } finally {
@@ -1055,7 +1129,7 @@ export default function AddVitals() {
       
       <div
         style={{
-          maxWidth: 1200,
+          maxWidth: 1600,
           margin: "0 auto",
           display: "grid",
           gridTemplateColumns: "1fr",
@@ -1273,8 +1347,8 @@ export default function AddVitals() {
               </div>
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 40 }}>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 40 }}>
                 <Field label="📅 Date & Time of Measurement">
                   <Input
                     value={vitalForm.timestamp}
@@ -1412,10 +1486,10 @@ export default function AddVitals() {
                 </Field>
               </div>
 
-              <div style={{ display: "grid", gridTemplateRows: "auto auto 1fr", gap: 12 }}>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+              <div style={{ display: "grid", gridTemplateRows: "auto auto 1fr", gap: 40 }}>
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 40 }}>
                   <Field label="👤 Patient Information">
-                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 30 }}>
                       <Input
                         value={profile.patient_id}
                         onChange={(e) => setProfile((p) => ({ ...p, patient_id: e.target.value }))}
@@ -1428,7 +1502,7 @@ export default function AddVitals() {
                         placeholder="Patient Age"
                       />
                     </div>
-                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginTop: 10 }}>
+                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 30, marginTop: 30 }}>
                       {[
                         ["diabetes", "🍬 Has Diabetes (High Blood Sugar)"],
                         ["hypertension", "💊 Has High Blood Pressure"],
@@ -1459,7 +1533,7 @@ export default function AddVitals() {
                   </Field>
                 </div>
 
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 40 }}>
                   <Field label="Symptoms (comma-separated)">
                     <Input
                       value={vitalForm.symptoms_csv}
@@ -1476,8 +1550,8 @@ export default function AddVitals() {
                   </Field>
                 </div>
 
-                <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 10, alignContent: "start" }}>
-                  <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+                <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 30, alignContent: "start" }}>
+                  <div style={{ display: "flex", gap: 30, flexWrap: "wrap" }}>
                     <Button disabled={busy} onClick={addVitalToList}>
                       ➕ Add to My List
                     </Button>

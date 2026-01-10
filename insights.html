@@ -121,6 +121,7 @@
                 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
             position: relative;
             overflow: hidden;
+            -webkit-backdrop-filter: blur(10px);
             backdrop-filter: blur(10px);
             animation: float 6s ease-in-out infinite;
         }
@@ -179,6 +180,7 @@
             background: rgba(255, 255, 255, 0.15);
             padding: 0.5rem 1rem;
             border-radius: 12px;
+            -webkit-backdrop-filter: blur(5px);
             backdrop-filter: blur(5px);
             border: 1px solid rgba(255, 255, 255, 0.2);
             transition: all 0.3s ease;
@@ -202,6 +204,7 @@
             box-shadow: 
                 0 10px 40px rgba(0, 0, 0, 0.1),
                 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+            -webkit-backdrop-filter: blur(20px);
             backdrop-filter: blur(20px);
             border: 1px solid rgba(255, 255, 255, 0.3);
             position: relative;
@@ -317,6 +320,7 @@
             font-weight: bold;
             font-size: 1.25rem;
             border: 2px solid rgba(255, 255, 255, 0.4);
+            -webkit-backdrop-filter: blur(10px);
             backdrop-filter: blur(10px);
             box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
             text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
@@ -816,6 +820,7 @@
         /* ==========================================
            RESPONSIVE MEDIA QUERIES
         ========================================== */
+        @media (max-width: 768px) {
             .charts-grid {
                 grid-template-columns: 1fr;
             }
@@ -832,6 +837,71 @@
             .section {
                 padding: 1.5rem;
             }
+        }
+        
+        /* ==========================================
+           UTILITY CLASSES FOR EXTRACTED INLINE STYLES
+        ========================================== */
+        .recorded-timestamp {
+            color: #6b7280;
+            margin-bottom: 1.5rem;
+        }
+        
+        .status-critical-title {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+        
+        .status-comparison-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+        
+        .comparison-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+        
+        .summary-section-title {
+            margin-top: 1rem;
+        }
+        
+        .summary-list {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+        
+        .metrics-container {
+            background: #f9fafb;
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .metric-title {
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+        
+        .metric-values {
+            font-size: 0.875rem;
+            color: #4b5563;
+            line-height: 1.8;
+        }
+        
+        .report-footer {
+            text-align: center;
+            padding: 2rem;
+            color: #6b7280;
+            font-size: 0.875rem;
         }
     </style>
 </head>
@@ -852,16 +922,16 @@
         <!-- Current Analysis -->
         <div class="section">
             <h2>📊 Current Analysis - Latest Reading</h2>
-            <p style="color: #6b7280; margin-bottom: 1.5rem;">📅 <strong>Recorded:</strong> January 9, 2026 at 10:30 AM (5 minutes ago)</p>
+            <p class="recorded-timestamp">📅 <strong>Recorded:</strong> January 9, 2026 at 10:30 AM (5 minutes ago)</p>
 
             <div class="current-status">
                 <div class="status-header">
-                    <h3 style="margin: 0; font-size: 1.5rem;">⚠️ CRITICAL - Immediate Attention Required</h3>
+                    <h3 class="status-critical-title">⚠️ CRITICAL - Immediate Attention Required</h3>
                     <div class="status-badge">🔴 HIGH RISK</div>
                 </div>
-                <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;">
+                <div class="status-comparison-row">
                     <div class="trend-indicator trend-up">📈 Trending Upward: +18.5%</div>
-                    <div style="background: rgba(255,255,255,0.2); padding: 0.5rem 1rem; border-radius: 8px;">
+                    <div class="comparison-badge">
                         <strong>Compared to Previous:</strong> WORSENED
                     </div>
                 </div>
@@ -951,8 +1021,8 @@
                     <p><strong>John Doe</strong> is a 71-year-old male patient with a history of <strong>Type 2 Diabetes</strong> and <strong>Hypertension</strong>. 
                     Current health analysis shows concerning trends over the past 7 days with multiple vital signs trending outside optimal ranges.</p>
                     
-                    <p style="margin-top: 1rem;"><strong>Key Concerns:</strong></p>
-                    <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                    <p class="summary-section-title"><strong>Key Concerns:</strong></p>
+                    <ul class="summary-list">
                         <li>Blood pressure has increased by 22% compared to 30-day average (baseline: 128/82 mmHg)</li>
                         <li>Blood glucose levels showing poor control with 4 out of 7 readings above 180 mg/dL</li>
                         <li>New onset fever (38.4°C) with decreased oxygen saturation (91%) suggests possible respiratory infection</li>
@@ -960,15 +1030,15 @@
                         <li>Weight stable but BMI remains in overweight category (28.3)</li>
                     </ul>
 
-                    <p style="margin-top: 1rem;"><strong>Positive Indicators:</strong></p>
-                    <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                    <p class="summary-section-title"><strong>Positive Indicators:</strong></p>
+                    <ul class="summary-list">
                         <li>Regular vital monitoring compliance - 100% adherence over past 30 days</li>
                         <li>Medication adherence improved to 95% (from 87% previous month)</li>
                         <li>Patient responsive to treatment adjustments</li>
                         <li>Active emergency contact system in place with 2 caregivers</li>
                     </ul>
 
-                    <p style="margin-top: 1rem;"><strong>Care Plan Review:</strong> Based on current deterioration, recommend immediate telehealth consultation 
+                    <p class="summary-section-title"><strong>Care Plan Review:</strong> Based on current deterioration, recommend immediate telehealth consultation 
                     with primary care physician. Consider temporary medication adjustment and schedule in-person evaluation within 48 hours. 
                     Continue monitoring every 4 hours until vitals stabilize.</p>
                 </div>
@@ -1267,11 +1337,11 @@
         <!-- Health Metrics Overview -->
         <div class="section">
             <h2>📊 30-Day Health Metrics Summary</h2>
-            <div style="background: #f9fafb; padding: 1.5rem; border-radius: 8px;">
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+            <div class="metrics-container">
+                <div class="metrics-grid">
                     <div>
-                        <h4 style="color: #1f2937; margin-bottom: 1rem;">💓 Heart Rate</h4>
-                        <div style="font-size: 0.875rem; color: #4b5563; line-height: 1.8;">
+                        <h4 class="metric-title">💓 Heart Rate</h4>
+                        <div class="metric-values">
                             <div><strong>Average:</strong> 82 bpm</div>
                             <div><strong>Min:</strong> 68 bpm</div>
                             <div><strong>Max:</strong> 105 bpm</div>
@@ -1279,8 +1349,8 @@
                         </div>
                     </div>
                     <div>
-                        <h4 style="color: #1f2937; margin-bottom: 1rem;">🩸 Blood Pressure</h4>
-                        <div style="font-size: 0.875rem; color: #4b5563; line-height: 1.8;">
+                        <h4 class="metric-title">🩸 Blood Pressure</h4>
+                        <div class="metric-values">
                             <div><strong>Average:</strong> 135/85 mmHg</div>
                             <div><strong>Min:</strong> 118/72 mmHg</div>
                             <div><strong>Max:</strong> 158/98 mmHg</div>
@@ -1288,8 +1358,8 @@
                         </div>
                     </div>
                     <div>
-                        <h4 style="color: #1f2937; margin-bottom: 1rem;">🍬 Blood Sugar</h4>
-                        <div style="font-size: 0.875rem; color: #4b5563; line-height: 1.8;">
+                        <h4 class="metric-title">🍬 Blood Sugar</h4>
+                        <div class="metric-values">
                             <div><strong>Average:</strong> 148 mg/dL</div>
                             <div><strong>Min:</strong> 95 mg/dL</div>
                             <div><strong>Max:</strong> 195 mg/dL</div>
@@ -1297,8 +1367,8 @@
                         </div>
                     </div>
                     <div>
-                        <h4 style="color: #1f2937; margin-bottom: 1rem;">💨 SpO2</h4>
-                        <div style="font-size: 0.875rem; color: #4b5563; line-height: 1.8;">
+                        <h4 class="metric-title">💨 SpO2</h4>
+                        <div class="metric-values">
                             <div><strong>Average:</strong> 96%</div>
                             <div><strong>Min:</strong> 91%</div>
                             <div><strong>Max:</strong> 99%</div>
@@ -1310,7 +1380,7 @@
         </div>
 
         <!-- Footer -->
-        <div style="text-align: center; padding: 2rem; color: #6b7280; font-size: 0.875rem;">
+        <div class="report-footer">
             <p><strong>CareLoop Health Monitoring System</strong></p>
             <p>Report Generated: January 9, 2026 at 10:35 AM EST</p>
             <p>For questions or concerns, contact: <strong>support@careloop.health</strong> | Emergency: <strong>911</strong></p>

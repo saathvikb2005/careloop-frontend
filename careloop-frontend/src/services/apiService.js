@@ -17,7 +17,8 @@ const USE_MOCK_API = import.meta.env.VITE_USE_MOCK_API === 'true';
  * Get authentication token from localStorage
  */
 const getAuthToken = () => {
-  return localStorage.getItem('careloop_auth_token');
+  // Support both legacy and rebranded token keys
+  return localStorage.getItem('healthease_auth_token') || localStorage.getItem('careloop_auth_token');
 };
 
 /**
@@ -76,7 +77,9 @@ const convertToFrontendFields = (data) => {
  * Set authentication token in localStorage
  */
 export const setAuthToken = (token) => {
+  // Set both keys to maintain compatibility across components
   localStorage.setItem('healthease_auth_token', token);
+  localStorage.setItem('careloop_auth_token', token);
 };
 
 /**
@@ -84,6 +87,7 @@ export const setAuthToken = (token) => {
  */
 export const removeAuthToken = () => {
   localStorage.removeItem('healthease_auth_token');
+  localStorage.removeItem('careloop_auth_token');
 };
 
 /**

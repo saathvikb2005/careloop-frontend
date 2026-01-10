@@ -1,0 +1,13 @@
+{
+  "name": "email-sender-test",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "HealthEase Email Sender Test",
+  "main": "send-test-email.js",
+  "scripts": {
+    "send": "node send-test-email.js"
+  },
+  "dependencies": {
+    "nodemailer": "^6.9.7"
+  }
+}

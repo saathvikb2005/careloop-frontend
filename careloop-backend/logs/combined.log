@@ -322,3 +322,30 @@
 {"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mSIGINT received. Shutting down gracefully...\u001b[39m","timestamp":"2026-01-09 17:09:50"}
 {"level":"\u001b[33mwarn\u001b[39m","message":"\u001b[33mMongoose disconnected from MongoDB\u001b[39m","timestamp":"2026-01-09 17:32:49"}
 {"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mMongoose connected to MongoDB\u001b[39m","timestamp":"2026-01-09 17:33:00"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mMongoDB Connected: ac-dyzgdzh-shard-00-02.orfnec4.mongodb.net:27017\u001b[39m","timestamp":"2026-01-10 05:50:23"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mDatabase Name: careloop\u001b[39m","timestamp":"2026-01-10 05:50:23"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m🚀 CareLoop Backend Server running on port 8001\u001b[39m","timestamp":"2026-01-10 05:50:23"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m📊 Environment: development\u001b[39m","timestamp":"2026-01-10 05:50:23"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m🌐 Frontend URL: http://localhost:5173\u001b[39m","timestamp":"2026-01-10 05:50:23"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m📝 Health check: http://localhost:8001/health\u001b[39m","timestamp":"2026-01-10 05:50:23"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m🔌 API endpoint: http://localhost:8001/api\u001b[39m","timestamp":"2026-01-10 05:50:23"}
+{"level":"\u001b[34mdebug\u001b[39m","message":"\u001b[34m🛠️ Running in development mode with detailed logging\u001b[39m","timestamp":"2026-01-10 05:50:23"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mSIGINT received. Shutting down gracefully...\u001b[39m","timestamp":"2026-01-10 05:53:31"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mMongoDB Connected: ac-dyzgdzh-shard-00-00.orfnec4.mongodb.net:27017\u001b[39m","timestamp":"2026-01-10 05:54:14"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mDatabase Name: careloop\u001b[39m","timestamp":"2026-01-10 05:54:14"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m🚀 CareLoop Backend Server running on port 8001\u001b[39m","timestamp":"2026-01-10 05:54:14"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m📊 Environment: development\u001b[39m","timestamp":"2026-01-10 05:54:14"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m🌐 Frontend URL: http://localhost:5173\u001b[39m","timestamp":"2026-01-10 05:54:14"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m📝 Health check: http://localhost:8001/health\u001b[39m","timestamp":"2026-01-10 05:54:14"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m🔌 API endpoint: http://localhost:8001/api\u001b[39m","timestamp":"2026-01-10 05:54:14"}
+{"level":"\u001b[34mdebug\u001b[39m","message":"\u001b[34m🛠️ Running in development mode with detailed logging\u001b[39m","timestamp":"2026-01-10 05:54:14"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mSIGINT received. Shutting down gracefully...\u001b[39m","timestamp":"2026-01-10 05:55:22"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mMongoDB Connected: ac-dyzgdzh-shard-00-01.orfnec4.mongodb.net:27017\u001b[39m","timestamp":"2026-01-10 08:25:22"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mDatabase Name: careloop\u001b[39m","timestamp":"2026-01-10 08:25:22"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m🚀 CareLoop Backend Server running on port 8001\u001b[39m","timestamp":"2026-01-10 08:25:22"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m📊 Environment: development\u001b[39m","timestamp":"2026-01-10 08:25:22"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m🌐 Frontend URL: http://localhost:5173\u001b[39m","timestamp":"2026-01-10 08:25:22"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m📝 Health check: http://localhost:8001/health\u001b[39m","timestamp":"2026-01-10 08:25:22"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32m🔌 API endpoint: http://localhost:8001/api\u001b[39m","timestamp":"2026-01-10 08:25:22"}
+{"level":"\u001b[34mdebug\u001b[39m","message":"\u001b[34m🛠️ Running in development mode with detailed logging\u001b[39m","timestamp":"2026-01-10 08:25:22"}
+{"level":"\u001b[32minfo\u001b[39m","message":"\u001b[32mSIGINT received. Shutting down gracefully...\u001b[39m","timestamp":"2026-01-10 08:49:16"}

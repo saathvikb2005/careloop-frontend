@@ -127,7 +127,7 @@ const UserDashboard = () => {
       <div className="dashboard-header">
         <div>
           <h1>Welcome back, {user?.name || 'User'}!</h1>
-          <p>Here's your health overview</p>
+          {/* <p>Here's your health overview</p> */}
         </div>
         <div className="quick-stats">
           <div className="stat-card">

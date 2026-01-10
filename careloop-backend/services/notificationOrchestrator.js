@@ -6,8 +6,9 @@ const CaregiverPatient = require('../models/CaregiverPatient');
 class NotificationOrchestrator {
     constructor() {
         this.emergencyContacts = [
-            { phone: '+91 63011 24757', email: 'siva.10172005@gmail.com', name: 'Emergency Contact 1' },
-            { phone: '+91 70751 99255', email: 'saathvikbachali@gmail.com', name: 'Emergency Contact 2' }
+            { phone: '+917075199255', email: 'siva.10172005@gmail.com', name: 'Emergency Contact 1' },
+            { phone: '+918019223611', email: 'saathvikbachali@gmail.com', name: 'Emergency Contact 2' },
+            { phone: '+916301124757', email: 'siva.10172005@gmail.com', name: 'Emergency Contact 3' }
         ];
     }
 

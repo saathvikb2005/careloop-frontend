@@ -71,6 +71,7 @@
   background: rgba(255,255,255,0.15) !important;
   padding: 1.5rem !important;
   border-radius: 20px !important;
+  -webkit-backdrop-filter: blur(10px) !important;
   backdrop-filter: blur(10px) !important;
 }
 
@@ -133,6 +134,7 @@
   background: rgba(255,255,255,0.1) !important;
   padding: 0.75rem 1.25rem !important;
   border-radius: 25px !important;
+  -webkit-backdrop-filter: blur(5px) !important;
   backdrop-filter: blur(5px) !important;
   border: 1px solid rgba(255,255,255,0.2) !important;
   color: white !important;
@@ -213,6 +215,7 @@
   border-radius: 0 !important;
   padding: 0 !important;
   box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
 
@@ -1264,6 +1267,9 @@
   align-items: center !important;
   gap: 0.75rem !important;
   cursor: pointer !important;
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
   user-select: none !important;
   font-size: 0.875rem !important;
   font-weight: 500 !important;

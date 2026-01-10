@@ -298,7 +298,7 @@ const AIHealthAssistant = () => {
           </button>
           <button 
             className={`tab-btn ${activeTab === 'insights' ? 'active' : ''}`}
-            onClick={() => setActiveTab('insights')}
+            onClick={() => window.location.href = 'http://127.0.0.1:3001/insights.html'}
           >
             <div className="tab-icon">
               <TrendingUp size={20} />
@@ -940,7 +940,14 @@ const AIHealthAssistant = () => {
               </div>
             </div>
 
-            <div className="insight-card trends">
+            <div 
+              className="insight-card trends" 
+              onClick={() => {
+                console.log('Health Trends clicked - redirecting to insights.html');
+                window.location.href = 'http://127.0.0.1:3001/insights.html';
+              }}
+              style={{ cursor: 'pointer' }}
+            >
               <div className="card-header">
                 <div className="card-icon">
                   <TrendingUp size={32} />

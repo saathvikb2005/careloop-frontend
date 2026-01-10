@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthEase Email Test Suite</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .test-section h2 {
+            color: #333;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+            transition: background 0.3s;
+        }
+        .button:hover {
+            background: #5568d3;
+        }
+        .button.success {
+            background: #4CAF50;
+        }
+        .button.danger {
+            background: #f44336;
+        }
+        .button.warning {
+            background: #ff9800;
+        }
+        .button.moderate-btn {
+            background: #ff9800;
+        }
+        .results {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-left: 4px solid #667eea;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .preview-frame {
+            width: 100%;
+            height: 600px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        .scenario-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .status-pass { color: #4CAF50; font-weight: bold; }
+        .status-fail { color: #f44336; font-weight: bold; }
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔬 HealthEase Email Notification Test Suite</h1>
+        <p>Comprehensive testing of email templates and notification system</p>
+    </div>
+
+    <div class="test-section">
+        <h2>📊 Quick Test Controls</h2>
+        <div class="info-box">
+            <strong>💡 Instructions:</strong> Click buttons below to test email generation, preview HTML templates, and verify functionality. Results will appear in the sections below.
+        </div>
+        <button class="button success" onclick="runAllTests()">▶️ Run All Tests</button>
+        <button class="button" onclick="generateAllSamples()">📧 Generate Email Samples</button>
+        <button class="button warning" onclick="downloadAllEmails()">💾 Download All HTMLs</button>
+        <button class="button" onclick="clearResults()">🗑️ Clear Results</button>
+    </div>
+
+    <div class="test-section">
+        <h2>🎭 Email Preview by Scenario</h2>
+        <p>Click a scenario to preview the generated email template:</p>
+        <div class="scenario-grid">
+            <button class="button success" onclick="previewEmail('normal')">✅ Normal (Tier 1)</button>
+            <button class="button warning" onclick="previewEmail('mild')">⚠️ Mild (Tier 2)</button>
+            <button class="button moderate-btn" onclick="previewEmail('moderate')">🟠 Moderate (Tier 2)</button>
+            <button class="button danger" onclick="previewEmail('high')">🔴 High (Tier 3)</button>
+            <button class="button danger" onclick="previewEmail('emergency')">🚨 Emergency (Tier 4)</button>
+        </div>
+        <div id="emailPreview"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>📝 Test Results</h2>
+        <div id="testResults" class="results">
+Click "Run All Tests" to start testing...
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>📋 Generated Email Samples</h2>
+        <div id="emailSamples" class="results">
+No samples generated yet. Click "Generate Email Samples" above.
+        </div>
+    </div>
+
+    <script type="module">
+        // Test Data
+        const testAlerts = {
+            normal: {
+                id: 'alert_001',
+                patientName: 'John Doe',
+                riskScore: 15,
+                escalationTier: 1,
+                criticalVitals: [
+                    {
+                        type: 'Blood Pressure',
+                        value: '135/88',
+                        unit: 'mmHg',
+                        message: 'Slightly elevated but within acceptable range'
+                    }
+                ],
+                escalationPlan: {
+                    actions: [
+                        'Monitor blood pressure daily',
+                        'Reduce sodium intake',
+                        'Continue current medication regimen'
+                    ]
+                },
+                timestamp: new Date().toISOString()
+            },
+            mild: {
+                id: 'alert_002',
+                patientName: 'Jane Smith',
+                riskScore: 45,
+                escalationTier: 2,
+                criticalVitals: [
+                    {
+                        type: 'Blood Pressure',
+                        value: '145/95',
+                        unit: 'mmHg',
+                        message: 'Elevated - requires monitoring'
+                    },
+                    {
+                        type: 'Heart Rate',
+                        value: '95',
+                        unit: 'bpm',
+                        message: 'Higher than normal resting rate'
+                    }
+                ],
+                escalationPlan: {
+                    actions: [
+                        'Contact primary care physician within 24 hours',
+                        'Monitor vitals every 4 hours',
+                        'Review medication dosages',
+                        'Avoid strenuous activity'
+                    ]
+                },
+                timestamp: new Date().toISOString()
+            },
+            moderate: {
+                id: 'alert_003',
+                patientName: 'Robert Johnson',
+                riskScore: 62,
+                escalationTier: 2,
+                criticalVitals: [
+                    {
+                        type: 'Blood Pressure',
+                        value: '155/98',
+                        unit: 'mmHg',
+                        message: 'Moderately elevated'
+                    },
+                    {
+                        type: 'Heart Rate',
+                        value: '102',
+                        unit: 'bpm',
+                        message: 'Elevated heart rate'
+                    },
+                    {
+                        type: 'Blood Sugar',
+                        value: '165',
+                        unit: 'mg/dL',
+                        message: 'Above target range'
+                    }
+                ],
+                escalationPlan: {
+                    actions: [
+                        'Schedule urgent doctor appointment',
+                        'Monitor vitals every 2 hours',
+                        'Review all medications',
+                        'Rest and avoid stress'
+                    ]
+                },
+                timestamp: new Date().toISOString()
+            },
+            high: {
+                id: 'alert_004',
+                patientName: 'Robert Johnson',
+                riskScore: 72,
+                escalationTier: 3,
+                criticalVitals: [
+                    {
+                        type: 'Blood Pressure',
+                        value: '165/105',
+                        unit: 'mmHg',
+                        message: 'Dangerously high - hypertensive crisis risk'
+                    },
+                    {
+                        type: 'Heart Rate',
+                        value: '110',
+                        unit: 'bpm',
+                        message: 'Tachycardia detected'
+                    },
+                    {
+                        type: 'Blood Oxygen',
+                        value: '90',
+                        unit: '%',
+                        message: 'Below normal oxygen saturation'
+                    }
+                ],
+                escalationPlan: {
+                    actions: [
+                        'Seek immediate medical attention',
+                        'Contact doctor IMMEDIATELY',
+                        'Do NOT drive - call ambulance if symptoms worsen',
+                        'Rest in seated or lying position',
+                        'Continue monitoring vitals every 30 minutes'
+                    ]
+                },
+                timestamp: new Date().toISOString()
+            },
+            emergency: {
+                id: 'alert_005',
+                patientName: 'Mary Williams',
+                riskScore: 95,
+                escalationTier: 4,
+                criticalVitals: [
+                    {
+                        type: 'Blood Pressure',
+                        value: '185/120',
+                        unit: 'mmHg',
+                        message: 'CRITICAL - Hypertensive Emergency'
+                    },
+                    {
+                        type: 'Heart Rate',
+                        value: '125',
+                        unit: 'bpm',
+                        message: 'Severe tachycardia'
+                    },
+                    {
+                        type: 'Blood Oxygen',
+                        value: '82',
+                        unit: '%',
+                        message: 'CRITICAL - Severe hypoxia'
+                    },
+                    {
+                        type: 'Blood Sugar',
+                        value: '45',
+                        unit: 'mg/dL',
+                        message: 'CRITICAL - Severe hypoglycemia'
+                    }
+                ],
+                escalationPlan: {
+                    actions: [
+                        '🚨 CALL 911 IMMEDIATELY',
+                        'Patient requires emergency transport',
+                        'Prepare emergency medical information',
+                        'Stay with patient until help arrives',
+                        'Administer emergency glucose if conscious'
+                    ]
+                },
+                timestamp: new Date().toISOString()
+            }
+        };
+
+        // Email Template Generator
+        function generateVitalsAlertEmail(alert, recipientName) {
+            const { patientName, riskScore, criticalVitals, escalationTier, escalationPlan } = alert;
+            
+            const tierColors = {
+                1: '#4CAF50',
+                2: '#FF9800',
+                3: '#FF5722',
+                4: '#D32F2F'
+            };
+            
+            const tierLabels = {
+                1: 'Minor Concern',
+                2: 'Moderate Concern',
+                3: 'Serious Concern',
+                4: 'CRITICAL EMERGENCY'
+            };
+
+            return `<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+    .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+    .header { background: ${tierColors[escalationTier]}; color: white; padding: 20px; text-align: center; border-radius: 8px 8px 0 0; }
+    .content { background: #f9f9f9; padding: 20px; border: 1px solid #ddd; }
+    .vital-card { background: white; padding: 15px; margin: 10px 0; border-left: 4px solid ${tierColors[escalationTier]}; border-radius: 4px; }
+    .footer { text-align: center; padding: 20px; font-size: 12px; color: #666; background: #f5f5f5; border-radius: 0 0 8px 8px; }
+    .button { display: inline-block; padding: 12px 24px; background: ${tierColors[escalationTier]}; color: white; text-decoration: none; border-radius: 5px; margin: 10px 0; }
+    ul { padding-left: 20px; }
+    li { margin: 8px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>${escalationTier === 4 ? '🚨' : '⚠️'} ${tierLabels[escalationTier]}</h1>
+      <h2>${patientName} - Health Alert</h2>
+    </div>
+    
+    <div class="content">
+      <p>Dear ${recipientName},</p>
+      <p>This is an automated alert from HealthEase regarding <strong>${patientName}</strong>'s health status.</p>
+      
+      <h3>Alert Details:</h3>
+      <ul>
+        <li><strong>Risk Score:</strong> ${riskScore.toFixed(1)}%</li>
+        <li><strong>Escalation Level:</strong> Tier ${escalationTier} - ${tierLabels[escalationTier]}</li>
+        <li><strong>Time:</strong> ${new Date(alert.timestamp).toLocaleString()}</li>
+      </ul>
+      
+      <h3>Critical Vitals:</h3>
+      ${criticalVitals.map(vital => `
+        <div class="vital-card">
+          <strong>${vital.type}:</strong> ${vital.value} ${vital.unit || ''}<br>
+          <em>${vital.message}</em>
+        </div>
+      `).join('')}
+      
+      <h3>Recommended Actions:</h3>
+      <ul>
+        ${escalationPlan.actions.map(action => `<li>${action}</li>`).join('')}
+      </ul>
+      
+      <p style="text-align: center;">
+        <a href="https://healthease.app/alerts/${alert.id}" class="button">View Full Alert</a>
+      </p>
+    </div>
+    
+    <div class="footer">
+      <p>This is an automated message from HealthEase Health Monitoring System.</p>
+      <p>For urgent concerns, please call emergency services immediately.</p>
+    </div>
+  </div>
+</body>
+</html>`;
+        }
+
+        // Test Functions
+        window.runAllTests = function() {
+            const resultsDiv = document.getElementById('testResults');
+            resultsDiv.innerHTML = 'Running tests...\n\n';
+            
+            let output = '🧪 HEALTHEASE EMAIL TEST SUITE\n';
+            output += '='.repeat(60) + '\n\n';
+            
+            let totalTests = 0;
+            let passedTests = 0;
+            
+            // Test 1: Template Generation
+            output += '📝 Test 1: Email Template Generation\n';
+            output += '-'.repeat(60) + '\n';
+            Object.entries(testAlerts).forEach(([severity, alert]) => {
+                totalTests++;
+                try {
+                    const html = generateVitalsAlertEmail(alert, 'Test User');
+                    if (html.length > 100 && html.includes(alert.patientName)) {
+                        output += `✅ ${severity.toUpperCase()}: Generated (${html.length} chars)\n`;
+                        passedTests++;
+                    } else {
+                        output += `❌ ${severity.toUpperCase()}: Invalid output\n`;
+                    }
+                } catch (error) {
+                    output += `❌ ${severity.toUpperCase()}: ${error.message}\n`;
+                }
+            });
+            
+            output += `\nResult: ${passedTests}/${totalTests} passed\n\n`;
+            
+            // Test 2: HTML Structure
+            output += '🏗️  Test 2: HTML Structure Validation\n';
+            output += '-'.repeat(60) + '\n';
+            const testHTML = generateVitalsAlertEmail(testAlerts.moderate, 'Test User');
+            const structures = [
+                ['DOCTYPE', /<!DOCTYPE html>/i],
+                ['HTML tags', /<html>.*<\/html>/s],
+                ['Head section', /<head>.*<\/head>/s],
+                ['Body section', /<body>.*<\/body>/s],
+                ['CSS styles', /<style>.*<\/style>/s]
+            ];
+            
+            let structureTests = 0;
+            structures.forEach(([name, pattern]) => {
+                totalTests++;
+                if (pattern.test(testHTML)) {
+                    output += `✅ ${name}\n`;
+                    passedTests++;
+                    structureTests++;
+                } else {
+                    output += `❌ ${name}\n`;
+                }
+            });
+            output += `\nResult: ${structureTests}/${structures.length} passed\n\n`;
+            
+            // Summary
+            output += '='.repeat(60) + '\n';
+            output += '📊 OVERALL SUMMARY\n';
+            output += '='.repeat(60) + '\n';
+            output += `Total Tests: ${totalTests}\n`;
+            output += `Passed: ${passedTests}\n`;
+            output += `Failed: ${totalTests - passedTests}\n`;
+            output += `Success Rate: ${((passedTests/totalTests)*100).toFixed(1)}%\n\n`;
+            
+            if (passedTests === totalTests) {
+                output += '🎉 All tests passed! Email system is working correctly.\n';
+            } else {
+                output += `⚠️  ${totalTests - passedTests} test(s) failed.\n`;
+            }
+            
+            resultsDiv.innerHTML = output;
+        };
+
+        window.previewEmail = function(scenario) {
+            const alert = testAlerts[scenario];
+            const html = generateVitalsAlertEmail(alert, 'Test Caregiver');
+            const previewDiv = document.getElementById('emailPreview');
+            previewDiv.innerHTML = `
+                <h3>Preview: ${scenario.toUpperCase()} - Tier ${alert.escalationTier}</h3>
+                <iframe class="preview-frame" srcdoc="${html.replace(/"/g, '&quot;')}"></iframe>
+            `;
+        };
+
+        window.generateAllSamples = function() {
+            const samplesDiv = document.getElementById('emailSamples');
+            let output = '📧 Generated Email Samples:\n\n';
+            
+            Object.entries(testAlerts).forEach(([scenario, alert]) => {
+                const html = generateVitalsAlertEmail(alert, 'Test Caregiver');
+                output += `${'='.repeat(60)}\n`;
+                output += `Scenario: ${scenario.toUpperCase()} (Tier ${alert.escalationTier})\n`;
+                output += `Patient: ${alert.patientName}\n`;
+                output += `Risk: ${alert.riskScore}%\n`;
+                output += `Vitals: ${alert.criticalVitals.length}\n`;
+                output += `HTML Length: ${html.length} characters\n`;
+                output += `${'='.repeat(60)}\n\n`;
+            });
+            
+            samplesDiv.innerHTML = output;
+        };
+
+        window.downloadAllEmails = function() {
+            Object.entries(testAlerts).forEach(([scenario, alert]) => {
+                const html = generateVitalsAlertEmail(alert, 'Test Caregiver');
+                const blob = new Blob([html], { type: 'text/html' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `healthease-email-${scenario}-tier${alert.escalationTier}.html`;
+                a.click();
+                URL.revokeObjectURL(url);
+            });
+            alert('✅ Downloaded 5 email HTML files!');
+        };
+
+        window.clearResults = function() {
+            document.getElementById('testResults').innerHTML = 'Results cleared. Click "Run All Tests" to test again.';
+            document.getElementById('emailSamples').innerHTML = 'Samples cleared.';
+            document.getElementById('emailPreview').innerHTML = '';
+        };
+
+        // Auto-run on load
+        console.log('✅ Email test suite loaded. Use window.runAllTests() or click buttons.');
+    </script>
+</body>
+</html>

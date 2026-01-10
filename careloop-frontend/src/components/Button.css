@@ -41,6 +41,9 @@
   font-weight: 600;
   line-height: 1.5;
   white-space: nowrap;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
   user-select: none;
 
   border: none;

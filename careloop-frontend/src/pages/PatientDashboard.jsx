@@ -144,7 +144,9 @@ const PatientDashboard = () => {
       <Breadcrumbs />
       <div className="patient-dashboard">
         <div className="dashboard-header">
-        <h1 className="dashboard-title">Patient Dashboard</h1>
+        <h1 className="dashboard-title">
+          <span className="gradient-text">Patient Dashboard</span>
+        </h1>
         {lastUpdated && (
           <p className="last-updated">
             Last updated: {formatTimestamp(lastUpdated)}

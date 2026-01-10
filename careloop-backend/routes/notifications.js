@@ -6,6 +6,8 @@ const User = require('../models/User');
 const CaregiverPatient = require('../models/CaregiverPatient');
 const { asyncHandler, AppError, handleValidationErrors } = require('../middleware/errorHandler');
 const logger = require('../config/logger');
+const smsService = require('../services/smsService');
+const emailService = require('../services/emailService');
 
 const router = express.Router();
 
@@ -349,6 +351,149 @@ router.get('/stats', asyncHandler(async (req, res) => {
         by_type: typeStats,
         recent_activity: recentActivity
       }
+    }
+  });
+}));
+
+/**
+ * @route POST /api/notifications/caregiver-alert
+ * @desc Send risk assessment alerts to caregivers via SMS/Email
+ * @access Private
+ */
+router.post('/caregiver-alert', [
+  body('patientId').notEmpty().withMessage('Patient ID is required'),
+  body('riskData').isObject().withMessage('Risk data is required'),
+  body('riskData.risk_percentage').isFloat({ min: 0, max: 100 }).withMessage('Risk percentage must be between 0-100'),
+  body('riskData.risk_level').isIn(['LOW', 'MEDIUM', 'HIGH', 'CRITICAL']).withMessage('Invalid risk level'),
+  body('alertId').optional().isString()
+], handleValidationErrors, asyncHandler(async (req, res) => {
+  const { patientId, riskData, alertId } = req.body;
+  
+  // Get patient details
+  const patient = await User.findOne({ user_id: patientId });
+  if (!patient) {
+    throw new AppError('Patient not found', 404, 'PATIENT_NOT_FOUND');
+  }
+  
+  // Get active caregivers for this patient
+  const caregiverRelationships = await CaregiverPatient.find({
+    patient_id: patientId,
+    status: 'active'
+  });
+  
+  if (caregiverRelationships.length === 0) {
+    logger.warn(`No active caregivers found for patient ${patientId}`);
+    return res.json({
+      success: true,
+      message: 'No active caregivers to notify',
+      data: { notifications_sent: 0, results: [] }
+    });
+  }
+  
+  // Get caregiver user details
+  const caregiverIds = caregiverRelationships.map(r => r.caregiver_id);
+  const caregivers = await User.find({
+    user_id: { $in: caregiverIds }
+  });
+  
+  const notificationResults = [];
+  const patientName = `${patient.first_name} ${patient.last_name}`;
+  
+  // Prepare notification data
+  const notificationData = {
+    userName: patientName,
+    emergencyType: `Health Risk Alert - ${riskData.risk_level} Risk (${riskData.risk_percentage}%)`,
+    timestamp: new Date().toISOString(),
+    vitals: riskData.latest_vitals || [],
+    patientId: patientId,
+    riskLevel: riskData.risk_level,
+    riskPercentage: riskData.risk_percentage
+  };
+  
+  // Send notifications to each caregiver
+  for (const caregiver of caregivers) {
+    const caregiverName = `${caregiver.first_name} ${caregiver.last_name}`;
+    
+    // Send SMS if phone number exists
+    if (caregiver.phone) {
+      try {
+        const smsResult = await smsService.sendEmergencySMS(
+          caregiver.phone,
+          notificationData
+        );
+        
+        notificationResults.push({
+          recipient: caregiverName,
+          contact: caregiver.phone,
+          method: 'sms',
+          status: smsResult.success ? 'sent' : 'failed',
+          messageId: smsResult.messageId,
+          testMode: smsResult.testMode
+        });
+        
+        logger.info(`SMS sent to caregiver ${caregiverName} (${caregiver.phone}): ${smsResult.success ? 'Success' : 'Failed'}`);
+      } catch (error) {
+        logger.error(`Failed to send SMS to ${caregiverName}:`, error.message);
+        notificationResults.push({
+          recipient: caregiverName,
+          contact: caregiver.phone,
+          method: 'sms',
+          status: 'failed',
+          error: error.message
+        });
+      }
+    }
+    
+    // Send Email if email exists
+    if (caregiver.email) {
+      try {
+        const emailResult = await emailService.sendEmergencyEmail(
+          caregiver.email,
+          notificationData
+        );
+        
+        notificationResults.push({
+          recipient: caregiverName,
+          contact: caregiver.email,
+          method: 'email',
+          status: emailResult.success ? 'sent' : 'failed',
+          messageId: emailResult.messageId,
+          testMode: emailResult.testMode
+        });
+        
+        logger.info(`Email sent to caregiver ${caregiverName} (${caregiver.email}): ${emailResult.success ? 'Success' : 'Failed'}`);
+      } catch (error) {
+        logger.error(`Failed to send email to ${caregiverName}:`, error.message);
+        notificationResults.push({
+          recipient: caregiverName,
+          contact: caregiver.email,
+          method: 'email',
+          status: 'failed',
+          error: error.message
+        });
+      }
+    }
+    
+    // Small delay to avoid rate limiting
+    await new Promise(resolve => setTimeout(resolve, 500));
+  }
+  
+  const successCount = notificationResults.filter(r => r.status === 'sent').length;
+  
+  logger.info(`Caregiver notifications completed: ${successCount}/${notificationResults.length} successful for patient ${patientId}`);
+  
+  res.json({
+    success: true,
+    message: `Notifications sent to ${caregivers.length} caregiver(s)`,
+    data: {
+      patient_id: patientId,
+      patient_name: patientName,
+      risk_level: riskData.risk_level,
+      risk_percentage: riskData.risk_percentage,
+      caregivers_notified: caregivers.length,
+      notifications_sent: successCount,
+      notifications_failed: notificationResults.length - successCount,
+      results: notificationResults
     }
   });
 }));

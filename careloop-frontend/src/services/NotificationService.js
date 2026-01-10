@@ -4,7 +4,157 @@
  * Integrations: Twilio (SMS), SendGrid (Email), Firebase Cloud Messaging (Push)
  */
 
-import { sendSMS, makePhoneCall } from './api';
+import { sendSMS, makePhoneCall, getCaregivers, getPatientProfile } from './api';
+import { generateAlert } from '../utils/helpers';
+
+// Configuration
+const RISK_API_URL = import.meta.env.VITE_RISK_API_URL || 'http://127.0.0.1:8000';
+const BACKEND_API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8001';
+
+// ============ RISK ASSESSMENT INTEGRATION ============
+
+/**
+ * Trigger risk assessment and caregiver notifications after vitals submission
+ * @param {string} patientId - Patient user ID
+ * @param {object} vitalsData - Submitted vitals data
+ * @param {object} patientProfile - Patient medical profile
+ * @returns {Promise<object>} - Risk assessment and notification results
+ */
+export const triggerRiskAssessmentNotifications = async (patientId, vitalsData, patientProfile) => {
+  try {
+    console.log(`🔍 Starting risk assessment for patient ${patientId}`);
+    
+    // Prepare risk assessment request
+    const riskRequest = {
+      patient: {
+        patient_id: patientId,
+        age: patientProfile.age || 0,
+        diabetes: patientProfile.conditions?.includes('diabetes') || false,
+        hypertension: patientProfile.conditions?.includes('hypertension') || false,
+        heart_disease: patientProfile.conditions?.includes('heart_disease') || false
+      },
+      vitals: [
+        {
+          sbp: vitalsData.systolic || vitalsData.bloodPressure?.systolic,
+          dbp: vitalsData.diastolic || vitalsData.bloodPressure?.diastolic,
+          hr: vitalsData.heartRate,
+          spo2: vitalsData.oxygenSaturation || vitalsData.spo2,
+          sugar: vitalsData.bloodSugar || vitalsData.glucose,
+          timestamp: new Date().toISOString()
+        }
+      ]
+    };
+    
+    // Call risk assessment API
+    const riskResponse = await fetch(`${RISK_API_URL}/assess-and-alert`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(riskRequest)
+    });
+    
+    if (!riskResponse.ok) {
+      throw new Error(`Risk assessment API returned ${riskResponse.status}`);
+    }
+    
+    const riskData = await riskResponse.json();
+    console.log(`📊 Risk assessment complete: ${riskData.risk_assessment.risk_percentage}% (${riskData.risk_assessment.risk_level})`);
+    
+    const riskPercentage = riskData.risk_assessment.risk_percentage;
+    
+    // Only trigger notifications if risk >= 20% (Tier 2+)
+    if (riskPercentage < 20) {
+      console.log('✅ Risk level normal - no caregiver notifications needed');
+      return {
+        risk_assessment: riskData.risk_assessment,
+        notifications_triggered: false,
+        reason: 'Risk below notification threshold (< 20%)'
+      };
+    }
+    
+    // Get patient and caregivers for notification
+    const [patient, caregivers] = await Promise.all([
+      getPatientProfile(patientId),
+      getCaregivers(patientId)
+    ]);
+    
+    if (!caregivers || caregivers.length === 0) {
+      console.warn('⚠️ No caregivers found for patient - notifications skipped');
+      return {
+        risk_assessment: riskData.risk_assessment,
+        notifications_triggered: false,
+        reason: 'No active caregivers to notify'
+      };
+    }
+    
+    // Prepare notification data for backend
+    const notificationPayload = {
+      patientId: patientId,
+      riskData: {
+        risk_percentage: riskData.risk_assessment.risk_percentage,
+        risk_level: riskData.risk_assessment.risk_level,
+        recommended_action: riskData.risk_assessment.recommended_action,
+        latest_vitals: [
+          {
+            type: 'Blood Pressure',
+            value: `${vitalsData.systolic}/${vitalsData.diastolic}`,
+            unit: 'mmHg',
+            status: vitalsData.systolic > 140 || vitalsData.diastolic > 90 ? 'elevated' : 'normal',
+            timestamp: new Date().toISOString()
+          },
+          {
+            type: 'Heart Rate',
+            value: vitalsData.heartRate,
+            unit: 'bpm',
+            status: vitalsData.heartRate > 100 || vitalsData.heartRate < 60 ? 'abnormal' : 'normal',
+            timestamp: new Date().toISOString()
+          },
+          {
+            type: 'Oxygen Saturation',
+            value: vitalsData.oxygenSaturation || vitalsData.spo2,
+            unit: '%',
+            status: (vitalsData.oxygenSaturation || vitalsData.spo2) < 95 ? 'low' : 'normal',
+            timestamp: new Date().toISOString()
+          }
+        ]
+      },
+      alertId: riskData.alert?.alert_id || null
+    };
+    
+    // Send notifications via backend
+    const notificationResponse = await fetch(`${BACKEND_API_URL}/api/notifications/caregiver-alert`, {
+      method: 'POST',
+      headers: { 
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${localStorage.getItem('token')}`
+      },
+      body: JSON.stringify(notificationPayload)
+    });
+    
+    if (!notificationResponse.ok) {
+      throw new Error(`Notification API returned ${notificationResponse.status}`);
+    }
+    
+    const notificationResult = await notificationResponse.json();
+    console.log(`✅ Notifications sent: ${notificationResult.data.notifications_sent} successful`);
+    
+    return {
+      risk_assessment: riskData.risk_assessment,
+      notifications_triggered: true,
+      notification_results: notificationResult.data,
+      caregivers_notified: notificationResult.data.caregivers_notified,
+      success: true
+    };
+    
+  } catch (error) {
+    console.error('❌ Risk assessment notification failed:', error);
+    return {
+      risk_assessment: null,
+      notifications_triggered: false,
+      error: error.message,
+      success: false
+    };
+  }
+};
 
 // ============ SMS NOTIFICATIONS (Twilio Integration) ============
 

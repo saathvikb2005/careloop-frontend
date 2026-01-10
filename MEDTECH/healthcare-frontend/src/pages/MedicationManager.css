@@ -601,3 +601,112 @@ input:checked + .slider:before {
     flex-direction: column;
   }
 }
+
+/* Alias styles to match component classNames used in MedicationManager.jsx */
+.medication-manager {
+  padding: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+}
+
+.manager-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.manager-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #1f2937;
+}
+
+.add-med-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.automation-panel {
+  margin-bottom: 1.5rem;
+  background: #ffffff;
+  border: 1px solid #eef2f7;
+  padding: 1rem;
+  border-radius: 10px;
+}
+
+.settings-toggles label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  color: #374151;
+}
+
+.interaction-warnings {
+  margin-bottom: 1rem;
+}
+
+.medications-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.medication-card { /* keep consistent with existing card look */
+  border: 1px solid #eef2f7;
+  border-radius: 12px;
+  padding: 1rem;
+  background: #fff;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.medication-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+}
+
+.med-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.med-header h3 { margin: 0; }
+
+.med-schedule { color: #6b7280; display:flex; gap:8px; align-items:center; margin-top:8px; }
+
+.med-supply { margin-top: 10px; font-size: 0.95rem; color: #374151; }
+.med-supply .low-supply { color: #b91c1c; font-weight:700; }
+
+.take-now-btn {
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: linear-gradient(135deg,#f59e0b 0%, #f97316 100%);
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+/* small adjustments for very small screens */
+@media (max-width: 480px) {
+  .medications-list { grid-template-columns: 1fr; }
+  .manager-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
